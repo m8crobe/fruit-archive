@@ -149,16 +149,18 @@ export function FruitVisual({
           <span
             style={{
               position: "absolute",
-              bottom: 10,
+              bottom: 8,
               right: 10,
-              padding: "3px 8px",
-              borderRadius: 6,
-              backgroundColor: "rgba(31, 36, 33, 0.78)",
-              color: "#FFFFFF",
-              fontSize: 11,
+              padding: "2px 8px",
+              borderRadius: 999,
+              backgroundColor: "rgba(255, 253, 249, 0.86)",
+              border: "1px solid rgba(90, 75, 55, 0.14)",
+              color: "#6A635A",
+              fontSize: 10.5,
+              backdropFilter: "blur(4px)",
             }}
           >
-            AI 참고 이미지 (실물 사진 아님)
+            AI 스튜디오 참고
           </span>
         )}
       </div>
