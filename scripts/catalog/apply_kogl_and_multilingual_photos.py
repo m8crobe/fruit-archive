@@ -12,12 +12,13 @@ migrations/20261212050700_add_kogl_and_multilingual_photos.sql 을 생성한다.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import shutil
 from datetime import datetime, timezone
 
-ROOT = pathlib.Path(r"C:\Users\82103\.gemini\antigravity\scratch\fruit-archive")
-SCRATCH = pathlib.Path(r"C:\Users\82103\.gemini\antigravity\brain\e0cb42c5-ebb0-4c1e-84cf-1da4669a3db9\scratch")
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SCRATCH = pathlib.Path(os.environ.get("FRUIT_ARCHIVE_SCRATCH_DIR", str(ROOT / ".scratch")))
 IMG_DIR = ROOT / "public" / "images" / "varieties"
 MIG_PATH = ROOT / "migrations" / "20261212050700_add_kogl_and_multilingual_photos.sql"
 USED_PATH = ROOT / "scripts" / "catalog" / "used_commons_files.json"

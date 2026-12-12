@@ -1,7 +1,7 @@
 # HANDOFF — 현재 상태 및 다음 작업 가이드
 
 > 최종 업데이트: 2026-12-12  
-> 프로젝트 경로: `C:\Users\82103\.gemini\antigravity\scratch\fruit-archive`  
+> 프로젝트 루트: `fruit-archive` (로컬 작업 디렉토리)  
 > 원격 저장소: `https://github.com/m8crobe/fruit-archive`  
 > 라이브 Production URL: `https://fruit-archive.amplify.app` (`eu-north-1`, AWS Amplify Gen 3 Basic \$0 무료 플랜 기본 도메인)  
 > 보존 Preview URL: `https://preview-qrnl--fruit-archive.amplify.app` (기존 스테이징 데이터 100% 보존)
@@ -49,4 +49,4 @@
 5. 초기 1회 수동 Remote 실행으로 `https://fruit-archive.amplify.app/api/ingest` 적재 및 할당량 정상 동작을 확인하면 일일 자동 운영이 완료됩니다.
 
 ### C. IDE 권장 설정
-- 현재 활성 워크스페이스가 미지정 상태입니다. `C:\Users\82103\.gemini\antigravity\scratch\fruit-archive` 폴더를 활성 워크스페이스로 열어 두시면 이후 작업이 편리합니다.
+- IDE에서 `fruit-archive` 저장소 루트 폴더를 활성 워크스페이스로 열어 두시면 이후 작업이 편리합니다.

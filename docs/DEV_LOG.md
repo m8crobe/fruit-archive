@@ -11,7 +11,7 @@
 - **모델:** Gemini 4 Neon (High) *(세션 내 모델 설정 기준. 정확한 토큰 사용량 및 호출 횟수는 확인 불가하므로 임의 기록하지 않음)*
 
 ### 2. 주요 작업 내용
-- 프로젝트 작업 디렉토리 생성 (`C:\Users\82103\.gemini\antigravity\scratch\fruit-archive`)
+- 프로젝트 작업 디렉토리 생성 (`fruit-archive` 저장소 루트)
 - AWS Amplify Gen 3 Basic 무료 플랜 공식 사양 및 리전·일시 중지·스토리지 정책 조사
 - Google Antigravity 공식 1차 문서(`.md` 미러 9종: `llms.txt`, `remote-agents.md`, `sidecars.md`, `permissions.md`, `automation.md`, `permissions-and-unattended-runs.md`, `working-remotely.md`, `plans.md`, `browser.md`) 직접 조회 및 10개 우선 검증 항목 분석
 - 국내외 농업·공공·해외 데이터 출처 조사(국립종자원, 농사로, KAMIS, 도매시장, 식약처, 참가격, 네이버 검색 API, USDA GRIN, NARO, UPOV PLUTO, APS, Zespri, FreshPlaza 등)

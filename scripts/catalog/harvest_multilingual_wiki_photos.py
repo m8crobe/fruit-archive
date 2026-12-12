@@ -19,7 +19,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-ROOT = pathlib.Path(r"C:\Users\82103\.gemini\antigravity\scratch\fruit-archive")
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 USED_PATH = ROOT / "scripts" / "catalog" / "used_commons_files.json"
 OUT_JSON = ROOT / "scripts" / "catalog" / "reports" / "multilingual_candidates.json"
 
