@@ -65,6 +65,7 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
         </p>
 
         {(variety.min_in_stock_price_krw !== null ||
+          variety.public_avg_price_krw !== null ||
           (vol && !vol.is_below_threshold && vol.total_monthly_volume !== null)) && (
           <div
             style={{
@@ -91,8 +92,21 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
                   </span>
                 )}
               </span>
+            ) : variety.public_avg_price_krw !== null ? (
+              <span>
+                <span style={{ color: "var(--ink-muted)", marginRight: 4 }}>공공 평균</span>
+                <strong style={{ color: "var(--ink-primary)" }}>
+                  {formatKrw(variety.public_avg_price_krw)}
+                </strong>
+                {variety.public_avg_spec_label && (
+                  <span style={{ color: "var(--ink-muted)" }}>
+                    {" "}
+                    ({variety.public_avg_spec_label})
+                  </span>
+                )}
+              </span>
             ) : (
-              <span style={{ color: "var(--ink-muted)" }}>현재 판매가 확인 중</span>
+              <span style={{ color: "var(--ink-muted)" }}>현재 시세 확인 중</span>
             )}
             {vol && !vol.is_below_threshold && vol.total_monthly_volume !== null && (
               <span style={{ color: "var(--ink-secondary)" }}>

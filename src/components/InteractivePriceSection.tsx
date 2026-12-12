@@ -89,7 +89,17 @@ export function InteractivePriceSection({
   period: controlledPeriod,
   onPeriodChange,
 }: Props) {
-  const [unitMode, setUnitMode] = useState<UnitMode>("representative");
+  const defaultUnitMode: UnitMode = useMemo(() => {
+    if (representativeSpec) return "representative";
+    const firstPub = offers.find(
+      (o) =>
+        (o.retailer_group === "public_retail_avg" || o.retailer_group === "wholesale_market") &&
+        o.package_spec_key,
+    );
+    return firstPub?.package_spec_key ?? "representative";
+  }, [representativeSpec, offers]);
+
+  const [unitMode, setUnitMode] = useState<UnitMode>(defaultUnitMode);
   const [internalPeriod, setInternalPeriod] = useState<PeriodKey>("all");
   const [priceBasis, setPriceBasis] = useState<PriceBasis>("product_price");
   const [showPublicAux, setShowPublicAux] = useState(true);
@@ -375,9 +385,12 @@ export function InteractivePriceSection({
       });
     }
 
-    const dates = Array.from(new Set(marketOnly.map((p) => p.observed_date_kst))).sort();
+    const statSource = marketOnly.length > 0 ? marketOnly : showPublicAux ? publicOnly : [];
+    const statSourceLabel =
+      marketOnly.length > 0 ? "국내 유통 시장 중앙값 기준" : "공공기관 평균 소매가 기준 (aT/KAMIS)";
+    const dates = Array.from(new Set(statSource.map((p) => p.observed_date_kst))).sort();
     const dailyValues = dates.map((d) => {
-      const vals = marketOnly
+      const vals = statSource
         .filter((p) => p.observed_date_kst === d)
         .map((p) => p.metricValue);
       return { date: d, value: median(vals) };
@@ -395,7 +408,7 @@ export function InteractivePriceSection({
     const v30 = dailyValues.filter((x) => x.date >= cutoff30).map((x) => x.value);
     const v90 = dailyValues.filter((x) => x.date >= cutoff90).map((x) => x.value);
 
-    const allVals = marketOnly.map((p) => ({ date: p.observed_date_kst, val: p.metricValue }));
+    const allVals = statSource.map((p) => ({ date: p.observed_date_kst, val: p.metricValue }));
     const minEntry =
       allVals.length > 0
         ? allVals.reduce((best, cur) => (cur.val < best.val ? cur : best))
@@ -411,6 +424,7 @@ export function InteractivePriceSection({
       unitLabel: label,
       basisLabel: activeBasisLabel,
       stats: {
+        statSourceLabel,
         latestValue: latest?.value ?? null,
         latestDate: latest?.date ?? null,
         changePct,
@@ -504,6 +518,29 @@ export function InteractivePriceSection({
                     <strong>{formatRange(repPriceRange.minWithShip, repPriceRange.maxWithShip)}</strong>
                   </div>
                 )}
+              </>
+            ) : publicAuxOffers.length > 0 && publicAuxOffers[0].effective_public_price_krw ? (
+              <>
+                <div className="pill-row" style={{ marginTop: 6, marginBottom: 4 }}>
+                  <span className="pill">공공기관 조사 평균 소매가 (aT/KAMIS)</span>
+                  {publicAuxOffers[0].package_spec_label && (
+                    <span className="pill">조사 기준: {publicAuxOffers[0].package_spec_label}</span>
+                  )}
+                </div>
+                <div
+                  className="serif"
+                  style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em", margin: "4px 0 4px" }}
+                >
+                  {formatKrw(publicAuxOffers[0].effective_public_price_krw)}
+                </div>
+                <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
+                  {publicAuxOffers[0].price_per_100g_krw
+                    ? `100g당 ${formatKrw(publicAuxOffers[0].price_per_100g_krw)} · `
+                    : publicAuxOffers[0].price_per_unit_krw
+                      ? `1개당 약 ${formatKrw(publicAuxOffers[0].price_per_unit_krw)} · `
+                      : ""}
+                  전국 소매 조사 평균가이며 개별 상품 실판매가와 분리 관리합니다.
+                </div>
               </>
             ) : (
               <div style={{ marginTop: 8 }}>
@@ -650,7 +687,8 @@ export function InteractivePriceSection({
             </h3>
             <div style={{ fontSize: 13, color: "var(--ink-muted)" }}>
               기준: <strong style={{ color: "var(--ink-primary)" }}>{unitLabel}</strong> ·{" "}
-              <strong style={{ color: "var(--accent-botanical)" }}>{basisLabel}</strong> · 수집 주기 3일 · 누락 보간 없음
+              <strong style={{ color: "var(--accent-botanical)" }}>{stats.statSourceLabel}</strong> ·{" "}
+              {basisLabel} · 누락 보간 없음
             </div>
           </div>
 

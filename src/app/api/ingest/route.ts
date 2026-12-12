@@ -163,6 +163,7 @@ interface IngestPayload {
     min_order_quantity?: number | null;
     availability_status: string;
     observed_at: string;
+    observed_date_kst?: string;
     collection_method?: string;
     match_decision?: {
       matched_variety_slug?: string | null;
@@ -325,9 +326,21 @@ export async function POST(request: Request) {
 
   const touchedVarietyIds = new Set<number>();
 
-  // 2. 가격·포장 규격·판매 상태 관측치 멱등성 적재
+  // 2. 가격·포장 규격·판매 상태 관측치 멱등성 적재 (과거 시계열 백필 시 최신 날짜가 products에 남도록 날짜 오름차순 정렬)
+  const sortedObservations = [...(body.price_observations ?? [])].sort((a, b) => {
+    const da = a.observed_date_kst ?? a.observed_at.slice(0, 10);
+    const db = b.observed_date_kst ?? b.observed_at.slice(0, 10);
+    return da.localeCompare(db);
+  });
   const seenPriceKeys = new Set<string>();
-  for (const obs of body.price_observations ?? []) {
+  const upsertedProductIds = new Set<number>();
+  for (const obs of sortedObservations) {
+    const obsDateKst =
+      obs.observed_date_kst && /^\d{4}-\d{2}-\d{2}$/.test(obs.observed_date_kst)
+        ? obs.observed_date_kst
+        : /^\d{4}-\d{2}-\d{2}/.test(obs.observed_at)
+          ? obs.observed_at.slice(0, 10)
+          : targetDateKst;
     if (!ALLOWED_RETAILERS.has(obs.retailer_code)) {
       rejected.push({ type: "price", reason: "UNSUPPORTED_RETAILER", target: obs.retailer_code });
       continue;
@@ -389,7 +402,7 @@ export async function POST(request: Request) {
       continue;
     }
 
-    const dedupKey = `${obs.retailer_code}|${obs.external_product_id}|${targetDateKst}`;
+    const dedupKey = `${obs.retailer_code}|${obs.external_product_id}|${obsDateKst}`;
     if (seenPriceKeys.has(dedupKey)) {
       continue;
     }
@@ -451,14 +464,17 @@ export async function POST(request: Request) {
       rejected.push({ type: "price", reason: "PRODUCT_UPSERT_FAILED", target: obs.external_product_id });
       continue;
     }
-    newProductsCount += 1;
     const productId = Number(prodRow.id);
+    if (!upsertedProductIds.has(productId)) {
+      upsertedProductIds.add(productId);
+      newProductsCount += 1;
+    }
 
     // 판매 상태 이력 UPSERT
     await admin.from("availability_history").upsert(
       {
         product_id: productId,
-        observed_date_kst: targetDateKst,
+        observed_date_kst: obsDateKst,
         status: obs.availability_status,
         observed_at: obs.observed_at,
         run_id: runId,
@@ -470,7 +486,7 @@ export async function POST(request: Request) {
     const { error: priceErr } = await admin.from("price_history").upsert(
       {
         product_id: productId,
-        observed_date_kst: targetDateKst,
+        observed_date_kst: obsDateKst,
         observed_at: obs.observed_at,
         regular_price_krw: prices.regular_price_krw,
         sale_price_krw: prices.sale_price_krw,

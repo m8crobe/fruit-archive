@@ -17,9 +17,10 @@
    - Wikimedia Commons 오픈 라이선스(`PD`/`CC0`/`CC BY`/`CC BY-SA`) + 농촌진흥청 **공공누리 제1유형** 기반 123종 사진 확보 및 **18종 집중 리뉴얼** 완료(사용자 지적 8종 — 금실·킹스베리·설향·신고배·황금향·남독마이·레드향·천혜향 + 전수 감사 인물/손/꽃 오매칭 10종 전면 교체, 깨진 이미지·인물 사진 **0건**).
    - 최초 대표 사진 탐색·선별은 `Hydrogen` (`Pro` 티어), 스튜디오 배경·구도 편집은 이미지 편집 모델, 일상 3일/7일 가격·뉴스 수집은 `Flash` 모델로 이원화 확정.
    - 메인 화면(`/`) 전체 13개 카드 **100% 사진** 노출, `/fruits` 도감 상위 36개 카드 **100% 사진** 배치.
-3. **비광고성 익명 시세 UI & 내부 DB 전용 판매처 보관:**
+3. **비광고성 익명 시세 UI & 공공 API 90일 시계열 실측 적재 완료 (`DeploymentID r6pz39ptad`):**
    - 공개 화면(`/`, `/fruits/[slug]`, `/data-lab`)에서 판매 채널 구분, 개별 쇼핑몰/마트/백화점명, 외부 구매 링크를 **전면 제거**하여 도감 본연의 에디토리얼 톤을 확보했습니다.
-   - 내부 PostgreSQL(`retailers`, `products`, `price_history`, `product_url`)에는 33개 실측 상품·33건 가격 기록·17종 대표 규격과 출처 URL을 그대로 유지해 가격 검증 및 중복 방지에 활용합니다.
+   - 공공데이터포털(`DATA_GO_KR_API_KEY`) aT/KAMIS 일별·최근일자 소매 가격 API를 연동(`scripts/public_api/collect_at_kamis_prices.py`)해 **20개 과일 품종의 최근 90일 공공 평균 소매가 649건**을 멱등성 적재했습니다(`가격 확보 품종 28종`, `누적 상품 54건`, `누적 가격 기록 682건`, `공공 API 수집 649건`, 국립종자원 품종코드 55,493건 API 정상 확인).
+   - 내부 PostgreSQL(`retailers`, `products`, `price_history`, `product_url`)에는 소비자 실측 33개 상품 + aT/KAMIS 21개 공공 시계열을 분리 관리하며, 공개 화면에는 비광고성 익명 시세 및 90일 변동 그래프만 노출합니다.
 4. **고도화된 웹 UI 및 라이브 브라우저 검증 완료 (`https://preview-qrnl--fruit-archive.amplify.app`):**
    - 홈(`/`), 도감(`/fruits`), 다채널 상세 5곳(`/fruits/shine-muscat`, `/fruits/singo-pear`, `/fruits/fuji-apple`, `/fruits/hwanggeumhyang-benimadonna`, `/fruits/musang-king-durian`), Data Lab(`/data-lab`) 모두 HTTP 200 및 깨진 이미지 0건 확인.
    - 황금향 선물용 분리, 신고배 3채널(무료배송·배송비 포함·배송비 미확인) 비교, Data Lab 실측 KPI(50종·175품종·실물 사진 98종 56%·가격 확보 17종·상품 33개·뉴스 14건) 반영 확인.

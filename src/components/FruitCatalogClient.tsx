@@ -93,7 +93,7 @@ export function FruitCatalogClient({
       if (onlyPhoto && !v.hero_image_path) {
         return false;
       }
-      if (onlyPriced && v.active_offer_count === 0) {
+      if (onlyPriced && v.active_offer_count === 0 && v.public_avg_price_krw === null) {
         return false;
       }
       if (!q) return true;
@@ -130,6 +130,9 @@ export function FruitCatalogClient({
           }
           if ((a.active_offer_count > 0) !== (b.active_offer_count > 0)) {
             return a.active_offer_count > 0 ? -1 : 1;
+          }
+          if ((a.public_avg_price_krw !== null) !== (b.public_avg_price_krw !== null)) {
+            return a.public_avg_price_krw !== null ? -1 : 1;
           }
           if (a.is_in_korea_season_now !== b.is_in_korea_season_now) {
             return a.is_in_korea_season_now ? -1 : 1;
@@ -276,7 +279,7 @@ export function FruitCatalogClient({
                 setVisibleCount(PAGE_SIZE);
               }}
             />
-            현재 판매가 확인 품종만
+            현재 시세·공공평균 확인 품종만
           </label>
         </div>
         <span>

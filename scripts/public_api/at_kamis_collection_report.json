@@ -1,0 +1,225 @@
+{
+  "collected_at": "2026-12-12T18:04:22+09:00",
+  "mapped_series_count": 21,
+  "unique_varieties_count": 20,
+  "total_price_observations": 649,
+  "skipped_generic_or_stale": [
+    "망고/수입",
+    "수박/수박",
+    "멜론/멜론",
+    "블루베리/수입(냉동)",
+    "감귤/시설",
+    "참외/참외",
+    "복숭아/백도",
+    "체리/수입",
+    "참다래/국산",
+    "포도/레드글로브 칠레(~23.5)",
+    "포도/레드글로브 페루(~23.5)",
+    "포도/톰슨 미국(~23.5)",
+    "포도/톰슨 호주(~23.5)",
+    "오렌지/발렌시아 미국",
+    "감귤/감귤",
+    "자몽/수입",
+    "복숭아/유명",
+    "포도/델라웨어",
+    "오렌지/수입",
+    "배/장십랑",
+    "사과/홍옥",
+    "배/만삼길",
+    "복숭아/창방조생"
+  ],
+  "mafra_ksvs_check": {
+    "ok": true,
+    "total_registered_cultivars": 55493,
+    "sample_rows": [
+      {
+        "ROW_NUM": 1,
+        "VAR_CD": "10005000018",
+        "VAR_NM_KOR": "썸머밸리",
+        "VAR_NM_ENG": "Summer Valley"
+      },
+      {
+        "ROW_NUM": 2,
+        "VAR_CD": "10005000019",
+        "VAR_NM_KOR": "퍼플밸리",
+        "VAR_NM_ENG": "Purple Valley"
+      },
+      {
+        "ROW_NUM": 3,
+        "VAR_CD": "10005000020",
+        "VAR_NM_KOR": "태동밸리",
+        "VAR_NM_ENG": "Taedong Valley"
+      }
+    ]
+  },
+  "varieties": [
+    {
+      "slug": "eureka-lemon",
+      "at_label": "레몬/수입 (상품, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 10202,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "fuji-apple",
+      "at_label": "사과/후지 (상품, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 18202,
+      "history_points": 26,
+      "date_span": "2026-10-27 ~ 2026-12-01"
+    },
+    {
+      "slug": "hongro-apple",
+      "at_label": "사과/홍로 (상품, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 22458,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "singo-pear",
+      "at_label": "배/신고 (상품, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 28083,
+      "history_points": 53,
+      "date_span": "2026-09-14 ~ 2026-12-01"
+    },
+    {
+      "slug": "fuyu-persimmon",
+      "at_label": "단감/부유 (상품, 5개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 6149,
+      "history_points": 39,
+      "date_span": "2026-10-07 ~ 2026-12-01"
+    },
+    {
+      "slug": "cavendish-banana",
+      "at_label": "바나나/수입 (상품, 100g)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 318,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "miyagawa-wase-mandarin",
+      "at_label": "감귤/노지 (M과, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 3642,
+      "history_points": 34,
+      "date_span": "2026-10-15 ~ 2026-12-01"
+    },
+    {
+      "slug": "md2-gold-pineapple",
+      "at_label": "파인애플/수입 (상품, 1개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 7405,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "seolhyang-strawberry",
+      "at_label": "딸기/설향 (상품, 500g)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 14909,
+      "history_points": 12,
+      "date_span": "2026-11-16 ~ 2026-12-01"
+    },
+    {
+      "slug": "sinano-gold-apple",
+      "at_label": "사과/시나노골드 (상품, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 17174,
+      "history_points": 34,
+      "date_span": "2026-10-15 ~ 2026-12-01"
+    },
+    {
+      "slug": "sungold-zesy002-kiwi",
+      "at_label": "키위/골드 (상품, 10개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 14728,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "hass-avocado",
+      "at_label": "아보카도/수입 (상품, 1개)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 1782,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "shine-muscat",
+      "at_label": "포도/샤인머스켓 (L과, 2kg)",
+      "latest_date": "2026-12-01",
+      "latest_price_krw": 10969,
+      "history_points": 31,
+      "date_span": "2026-09-02 ~ 2026-12-01"
+    },
+    {
+      "slug": "campbell-early-grape",
+      "at_label": "포도/캠벨얼리 (L과, 1kg)",
+      "latest_date": "2026-11-05",
+      "latest_price_krw": 7971,
+      "history_points": 31,
+      "date_span": "2026-08-07 ~ 2026-11-05"
+    },
+    {
+      "slug": "kyoho-geobong-grape",
+      "at_label": "포도/거봉 (L과, 2kg)",
+      "latest_date": "2026-10-22",
+      "latest_price_krw": 17680,
+      "history_points": 31,
+      "date_span": "2026-07-24 ~ 2026-10-22"
+    },
+    {
+      "slug": "navel-orange",
+      "at_label": "오렌지/네이블 호주 (상품, 10개)",
+      "latest_date": "2026-10-14",
+      "latest_price_krw": 17100,
+      "history_points": 9,
+      "date_span": "2026-08-27 ~ 2026-10-14"
+    },
+    {
+      "slug": "wonhwang-pear",
+      "at_label": "배/원황 (상품, 10개)",
+      "latest_date": "2026-09-28",
+      "latest_price_krw": 29863,
+      "history_points": 33,
+      "date_span": "2026-08-10 ~ 2026-09-28"
+    },
+    {
+      "slug": "tsugaru-apple",
+      "at_label": "사과/쓰가루(아오리) (상품, 10개)",
+      "latest_date": "2026-09-07",
+      "latest_price_krw": 20878,
+      "history_points": 37,
+      "date_span": "2026-07-15 ~ 2026-09-07"
+    },
+    {
+      "slug": "hayward-green-kiwi",
+      "at_label": "참다래/그린 뉴질랜드 (상품, 10개)",
+      "latest_date": "2026-08-31",
+      "latest_price_krw": 11645,
+      "history_points": 32,
+      "date_span": "2026-06-02 ~ 2026-08-31"
+    },
+    {
+      "slug": "navel-orange",
+      "at_label": "오렌지/네이블 미국 (상품, 10개)",
+      "latest_date": "2026-07-02",
+      "latest_price_krw": 18925,
+      "history_points": 31,
+      "date_span": "2026-04-03 ~ 2026-07-02"
+    },
+    {
+      "slug": "mba-meoru-grape",
+      "at_label": "포도/MBA (L과, 1kg)",
+      "latest_date": "2025-11-12",
+      "latest_price_krw": 6283,
+      "history_points": 30,
+      "date_span": "2025-09-25 ~ 2025-11-12"
+    }
+  ]
+}

@@ -213,3 +213,25 @@
   - `/fruits`: 전체 175종 중 123/123 사진 HTTP 200/304(실패 0건), 교체 `?v=2` 19종(신규 18 + 기존 엔비사과) 정상 로드 확인.
   - `/fruits/singo-pear`: 신규 신고 배 스튜디오 사진(`/images/varieties/singo-pear.jpg?v=2`) 및 익명 `시장 시세 및 가격 변동 아카이브`·`포장 규격별 확인 시세`·`시세 변동 추이` 정상 표시, 판매처명·판매채널·쇼핑 구매 링크 **0건** 확인.
   - `/data-lab`: `가격 수집 · 내부 보관 원칙` 섹션 정상 표시, `판매 채널별 수집 현황` 표 완전 제거 확인.
+
+---
+
+## 2026-12-12 (공공 API 키 연동 — aT/KAMIS 20개 품종 90일 공식 소매 시세 649건 실측 적재 및 라이브 그래프 검증)
+
+### 1. 주요 작업 내용
+- **사용자 발급 공공 인증키 안전 저장 (`.secrets/api_keys.env`, Git 커밋 차단 확인):**
+  - 공공데이터포털(`data.go.kr`) 통합 키(`DATA_GO_KR_API_KEY`) 및 농림축산식품 공공데이터 포털(`data.mafra.go.kr`) 키(`MAFRA_API_KEY`)를 로컬 `.secrets/`에 저장하고 실응답 HTTP 200 검증 완료.
+  - 국립종자원 품종코드 API(`Grid_20200114000000000604_1`) 실응답 확인(`INFO-000`, 등록 품종코드 **55,493건**).
+- **결정론적 aT/KAMIS 공공 시세 수집 모듈 구현 (`scripts/public_api/collect_at_kamis_prices.py`):**
+  - `apis.data.go.kr/B552845/recent/price` 및 `B552845/perDay/price` (`cond[ctgry_cd::EQ]` + 30일 분할 조회) 연동.
+  - 품종명이 1:1 정확 일치하는 **20개 과일 품종(21개 시계열)**만 엄격 매핑(냉동 블루베리·다품종 혼재 일반 품목·2025년 이전 구 조사 중단 항목 배제, 개수 단위 중량 임의 추정 금지) → 최근 90일 일별 전국 소매 중앙값 **649건** 수집 완료.
+- **다중 날짜 멱등성 적재 및 공공 평균 시세 UI 지원 (`DeploymentID r6pz39ptad`):**
+  - `src/app/api/ingest/route.ts`: 관측치별 `observed_date_kst` 날짜 오름차순 적재 지원(90일 과거 백필 시 최신 상태 유지).
+  - `src/lib/fruit-data.ts`, `VarietyCard.tsx`, `FruitCatalogClient.tsx`, `InteractivePriceSection.tsx`: 소비자 실판매가와 공공 평균 소매가(`aT/KAMIS`)를 엄격히 분리하면서도, 개별 실판매가가 아직 없는 품종은 `공공 평균` 배지 및 90일 공공 시세 추이 그래프·통계를 정직하게 표시하도록 확장.
+
+### 2. 검증한 사항 (AWS DB 멱등성 및 라이브 브라우저 실측)
+- **8개 배치 적재 (`run_id=7..14`) & 재실행 멱등성 검증:** 649건 전원 HTTP 200·거부 0건, Batch 8 재전송 시 `products=54`, `price_history=682` 완전 동일(`IDEMPOTENT=True`).
+- **라이브 브라우저 검증 (`https://preview-qrnl--fruit-archive.amplify.app`):**
+  - `/data-lab`: `가격 확보 품종 28종`, `누적 상품 54건`, `누적 가격 기록 682건`, `공공 API 수집 649건` 실측 반영 확인.
+  - `/fruits`: `현재 시세·공공평균 확인 품종만` 필터 시 **27종**(시장 시세 16 + 공공 평균 11) 표시 확인.
+  - `/fruits/hongro-apple`: `공공기관 조사 평균 소매가 (aT/KAMIS)` `22,458원` 및 90일 실제 시계열 변동 그래프(31회 조사·최저 19,800원·최고 25,900원·30일 평균 23,394원·전일 대비 6.8% 하락), 판매처·구매 링크 0건 확인.

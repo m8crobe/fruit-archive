@@ -166,6 +166,10 @@ export interface EnrichedVariety extends FruitVariety {
   min_in_stock_price_krw: number | null;
   min_in_stock_per_100g_krw: number | null;
   active_offer_count: number;
+  public_avg_price_krw: number | null;
+  public_avg_per_100g_krw: number | null;
+  public_avg_spec_label: string | null;
+  public_avg_date: string | null;
   is_in_korea_season_now: boolean;
 }
 
@@ -484,6 +488,7 @@ export async function getCatalogData(): Promise<{
       volRes,
       matchRes,
       prodRes,
+      retailerRes,
       priceRes,
       newsRes,
     ] = await Promise.all([
@@ -507,13 +512,24 @@ export async function getCatalogData(): Promise<{
         .limit(1000),
       client
         .from("products")
-        .select("id, current_status, is_gift_set, quality_tier, package_spec_key")
+        .select("id, retailer_id, current_status, is_gift_set, quality_tier, package_spec_key, package_spec_label")
         .limit(1000),
       client
-        .from("price_history")
-        .select("product_id, observed_date_kst, effective_public_price_krw, price_per_100g_krw")
-        .order("observed_date_kst", { ascending: false })
-        .limit(1000),
+        .from("retailers")
+        .select("id, retailer_group")
+        .limit(100),
+      fetchAll<{
+        product_id: number;
+        observed_date_kst: string;
+        effective_public_price_krw: number | null;
+        price_per_100g_krw: number | null;
+      }>(
+        "price_history",
+        "product_id, observed_date_kst, effective_public_price_krw, price_per_100g_krw",
+        "observed_date_kst",
+        false,
+        5,
+      ),
       client
         .from("news_articles")
         .select("*")
@@ -571,28 +587,47 @@ export async function getCatalogData(): Promise<{
       }
     });
 
-    // 품종별 최신 판매 중 상품가(대표 규격 / 100g당 환산가) 집계
+    // 품종별 최신 판매 중 상품가(소비자 유통 표본 vs 공공기관 평균 소매가 엄격 분리)
+    const retailerGroupMap = new Map<number, string>();
+    for (const r of retailerRes.data ?? []) {
+      retailerGroupMap.set(Number(r.id), String(r.retailer_group ?? "hypermarket"));
+    }
+
     const prodMap = new Map<
       number,
-      { current_status: string; is_gift_set: boolean; quality_tier: string; package_spec_key: string | null }
+      {
+        retailer_group: string;
+        current_status: string;
+        is_gift_set: boolean;
+        quality_tier: string;
+        package_spec_key: string | null;
+        package_spec_label: string | null;
+      }
     >();
     for (const p of prodRes.data ?? []) {
       prodMap.set(Number(p.id), {
+        retailer_group: retailerGroupMap.get(Number(p.retailer_id)) ?? "hypermarket",
         current_status: String(p.current_status),
         is_gift_set: Boolean(p.is_gift_set),
         quality_tier: String(p.quality_tier ?? "standard"),
         package_spec_key: p.package_spec_key ? String(p.package_spec_key) : null,
+        package_spec_label: p.package_spec_label ? String(p.package_spec_label) : null,
       });
     }
 
     const latestPriceByProd = new Map<
       number,
-      { effective_public_price_krw: number | null; price_per_100g_krw: number | null }
+      {
+        observed_date_kst: string;
+        effective_public_price_krw: number | null;
+        price_per_100g_krw: number | null;
+      }
     >();
     for (const h of priceRes.data ?? []) {
       const pid = Number(h.product_id);
       if (!latestPriceByProd.has(pid)) {
         latestPriceByProd.set(pid, {
+          observed_date_kst: String(h.observed_date_kst),
           effective_public_price_krw: h.effective_public_price_krw
             ? Number(h.effective_public_price_krw)
             : null,
@@ -624,11 +659,32 @@ export async function getCatalogData(): Promise<{
       const activePer100gStandard: number[] = [];
       const activePer100gFallback: number[] = [];
       let activeOfferCount = 0;
+      let publicAvg: {
+        price: number;
+        per100g: number | null;
+        specLabel: string | null;
+        date: string;
+      } | null = null;
 
       for (const pid of pids) {
         const p = prodMap.get(pid);
         const lp = latestPriceByProd.get(pid);
-        if (!p || p.current_status !== "in_stock" || !lp?.effective_public_price_krw) {
+        if (!p || !lp?.effective_public_price_krw) {
+          continue;
+        }
+        // 공공기관 조사 평균 소매가(aT/KAMIS)는 소비자 유통 표본과 엄격 분리
+        if (p.retailer_group === "public_retail_avg" || p.retailer_group === "wholesale_market") {
+          if (!publicAvg || lp.observed_date_kst > publicAvg.date) {
+            publicAvg = {
+              price: lp.effective_public_price_krw,
+              per100g: lp.price_per_100g_krw,
+              specLabel: p.package_spec_label,
+              date: lp.observed_date_kst,
+            };
+          }
+          continue;
+        }
+        if (p.current_status !== "in_stock") {
           continue;
         }
         activeOfferCount += 1;
@@ -663,6 +719,10 @@ export async function getCatalogData(): Promise<{
         min_in_stock_price_krw: activePrices.length > 0 ? Math.min(...activePrices) : null,
         min_in_stock_per_100g_krw: activePer100g.length > 0 ? Math.min(...activePer100g) : null,
         active_offer_count: activeOfferCount,
+        public_avg_price_krw: publicAvg?.price ?? null,
+        public_avg_per_100g_krw: publicAvg?.per100g ?? null,
+        public_avg_spec_label: publicAvg?.specLabel ?? null,
+        public_avg_date: publicAvg?.date ?? null,
         is_in_korea_season_now: inSeason,
       };
     });
