@@ -40,14 +40,21 @@
         "max_enrichment_varieties": 8
       },
       "tasks": [
-        { "task": "new_variety_discovery", "interval_days": 7 },
-        { "task": "news_and_launch", "interval_days": 7 },
-        { "task": "variety_enrichment", "interval_days": 7 },
-        { "task": "search_popularity_trend", "interval_days": 7 },
-        { "task": "official_cultivar_registry", "interval_days": 30 },
-        { "task": "uncertain_data_reverification", "interval_days": null, "mode": "on_demand" }
+        { "task": "new_variety_discovery", "interval_days": 7, "model": "Flash" },
+        { "task": "news_and_launch", "interval_days": 7, "model": "Flash" },
+        { "task": "variety_enrichment", "interval_days": 7, "model": "Flash" },
+        { "task": "initial_hero_photo_curation", "interval_days": null, "mode": "once_per_variety", "model": "Hydrogen", "model_tier": "pro", "photo_edit_model": "Hydrogen / Image-Edit", "min_candidates_to_inspect": 5 },
+        { "task": "search_popularity_trend", "interval_days": 7, "model": "rule_code" },
+        { "task": "official_cultivar_registry", "interval_days": 30, "model": "rule_code" },
+        { "task": "uncertain_data_reverification", "interval_days": null, "mode": "on_demand", "model": "Hydrogen" }
       ]
     }
+  },
+  "model_tier_policy": {
+    "routine_price_and_news": "Flash",
+    "initial_fruit_photo_discovery": "Hydrogen (상위 멀티모달 비전 모델 / Pro 티어 — 품종당 최초 1회 후보 4~5장 이상 육안 비교 선별)",
+    "initial_fruit_photo_editing": "Hydrogen + 이미지 편집 모델 (변형 허용 오픈 라이선스 원본 실사의 어수선한 배경 정리·구도 크롭·먹음직스러운 스튜디오 톤 보정, 과일 본체 임의 생성 금지)",
+    "note": "최초 대표 사진 선정·배경 편집은 품종당 1회성 고품질 시각 작업이므로 Hydrogen(Pro)과 편집 성능이 우수한 모델을 사용하고, 이미 확정된 사진은 반복 탐색하지 않음"
   },
   "public_api_refresh_hints": {
     "ksvs_pvp": { "provider_update_cycle": "월간/수시", "recommended_interval_days": 30 },

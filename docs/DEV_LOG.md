@@ -185,3 +185,6 @@
   - 도감(`/fruits`): 기본 화면 상위 36/36 카드 100% 실물 사진, `실물 사진 확보 품종만` 필터 정확히 **123종**, `딸기` 카테고리 국산 6품종 실사 렌더링 확인.
   - 상세(`/fruits/kingsberry-strawberry`, `/fruits/yellow-dream-nectarine`): 실사 로딩 및 `공공누리 제1유형: 출처표시` 출처 표기 확인.
   - Data Lab(`/data-lab`): `실물 사진 확보 123종 (70%)` KPI 반영 확인.
+
+### 3. 모델 이원화 정책 반영 (사용자 지시사항)
+- **결정 사항:** 일상적인 3일/7일 반복 수집(`Fruit Price Tracker`, 텍스트 탐색·뉴스 분류)은 `Flash` 모델을 유지하되, **신규 품종의 최초 대표 사진 탐색·후보 4~5장 시각 비교 선별은 `Hydrogen` (`Pro` 티어)**, **원본 실사(변형 허용 라이선스 한정)의 배경 정리·스튜디오 톤 편집은 편집 성능이 우수한 이미지 편집 모델**을 사용하도록 `config/collection_schedule.json`, `agents/FRUIT_DISCOVERY.md`, `agents/DISCOVERY.md`, `docs/AI_DESIGN.md`에 공식 반영함.
