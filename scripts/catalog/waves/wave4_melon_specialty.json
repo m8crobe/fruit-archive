@@ -1,0 +1,312 @@
+{
+  "wave_title": "Wave 4 — 박과·멜론·석류·특수과일 (수박·참외·멜론·석류·매실·아로니아·크랜베리·비파)",
+  "categories": [
+    { "slug": "watermelon", "name_ko": "수박", "name_en": "Watermelon", "scientific_genus": "Citrullus lanatus", "description_ko": "여름철 국내 대표 대형 수박부터 애플수박·흑미수박·망고수박·씨없는 수박 품종군" },
+    { "slug": "chamoe", "name_ko": "참외", "name_en": "Korean Melon (Chamoe)", "scientific_genus": "Cucumis melo var. makuwa", "description_ko": "경북 성주 등 국내에서 집중 재배되는 아삭하고 달콤한 한국 대표 여름 박과 과일" },
+    { "slug": "melon", "name_ko": "멜론", "name_en": "Melon", "scientific_genus": "Cucumis melo", "description_ko": "네트 머스크멜론부터 칸탈로프·허니듀·하미과·백자멜론·양구 파파야멜론 품종군" },
+    { "slug": "pomegranate", "name_ko": "석류", "name_en": "Pomegranate", "scientific_genus": "Punica granatum", "description_ko": "가을~겨울 미국 캘리포니아·우즈베키스탄 수입산과 전남 고흥 국산 석류 품종군" },
+    { "slug": "maesil", "name_ko": "매실", "name_en": "Korean Apricot (Maesil)", "scientific_genus": "Prunus mume", "description_ko": "전남 광양·경남 하동에서 5~6월 출하되는 청매실·황매실 품종군" },
+    { "slug": "aronia", "name_ko": "아로니아", "name_en": "Aronia (Chokeberry)", "scientific_genus": "Aronia melanocarpa", "description_ko": "안토시아닌 함량이 높은 국내 재배 검보라색 베리류" },
+    { "slug": "cranberry", "category_order": 34, "name_ko": "크랜베리", "name_en": "Cranberry", "scientific_genus": "Vaccinium macrocarpon", "description_ko": "가을·겨울 북미에서 수입되어 생과로도 유통되는 새콤한 붉은 베리" },
+    { "slug": "loquat", "name_ko": "비파", "name_en": "Loquat", "scientific_genus": "Eriobotrya japonica", "description_ko": "전남 완도·경남 남해·제주에서 5~6월 출하되는 부드럽고 향긋한 남해안 특산 과일" }
+  ],
+  "brands": [],
+  "varieties": [
+    {
+      "slug": "sambok-honey-watermelon", "category_slug": "watermelon", "official_cultivar_name": "Sambok Kkul",
+      "name_ko": "삼복꿀수박 (일반 대형수박)", "name_en": "Sambok Honey Watermelon",
+      "developer_country": "대한민국", "breeder_org": "대한민국 종묘사 육성 · 국내 여름 수박 대표",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "진녹색 호피 무늬 과피와 선명한 붉은 과육", "avg_weight_g": 7500, "brix_min": 11.0, "brix_max": 13.0,
+      "acidity_note": "산미 없이 시원하고 청량한 단맛", "aroma_note": "시원한 여름 수박 향", "texture_note": "아삭하고 수분이 매우 풍부함",
+      "ripening_required": false, "storage_guide": "통수박은 서늘한 곳 보관, 자른 뒤에는 밀폐 용기에 냉장 보관",
+      "diff_from_common": "국내 여름 대형마트 수박 매대를 대표하는 주력 호피 대형 수박 품종군입니다.",
+      "aliases": ["삼복꿀수박", "일반 수박", "하우스 수박"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 8, "peak_months": [6, 7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 9, "peak_months": [6, 7, 8] }
+      ],
+      "search_keyword": "삼복꿀수박",
+      "en_wiki": "Watermelon", "ko_wiki": "수박", "commons_query": "Watermelon slice white background"
+    },
+    {
+      "slug": "heukmi-black-watermelon", "category_slug": "watermelon", "official_cultivar_name": "Black-rind Watermelon (흑피수박)",
+      "name_ko": "흑미수박 (블랙수박)", "name_en": "Black-Rind Watermelon",
+      "developer_country": "대한민국", "breeder_org": "국내 종묘 육성 · 고창/부여/함안 재배",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "줄무늬 없이 짙은 흑녹색의 광택 과피와 진붉은 과육", "avg_weight_g": 5500, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "일반 수박보다 진하고 깊은 단맛", "aroma_note": "달콤한 수박 향", "texture_note": "과육이 더 아삭하고 치밀함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "검붉은 짙은 초록 껍질에 일반 수박보다 1~2°Bx 높은 고당도로 프리미엄 수박 시장을 연 흑피 수박입니다.",
+      "aliases": ["흑미수박", "흑피수박", "블랙수박"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 8, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 8, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "흑미수박",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 고당도 흑피수박 대표 유통 품종 흑미수박" }]
+    },
+    {
+      "slug": "apple-mini-watermelon", "category_slug": "watermelon", "official_cultivar_name": "Apple Watermelon (미니수박)",
+      "name_ko": "애플수박", "name_en": "Apple Mini Watermelon",
+      "developer_country": "대한민국", "breeder_org": "경북 문경·충남 논산 등 국내 1인용 소과종 보급",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "사과보다 약간 큰 1kg 내외의 얇은 껍질 미니 수박", "avg_weight_g": 1100, "brix_min": 11.0, "brix_max": 12.5,
+      "acidity_note": "가볍고 산뜻한 단맛", "aroma_note": "맑은 수박 향", "texture_note": "껍질이 매우 얇아 사과처럼 깎아 먹을 수 있고 아삭함",
+      "ripening_required": false, "storage_guide": "냉장고에 통째로 보관 가능",
+      "diff_from_common": "1~2인 가구 증가와 함께 공중 유인 재배로 급성장한 1kg 내외의 미니 수박입니다.",
+      "aliases": ["애플수박", "미니수박"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 8, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 8, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "애플수박",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 소형 공중재배 특화 품종 애플수박" }]
+    },
+    {
+      "slug": "black-mango-watermelon", "category_slug": "watermelon", "official_cultivar_name": "Black Boss (노란과육 수박)",
+      "name_ko": "블랙망고수박", "name_en": "Yellow-Flesh Black Watermelon",
+      "developer_country": "대한민국", "breeder_org": "국내 종묘 육성 · 함안/부여 재배",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "짙은 흑녹색 타원형 껍질과 망고처럼 선명한 노란 과육", "avg_weight_g": 3500, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "깔끔하고 꿀처럼 진한 단맛", "aroma_note": "산뜻한 수박 향", "texture_note": "아삭하고 시원함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "겉은 흑피 수박, 속은 선명한 노란색 과육을 지닌 이색 소·중과 수박으로 대형마트·마켓컬리에서 인기입니다.",
+      "aliases": ["블랙망고수박", "망고수박", "노란수박"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 8, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 8, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "블랙망고수박",
+      "use_wiki_image": false, "commons_query": "Yellow watermelon slice",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 함안·부여 등 재배 노란 과육 흑피수박 블랙망고수박" }]
+    },
+    {
+      "slug": "mudeungsan-watermelon", "category_slug": "watermelon", "official_cultivar_name": "Mudeungsan Watermelon",
+      "name_ko": "무등산수박 (푸랭이)", "name_en": "Mudeungsan Watermelon",
+      "developer_country": "대한민국", "breeder_org": "광주 무등산 금곡동 전통 재래종",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "줄무늬 없는 짙은 초록빛의 10~20kg 초대형 수박", "avg_weight_g": 12000, "brix_min": 10.5, "brix_max": 12.0,
+      "acidity_note": "자극적이지 않고 깊은 전통 단맛", "aroma_note": "구수하고 은은한 수박 향", "texture_note": "과육이 부드럽고 목 넘김이 시원함",
+      "ripening_required": false, "storage_guide": "서늘한 곳 보관",
+      "diff_from_common": "광주 무등산 고랭지에서 극소수 농가만 명맥을 잇는 희귀 전통 초대형 수박입니다.",
+      "aliases": ["무등산수박", "푸랭이수박"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "무등산수박",
+      "ko_wiki": "무등산수박", "use_wiki_image": false
+    },
+
+    {
+      "slug": "geumssaragi-chamoe", "category_slug": "chamoe", "official_cultivar_name": "Geumssaragi Euncheon (금싸라기은천)",
+      "name_ko": "성주 꿀참외 (금싸라기 계열)", "name_en": "Korean Melon (Chamoe)",
+      "developer_country": "대한민국", "breeder_org": "대한민국 종묘 육성 · 경북 성주 주산",
+      "cultivation_countries": ["대한민국"], "developed_year": 1984,
+      "appearance_color": "선명한 노란 과피에 하얀 세로 골이 뚜렷한 타원형", "avg_weight_g": 330, "brix_min": 13.0, "brix_max": 16.0,
+      "acidity_note": "산미 없이 시원하고 꿀처럼 달콤한 태좌(속)와 아삭한 과육", "aroma_note": "화사하고 달콤한 한국 참외 특유의 향", "texture_note": "아삭하고 청량함",
+      "ripening_required": false, "storage_guide": "신문지·비닐에 싸서 냉장 보관(물기 제거)",
+      "diff_from_common": "경북 성주가 전국 생산의 70% 이상을 차지하는 한국 고유 참외의 표준 품종군(금싸라기·오복꿀·스마트꿀)입니다.",
+      "aliases": ["성주참외", "꿀참외", "금싸라기 참외", "오복꿀참외"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 3, "end_month": 8, "peak_months": [5, 6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 2, "end_month": 9, "peak_months": [5, 6, 7] }
+      ],
+      "search_keyword": "성주 참외",
+      "en_wiki": "Oriental melon", "ko_wiki": "참외", "commons_query": "Korean melon chamoe"
+    },
+    {
+      "slug": "gaeguri-chamoe", "category_slug": "chamoe", "official_cultivar_name": "Gaeguri Chamoe (재래종)",
+      "name_ko": "개구리참외 (전통 재래참외)", "name_en": "Gaeguri Heirloom Korean Melon",
+      "developer_country": "대한민국", "breeder_org": "대한민국 전통 재래종",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "개구리 등처럼 초록 얼룩무늬가 있는 둥근 껍질과 연초록 과육", "avg_weight_g": 450, "brix_min": 11.0, "brix_max": 13.5,
+      "acidity_note": "담백하고 은은한 옛 참외 단맛", "aroma_note": "진한 멜론·옛 참외 향", "texture_note": "노란 참외보다 부드럽고 멜론에 가까운 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "노란 금싸라기 참외가 대중화되기 전 한국인이 먹던 재래종 참외로, 여름철 산지 직송으로 희귀 유통됩니다.",
+      "aliases": ["개구리참외", "재래참외", "청참외"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7, 8] }
+      ],
+      "search_keyword": "개구리참외",
+      "ko_wiki": "참외", "use_wiki_image": false
+    },
+
+    {
+      "slug": "earls-musk-melon", "category_slug": "melon", "official_cultivar_name": "Earl's Favourite (얼스 머스크멜론)",
+      "name_ko": "머스크멜론 (얼스멜론)", "name_en": "Earl's Musk Melon",
+      "developer_country": "영국", "breeder_org": "영국 육성 · 일본/한국(곡성·부여·담양) 개량 보급",
+      "cultivation_countries": ["대한민국", "일본"],
+      "appearance_color": "촘촘한 그물무늬(네트)가 돋보이는 연녹색 구형과 녹색 과육", "avg_weight_g": 1800, "brix_min": 14.0, "brix_max": 17.0,
+      "acidity_note": "산미 없이 농후하고 고급스러운 단맛", "aroma_note": "짙고 우아한 머스크 향", "texture_note": "후숙하면 숟가락으로 떠먹을 만큼 부드럽고 즙이 넘침",
+      "ripening_required": true, "storage_guide": "실온에서 배꼽 부분이 살짝 말랑해질 때까지 2~4일 후숙 후 먹기 전 냉장",
+      "diff_from_common": "국내 백화점·선물용 멜론 시장을 대표하는 고급 네트 머스크멜론입니다.",
+      "aliases": ["머스크멜론", "얼스멜론", "곡성 멜론", "K-멜론"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 10, "peak_months": [6, 7, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 11, "peak_months": [6, 7, 8, 9] }
+      ],
+      "search_keyword": "머스크멜론",
+      "en_wiki": "Muskmelon", "commons_query": "Japanese muskmelon halved"
+    },
+    {
+      "slug": "cantaloupe-melon", "category_slug": "melon", "official_cultivar_name": "Cucumis melo var. cantalupensis",
+      "name_ko": "칸탈로프 멜론 (적육 멜론)", "name_en": "Cantaloupe Melon",
+      "developer_country": "이탈리아", "breeder_org": "지중해·프랑스 아비뇽 기원 · 국내(남원·함안 등) 재배 확대",
+      "cultivation_countries": ["프랑스", "미국", "대한민국"],
+      "appearance_color": "그물무늬 껍질 속 선명한 주황빛 적육 과육", "avg_weight_g": 1600, "brix_min": 13.0, "brix_max": 16.0,
+      "acidity_note": "깊고 농축된 단맛과 은은한 상쾌함", "aroma_note": "일반 녹육 멜론보다 훨씬 진하고 이국적인 향", "texture_note": "쫀득하면서도 부드럽고 베타카로틴이 풍부함",
+      "ripening_required": true, "storage_guide": "실온 2~3일 후숙 후 냉장 보관",
+      "diff_from_common": "주황색 과육과 베타카로틴·SOD 성분으로 주목받으며 국내 남원·춘천 등지에서도 활발히 재배·출하되는 프리미엄 멜론입니다.",
+      "aliases": ["칸탈로프", "칸탈로프 멜론", "적육멜론"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 9, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 10, "peak_months": [7, 8] }
+      ],
+      "search_keyword": "칸탈로프 멜론",
+      "en_wiki": "Cantaloupe", "commons_query": "Cantaloupe halved white background"
+    },
+    {
+      "slug": "honeydew-melon", "category_slug": "melon", "official_cultivar_name": "Cucumis melo (Inodorus Group)",
+      "name_ko": "허니듀 멜론", "name_en": "Honeydew Melon",
+      "developer_country": "프랑스", "breeder_org": "프랑스 화이트 앙티브 기원 · 미국/중남미 주산",
+      "cultivation_countries": ["미국", "멕시코", "과테말라", "대한민국"],
+      "appearance_color": "그물무늬 없이 매끈한 미색·연노랑 껍질과 맑은 연두색 과육", "avg_weight_g": 2000, "brix_min": 12.0, "brix_max": 15.0,
+      "acidity_note": "산미 없이 맑고 시원한 꿀 단맛", "aroma_note": "머스크멜론보다 순하고 깔끔한 향", "texture_note": "아삭함과 부드러움의 중간, 과즙이 매우 풍부함",
+      "ripening_required": true, "storage_guide": "실온 1~3일 후숙 후 냉장 보관",
+      "diff_from_common": "네트가 없는 매끈한 껍질과 맑은 단맛이 특징이며 국내 수입 과일 코너와 호텔 뷔페·마켓컬리에서 널리 유통됩니다.",
+      "aliases": ["허니듀", "허니듀 멜론"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 6, "end_month": 10, "peak_months": [7, 8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [6, 7, 8, 9] }
+      ],
+      "search_keyword": "허니듀 멜론",
+      "en_wiki": "Honeydew (melon)"
+    },
+    {
+      "slug": "hami-melon", "category_slug": "melon", "official_cultivar_name": "Hami Melon (하미과)",
+      "name_ko": "하미과 멜론", "name_en": "Hami Melon",
+      "developer_country": "중국", "breeder_org": "중국 신장 하미 기원 · 국내(춘천·부여·양구) 재배",
+      "cultivation_countries": ["중국", "대한민국"],
+      "appearance_color": "길쭉한 럭비공 모양의 황록색 네트 껍질과 주황빛 과육", "avg_weight_g": 2000, "brix_min": 14.0, "brix_max": 17.0,
+      "acidity_note": "산미 없이 매우 달콤하고 시원함", "aroma_note": "달콤하고 은은한 멜론 향", "texture_note": "일반 머스크멜론과 달리 후숙 없이도 참외처럼 아삭아삭함",
+      "ripening_required": false, "storage_guide": "바로 냉장 보관 후 차갑게 아삭하게 섭취",
+      "diff_from_common": "중국 황실 진상품으로 유명한 아삭한 식감의 주황색 멜론으로 국내 농가 재배가 확대되어 여름철 인기리에 판매됩니다.",
+      "aliases": ["하미과", "하미과 멜론"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 9, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 9, "peak_months": [7, 8] }
+      ],
+      "search_keyword": "하미과 멜론",
+      "en_wiki": "Hami melon"
+    },
+    {
+      "slug": "baekja-melon", "category_slug": "melon", "official_cultivar_name": "Baekja Melon (설향·백자 멜론)",
+      "name_ko": "백자멜론 (세지멜론)", "name_en": "Baekja White Melon",
+      "developer_country": "대한민국", "breeder_org": "국내 보급 · 전남 나주 세지/충남 부여 특산",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "백자처럼 하얀 껍질에 연두 줄무늬가 도는 무네트 멜론", "avg_weight_g": 1200, "brix_min": 15.0, "brix_max": 18.0,
+      "acidity_note": "매우 진하고 맑은 단맛", "aroma_note": "참외와 멜론이 섞인 상쾌한 향", "texture_note": "아삭하고 부드러운 껍질 근처까지 달콤함",
+      "ripening_required": false, "storage_guide": "서늘한 실온 1일 후 냉장 보관",
+      "diff_from_common": "나주 세지면 특산으로 유명한 하얀 무네트 멜론으로, 봄철(4~6월) 높은 당도와 아삭한 식감으로 인기가 높습니다.",
+      "aliases": ["백자멜론", "세지멜론", "양구 파파야멜론"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 4, "end_month": 6, "peak_months": [5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 7, "peak_months": [5, 6] }
+      ],
+      "search_keyword": "백자멜론",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "전남 나주 세지 등 국내 봄철 특산 무네트 고당도 백자멜론" }]
+    },
+
+    {
+      "slug": "wonderful-pomegranate", "category_slug": "pomegranate", "official_cultivar_name": "Wonderful",
+      "name_ko": "원더풀 석류 (캘리포니아 석류)", "name_en": "Wonderful Pomegranate",
+      "developer_country": "미국", "breeder_org": "미국 플로리다 발견 · 캘리포니아 보급 (1896)",
+      "cultivation_countries": ["미국", "이스라엘", "우즈베키스탄", "대한민국"], "developed_year": 1896,
+      "appearance_color": "짙은 홍색 껍질 속 보석 같은 선홍색 알갱이(가종피)", "avg_weight_g": 400, "brix_min": 15.0, "brix_max": 17.5,
+      "acidity_note": "진한 단맛과 상큼·짜릿한 산미의 조화", "aroma_note": "은은한 루비 베리 향", "texture_note": "톡톡 터지는 과즙과 아삭한 작은 씨",
+      "ripening_required": false, "storage_guide": "통석류는 서늘하거나 냉장 보관 시 1~2개월 이상 저장 가능",
+      "diff_from_common": "가을~겨울 국내 대형마트·코스트코·마켓컬리에서 가장 널리 판매되는 미국 캘리포니아산 석류 대표 품종입니다.",
+      "aliases": ["석류", "캘리포니아 석류", "원더풀 석류", "고흥 석류"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [10, 11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 2, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "생석류",
+      "en_wiki": "Pomegranate", "ko_wiki": "석류", "commons_query": "Pomegranate opened white background"
+    },
+    {
+      "slug": "namgo-maesil", "category_slug": "maesil", "official_cultivar_name": "Nanko (남고)",
+      "name_ko": "남고 매실 (황매실·청매실)", "name_en": "Nanko (Namgo) Maesil",
+      "developer_country": "일본", "breeder_org": "일본 와카야마현 선발 · 전남 광양/하동 주력",
+      "cultivation_countries": ["대한민국", "일본"],
+      "appearance_color": "초록빛 청매실에서 완숙 시 노랗고 붉은 볼이 드는 황매실 대과", "avg_weight_g": 28, "brix_min": null, "brix_max": null,
+      "acidity_note": "구연산이 풍부한 강한 신맛(청·장아찌·매실주용 생과)", "aroma_note": "황매실 시 살구처럼 황홀한 향기", "texture_note": "과육이 두껍고 씨가 작아 수율이 매우 높음",
+      "ripening_required": false, "storage_guide": "생매실은 구입 즉시 세척해 활용(상온 보관 시 황매실로 후숙됨)",
+      "diff_from_common": "국내 매실 주산지(광양·하동·순천)에서 가장 높은 평가를 받는 대과·다육 대표 품종입니다.",
+      "aliases": ["남고매실", "황매실", "청매실", "광양 매실"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 6, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 6, "peak_months": [6] }
+      ],
+      "search_keyword": "남고 매실",
+      "en_wiki": "Prunus mume", "ko_wiki": "매실"
+    },
+    {
+      "slug": "nero-aronia", "category_slug": "aronia", "official_cultivar_name": "Nero",
+      "name_ko": "네로 아로니아", "name_en": "Nero Aronia (Black Chokeberry)",
+      "developer_country": "체코", "breeder_org": "체코 육성 · 폴란드/대한민국 재배 주력",
+      "cultivation_countries": ["대한민국", "폴란드", "체코"],
+      "appearance_color": "광택 있는 검보라색 소립 송이", "avg_weight_g": 2, "brix_min": 14.0, "brix_max": 17.0,
+      "acidity_note": "안토시아닌·탄닌 함량이 매우 높아 떫은맛이 강함", "aroma_note": "짙은 다크 베리 향", "texture_note": "단단하고 껍질이 두꺼움(냉동 후숙 시 떫은맛 감소)",
+      "ripening_required": true, "storage_guide": "수확 후 냉동 보관하면 떫은맛이 부드러워져 스무디·요거트 활용 용이",
+      "diff_from_common": "국내 여름철(8월) 단양·옥천·고창 등에서 생과로 출하되는 안토시아닌 고함량 베리 대표 품종입니다.",
+      "aliases": ["아로니아", "블랙초크베리", "네로 아로니아"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 8, "peak_months": [8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 9, "peak_months": [8] }
+      ],
+      "search_keyword": "생 아로니아",
+      "en_wiki": "Aronia melanocarpa", "ko_wiki": "아로니아"
+    },
+    {
+      "slug": "american-cranberry", "category_slug": "cranberry", "official_cultivar_name": "Vaccinium macrocarpon",
+      "name_ko": "생 크랜베리", "name_en": "American Cranberry",
+      "developer_country": "미국", "breeder_org": "북미 원산 · 미국 위스콘신/매사추세츠 주산",
+      "cultivation_countries": ["미국", "캐나다"],
+      "appearance_color": "단단하고 윤기 있는 선홍색 구슬형 열매", "avg_weight_g": 2, "brix_min": null, "brix_max": null,
+      "acidity_note": "생식하기에 매우 시고 떫어 소스·베이킹·음료로 활용", "aroma_note": "상큼한 붉은 베리 향", "texture_note": "속에 공기주머니가 있어 물에 뜨고 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관 시 수주간 신선하며 냉동 보관 가능",
+      "diff_from_common": "연말 추수감사절~크리스마스 시즌(11~12월) 국내 백화점·마켓컬리·코스트코에 생과로 한정 수입되는 북미 베리입니다.",
+      "aliases": ["생크랜베리", "크랜베리"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 9, "end_month": 11, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 12, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "생 크랜베리",
+      "en_wiki": "Cranberry"
+    },
+    {
+      "slug": "wando-loquat", "category_slug": "loquat", "official_cultivar_name": "Eriobotrya japonica (모기·다나카)",
+      "name_ko": "완도 비파", "name_en": "Korean Loquat (Bipa)",
+      "developer_country": "중국", "breeder_org": "동아시아 원산 · 전남 완도/남해/제주 특산 재배",
+      "cultivation_countries": ["대한민국", "일본", "중국", "스페인"],
+      "appearance_color": "살구처럼 부드러운 솜털이 있는 짙은 주황색 물방울형", "avg_weight_g": 45, "brix_min": 11.0, "brix_max": 14.0,
+      "acidity_note": "은은한 산미와 복숭아·살구를 닮은 부드러운 단맛", "aroma_note": "우아하고 싱그러운 초여름 과실향", "texture_note": "껍질이 얇게 벗겨지고 과육이 매우 촉촉하고 부드러움",
+      "ripening_required": false, "storage_guide": "저온 장해에 약하므로 서늘한 실온에 두고 2~3일 내 섭취",
+      "diff_from_common": "국내에서는 따뜻한 남해안(완도·여수·남해·제주)에서만 5~6월 짧은 제철에 출하되는 희귀 생과일입니다.",
+      "aliases": ["비파", "완도 비파", "생비파"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 6, "peak_months": [5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 6, "peak_months": [5, 6] }
+      ],
+      "search_keyword": "생비파",
+      "en_wiki": "Loquat", "ko_wiki": "비파나무"
+    }
+  ]
+}

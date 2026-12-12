@@ -1,0 +1,98 @@
+[
+  {
+    "label": "sedaily_korean_apple_pear",
+    "variety_slugs": [
+      "arisoo-apple",
+      "gamhong-apple",
+      "ruby-s-apple",
+      "shinhwa-pear"
+    ],
+    "status": 200,
+    "final_url": "https://www.sedaily.com/article/13869060",
+    "site_name": "서울경제",
+    "title": "미니사과·노란사과…신품종 사과 2030년까지 40%로 늘린다",
+    "description": "미니사과·노란사과…신품종 사과 2030년까지 40%로 늘린다",
+    "published_at": "2024-04-04T05:52:23+09:00"
+  },
+  {
+    "label": "korea_kr_rda_varieties",
+    "variety_slugs": [
+      "arisoo-apple",
+      "gamhong-apple",
+      "ruby-s-apple",
+      "shinhwa-pear",
+      "greensis-pear"
+    ],
+    "status": 200,
+    "final_url": "https://www.korea.kr/docViewer/iframe_skin/doc.html?fn=b40077228867a3d9c145b8736e766df8&rs=/docViewer/result/2020.09/24/b40077228867a3d9c145b8736e766df8",
+    "site_name": null,
+    "title": "Document Viewer",
+    "description": null,
+    "published_at": null
+  },
+  {
+    "label": "nongupin_apple_pear",
+    "variety_slugs": [
+      "arisoo-apple",
+      "ruby-s-apple",
+      "shinhwa-pear",
+      "greensis-pear"
+    ],
+    "status": 200,
+    "final_url": "https://www.nongupin.co.kr/news/articleView.html?idxno=200426",
+    "site_name": "농업인신문",
+    "title": "농촌진흥청, 사과 아리원·배 신화 등 국산 품종 추천",
+    "description": "농촌진흥청 국립원예특작과학원은 최근 과수 묘목 심는 시기를 맞아 맛과 식감이 뛰어나고 수확기도 다양한 우리 과일 품종과 특성을 소개했다. ■ 사과 당도와 식감을 중시하는 최근 소비 경향에 맞는 사과로는‘아리원’,‘이지플’,‘감로’가 있다. 대다수 소비자에게 맛으로 인정받은‘감홍’과‘홍",
+    "published_at": "2024-03-29T12:46:40+09:00"
+  },
+  {
+    "label": "nongupin_citrus_winterprince",
+    "variety_slugs": [
+      "winter-prince-citrus",
+      "red-claret-grape",
+      "hongju-seedless-grape"
+    ],
+    "status": 200,
+    "final_url": "https://www.nongupin.co.kr/news/articleView.html?idxno=91916",
+    "site_name": "농업인신문",
+    "title": "국산 감귤‘윈터프린스’과일시장에 도전장",
+    "description": "농촌진흥청은 자체 개발한 국산 감귤 품종 ‘윈터프린스’가 지난 10일 시장에 첫 선을 보였다고 밝혔다.지난 2017년 시험 보급한 농가 3곳에서 생산한‘윈터프린스’4톤 가량이 제주감귤농협의 선별 과정을 거쳐 대형 상점(이마트 30여 지점)을 통해 소비자에게 공급됐다.농진청이 지난 20",
+    "published_at": "2020-12-11T10:44:44+09:00"
+  },
+  {
+    "label": "ikpnews_vitaberry",
+    "variety_slugs": [
+      "vitaberry-strawberry"
+    ],
+    "status": 200,
+    "final_url": "http://www.ikpnews.net/news/articleView.html?idxno=46689",
+    "site_name": "한국농정신문",
+    "title": "‘입맛 따라, 취향 따라’ 눈여겨볼 국산 딸기 품종",
+    "description": "[한국농정신문 장수지 기자] 아이 주먹만큼이나 커다란 딸기, 특유의 빨간색을 탈피한 하얀 딸기 등 국내서 육성·개발된 딸기는 그 종류가 무척 다양해 소비자와 농가에 다양한 선택권을 제시하고 있다.우선 2021년 점유율 84.5%를 기록한 설향 품종은 국내서 가장 널리 재배되고 있는 딸",
+    "published_at": "2022-02-27T18:00:00+09:00"
+  },
+  {
+    "label": "mk_musang_king",
+    "variety_slugs": [
+      "musang-king-durian"
+    ],
+    "status": 200,
+    "final_url": "https://www.mk.co.kr/news/culture/11240631",
+    "site_name": "매일경제",
+    "title": "말레이시아 대사관-관광청, 두리안 고급 품종 ‘무상킹’ 소개 - 매일경제",
+    "description": "말레이시아 관광청 서울사무소가 주한 말레이시아 대사관에서 주최하는 두리안 디플로마시 프로그램을 통해 두리안 투어리즘 패키지를 소개했다. 지난 12일 말레이시아 대사관에서 개최한 이번 행사는 주한 말레이시아 대사관이 말레이시아 농림식품안전부, 말레이시아 대외무역개발공사와 함께 주최했다. ‘과일의 왕’으로 불리는 두리안 중에서도 최고의 품종 중 하나로 손꼽히는",
+    "published_at": "2025-02-14T07:59:43+09:00"
+  },
+  {
+    "label": "queen_jeju_apple_mango",
+    "variety_slugs": [
+      "irwin-apple-mango"
+    ],
+    "status": 200,
+    "final_url": "http://www.queen.co.kr/news/articleView.html?idxno=390754",
+    "site_name": "Queen 이코노미퀸",
+    "title": "[푸드 스토리] 달콤한 열대 과일의 매혹",
+    "description": "마트에 가면 이제는 우리 전통 과일들만큼이나 익숙하게 다가오는 열대 과일들. 그중에서도 망고와 용과는 가장 대표적인 열대 과일로 인기몰이 중이다. 망고와 용과, 그 이국적인 맛과 향의 과일 중에서 당신의 ‘최애픽’을 고른다면? 망고 동남아시아와 한·중·일 남쪽 지방에서 재배열대 과일 중 가장 대중적으로 사랑받는 과일을 꼽으라면 역시 망고가 아닐까. 망고는 특히 스몰 럭셔리의 대명사로 호텔의 프리미엄급 빙수 재료로 사용되기도 해 더 인기를 끌고 있다. 망고는 인도 북부와 인도차이나 반도가 전통적인 원산지로 여겨지며 최근에는 태국, 필",
+    "published_at": "2023-07-22T13:18:30+09:00"
+  }
+]

@@ -21,6 +21,7 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
       <FruitVisual
         slug={variety.slug}
         nameKo={variety.name_ko}
+        categorySlug={variety.category?.slug}
         heroImagePath={variety.hero_image_path}
         isAiGenerated={variety.hero_image_is_ai_generated}
         height={192}

@@ -22,9 +22,10 @@
 
 ## 주요 디렉토리
 
-- `src/`: Next.js 앱 (메인 `/`, 과일 도감 `/fruits` 8종 정렬, 품종 상세 `/fruits/[slug]` 대표 규격·채널 비교·가격 변동 그래프·검색 트렌드, 비교 `/compare`, 신상 `/new`, 캘린더 `/calendar`, Data Lab `/data-lab`)
-- `migrations/`: PostgreSQL 17 스키마·RLS·시드 마이그레이션 3종
+- `src/`: Next.js 앱 (메인 `/`, 과일 도감 `/fruits` 50종·175품종·8종 정렬·실물 사진/판매가 필터·페이지네이션, 품종 상세 `/fruits/[slug]` 대표 규격·채널 비교·가격 변동 그래프·검색 트렌드, 비교 `/compare`, 신상 `/new`, 캘린더 `/calendar`, Data Lab `/data-lab`)
+- `migrations/`: PostgreSQL 17 스키마·RLS·시드·5단계 대량 품종·검증 사진 큐레이션 마이그레이션 9종
+- `public/images/varieties/`: Wikimedia Commons 오픈 라이선스 다중 후보 선별·검증 실물 사진 98종 (13.87 MB)
 - `agents/`: 개발 프롬프트와 분리된 독립 운영 지침(`FRUIT_PRICE_TRACKER.md`, `FRUIT_DISCOVERY.md`, `PRICE_RESEARCH.md`, `DISCOVERY.md`, `VALIDATION.md`, `OUTPUT_SCHEMA.json`)
 - `config/collection_schedule.json`: 3일/7일/30일 수집 주기 및 채널별 예산 설정
-- `scripts/`: 사전 주기 판정(`ingest/check_due.py`), 공공·네이버 검색량 API 수집(`public_api/`), 로컬 검증·제출(`verify/`, `ingest/submit_output.py`)
+- `scripts/`: 대량 카탈로그·사진 선별(`catalog/`), 사전 주기 판정(`ingest/check_due.py`), 공공·네이버 검색량 API 수집(`public_api/`), 로컬 검증·제출(`verify/`, `ingest/submit_output.py`)
 - `docs/`: 설계·출처·타당성·파이프라인·DB·클라우드·개발일지·핸드오프 한글 문서 10종

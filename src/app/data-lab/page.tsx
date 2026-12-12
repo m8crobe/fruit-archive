@@ -57,6 +57,11 @@ export default async function DataLabPage() {
             {[
               ["과일 종류", snap.counts.categories],
               ["등록 품종", snap.counts.varieties],
+              [
+                "실물 사진 확보",
+                `${snap.counts.photoVarieties}종 (${snap.counts.photoCoveragePct}%)`,
+              ],
+              ["가격 확보 품종", `${snap.counts.pricedVarieties}종`],
               ["대표 규격 확정 품종", snap.counts.specsConfirmedVarieties],
               ["누적 상품", snap.counts.products],
               ["누적 가격 기록", snap.counts.prices],
@@ -64,7 +69,6 @@ export default async function DataLabPage() {
               ["신규 발견 후보", snap.counts.recentCandidates],
               ["검색량 확보 품종", snap.counts.searchVarietiesWithVolume],
               ["관리 검색 키워드", snap.counts.searchKeywords],
-              ["누적 검색량 스냅샷", snap.counts.searchVolumeRecords],
               ["실행 성공률", snap.successRate !== null ? `${snap.successRate}%` : "집계 대기"],
             ].map(([label, val]) => (
               <div key={String(label)} className="surface-card" style={{ padding: "16px 18px" }}>

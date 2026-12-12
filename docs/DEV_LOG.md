@@ -116,3 +116,46 @@
 1. 공공데이터포털(`DATA_GO_KR_API_KEY`), 농사로(`NONGSARO_API_KEY`), 네이버 검색광고(`NAVER_SEARCHAD_*`), 네이버 데이터랩(`NAVER_CLIENT_*`) 무료 인증키 발급 및 등록 여부
 2. 로컬 `main` 브랜치 GitHub 푸시 및 `antigravity.google.com` Remote Project·Network Secrets·2개 Cloud Automation(`Fruit Price Tracker` 3일 / `Fruit Discovery` 7일) 활성화 진행 여부
 3. `production` 환경 최종 배포 시점 결정
+
+---
+
+## 2026-12-12 (초기 데이터 대량 구축 — 50종·175품종 확장, 스튜디오 배경·다중 후보 실물 사진 선별, 다채널 실측 가격·뉴스 적재 및 라이브 검증)
+
+### 1. 사용한 AI 도구 및 모델
+- **도구:** Google Antigravity (메인 에이전트 + 내장 브라우저 서브에이전트 `Model: flash` 3세션)
+- **외부 오픈 API (인증키 불필요):** Wikimedia Commons MediaWiki API, 한국어·영문 Wikipedia/Wikidata MediaWiki API
+- *(정확한 토큰·할당량 소비 수치는 런타임에서 조회 불가하므로 임의 기록하지 않음)*
+
+### 2. 주요 작업 내용
+- **5단계(Wave 1~5) 실존 과일·품종 대량 구축 및 AWS `preview` 적용 (`migrations/20261212050100`~`050600`):**
+  - Wave 1(핵과·인과류 +7종·48품종), Wave 2(베리·포도·키위·무화과 +7종·47품종), Wave 3(감귤·만감류·시트러스 +7종·22품종), Wave 4(박과·멜론·석류·특수과일 +8종·17품종), Wave 5(열대·아열대 +15종·32품종) 순차 구축 및 적용.
+  - 누적 과일 종류 **6종 → 50종 (+44종)**, 공개 품종 **10종 → 175종 (+165종)**, 관리 검색 키워드 **209개**, 모든 품종 출처 근거(`source_evidence`) 100% 확보(누락 0건).
+- **스튜디오 톤 UI 개선 및 다중 후보(4~5장+) 실물 사진 선별·전수 검수 (`FruitVisual.tsx`, `FruitCatalogClient.tsx`, `migrations/20261212050600_curate_verified_photos.sql`):**
+  - `scripts/catalog/build_wave_migration.py`로 품종당 Wikimedia Commons 오픈 라이선스(`PD`/`CC0`/`CC BY`/`CC BY-SA`) 후보 4~5장 이상을 수집하고 해상도·가로 비율·스튜디오 배경·단면·Featured/Quality 배지 기준으로 점수화해 선별, 전역 중복 이미지 방지(`used_commons_files.json`) 적용.
+  - 전수 파일명·메타데이터·시각 감사 수행(`curate_clean_photos.py`, `rescue_iconic_photos.py`, `fix_3_photos.py`)으로 동명이의어·비과일·저품질 이미지(예: `Mount Rainier`, `Morus bassanus` 바닷새, `green fruit beetle`, `Watermelon Ukulele`, 잎 사진, 날짜 스탬프 사진 등) 전량 교체 또는 제거 → 최종 검증 실물 사진 **98종 (56.0%, 98파일 · 13.87 MB)** 확보.
+  - `FruitVisual.tsx`에 먹음직스러운 따뜻한 크림-아이보리 스튜디오 배경과 미세 색감 보정, 50개 과일 종류 전체의 스튜디오 보태니컬 단면 팔레트를 적용.
+  - `FruitCatalogClient.tsx`에 36개 단위 페이지네이션(`품종 더 보기` / `전체 모두 보기`)과 `실물 사진 확보 품종만`·`현재 판매가 확인 품종만` 빠른 필터 추가. `src/lib/fruit-data.ts`에 1,000행 초과 잘림 방지 `fetchAll` 페이지네이션 헬퍼 및 Data Lab `실물 사진 확보`·`가격 확보 품종` KPI 추가.
+- **다채널 실시간 유통 가격 21건 및 HTTP 200 원문 확인 기사 6건 추가 적재 (`scripts/verify/bulk_prices_and_news_20261212.json`):**
+  - 마켓컬리(`kurly`) 11건(배송비 3,000원·4만원↑ 무료 확인), 신세계백화점몰(`shinsegae`) 5건(배송비 3,000원·3만원↑ 무료 확인, 황금향 선물용 구분), 이마트몰(`emart`) 5건(카드혜택가 조건 분리, 비로그인 배송비 미표기 `NULL` 유지).
+  - 세부 품종명이 명시되지 않은 6개 일반 상품(`당찬사과`, 일반 `딸기 500g`, `불로초 감귤`, 일반 `단감`, `제주 하우스 감귤`, `칠레산 아보카도`)은 Entity Resolution 검증 단계에서 자동 매칭을 차단하고 `collection_errors`(`AMBIGUOUS_CULTIVAR_HELD`)에 투명 기록.
+  - 신규 원문 HTTP 200 검증 기사 5건(`서울경제`, `농업인신문` x2, `매일경제`, `Queen 이코노미퀸`) 추가 + 기존 `한국농정신문` 1건 품종 연결 확장 → 고유 뉴스 **9건 → 14건**.
+
+### 3. 검증한 사항 (실측 완료)
+- **AWS `preview` 배포 및 9종 마이그레이션 적용:** `DeploymentID 1emqb1nwnc` 배포 성공, TypeScript(`tsc --noEmit`) 오류 0건(미사용 레거시 `PriceChart.tsx` 제거).
+- **AWS DB 2회 반복 적재(중복 방지) 검증 (`scripts/verify/bulk_ingest_live_proof.json`):**
+  - `run_id = 5` (`bulk-seed-prices-news-2026-12-12-kst`), 1차·2차 모두 HTTP 200, `same_run_id = true`, `counts_identical_after_rerun = true`, `rejected = 0`, `representative_specs_updated = 12`, `errors_logged = 6`.
+  - 최종 DB 실측: 과일 종류 **50**, 등록 품종 **175**, 실물 사진 **98 (56%)**, 가격 확보 품종 **17**(현재 판매 중 16 + 비시즌 종료 1), 누적 상품 **33**, 가격 기록 **33**, 뉴스 **14**, 검색 키워드 **209**.
+- **라이브 웹사이트 브라우저 검증 (`https://preview-qrnl--fruit-archive.amplify.app`):**
+  - 홈(`/`), 도감(`/fruits`: 175종·36개 페이지네이션·실물 사진 98종·현재 판매가 16종 필터), 신규 상세 5곳(`/fruits/shine-muscat`, `/fruits/singo-pear`, `/fruits/fuji-apple`, `/fruits/hwanggeumhyang-benimadonna`, `/fruits/musang-king-durian`), Data Lab(`/data-lab`) 모두 HTTP 200, 깨진 이미지 **0건** 확인.
+  - 황금향 선물용 배지 분리, 신고배 3채널 비교(무료배송·배송비 포함·배송비 미확인), 무상킹 두리안 매일경제 기사 연결 정상 동작 확인.
+
+### 4. 실패 및 문제점 (발견·수정 내역)
+- `migrations/20261212050100_wave1_pome_stone.sql` 초기 생성 시 DB CHECK 제약조건(`data_sources.source_type`, `variety_aliases.alias_type`) 불일치 발생 → `'gov_api'`, `'common'`으로 표준화해 해결.
+- AWS Amplify Gen 3가 이미 적용된 마이그레이션 SQL의 SHA 체크섬 불변성을 검증해 기존 파일 재작성 시 배포 실패(`0qoz6oyjy2`) → 이미 적용된 Wave 1·2 SQL 원복(`restore_applied_w1_w2.py`) 후 사진 교체 내역을 신규 마이그레이션(`20261212050600_curate_verified_photos.sql`)으로 분리해 해결(`1emqb1nwnc` 성공).
+- Wikimedia Commons 단순 품종명 검색에서 동명이의어·비과일 사진 혼입 확인 → 과일 관련 메타데이터 필수 필터 + 전수 파일명/육안 감사로 100% 정화.
+- `public/images/varieties/bartlett-pear.png` 미참조 중복 파일 정리 완료(최종 98개 파일 = DB 98개 사진 1:1 일치).
+
+### 5. 사용자 확인이 필요한 부분
+1. 공공데이터포털(`DATA_GO_KR_API_KEY`), 농사로(`NONGSARO_API_KEY`), 네이버 검색광고(`NAVER_SEARCHAD_*`), 네이버 데이터랩(`NAVER_CLIENT_*`) 무료 인증키 발급 여부
+2. 로컬 `main` 브랜치 GitHub 푸시 및 `antigravity.google.com` Remote Project·Network Secrets·2개 Cloud Automation(`Fruit Price Tracker` 3일 / `Fruit Discovery` 7일) 활성화 진행 여부
+3. `production` 환경 최종 배포 시점 결정

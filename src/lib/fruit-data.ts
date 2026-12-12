@@ -450,6 +450,29 @@ export async function getCatalogData(): Promise<{
   const currentMonthKst = getCurrentKstMonth();
   try {
     const client = createPublicBackendClient();
+
+    // PostgREST 기본 1,000건 상한을 안전하게 넘기기 위한 페이지네이션 조회 헬퍼
+    const fetchAll = async <T,>(
+      table: string,
+      selectCols = "*",
+      orderCol?: string,
+      ascending = true,
+      maxPages = 5,
+    ): Promise<{ data: T[]; error: unknown }> => {
+      const all: T[] = [];
+      const pageSize = 1000;
+      for (let page = 0; page < maxPages; page++) {
+        let q = client.from(table).select(selectCols).range(page * pageSize, (page + 1) * pageSize - 1);
+        if (orderCol) q = q.order(orderCol, { ascending });
+        const res = await q;
+        if (res.error) return { data: all, error: res.error };
+        const rows = (res.data as T[]) ?? [];
+        all.push(...rows);
+        if (rows.length < pageSize) break;
+      }
+      return { data: all, error: null };
+    };
+
     const [
       catRes,
       brandRes,
@@ -464,36 +487,38 @@ export async function getCatalogData(): Promise<{
       priceRes,
       newsRes,
     ] = await Promise.all([
-      client.from("fruit_categories").select("*").order("id", { ascending: true }),
-      client.from("brands").select("*").order("id", { ascending: true }),
-      client.from("fruit_varieties").select("*").order("id", { ascending: true }),
-      client.from("seasonality").select("*"),
-      client.from("variety_aliases").select("*"),
-      client.from("variety_representative_specs").select("*"),
-      client.from("variety_search_keywords").select("*").order("id", { ascending: true }),
+      fetchAll<FruitCategory>("fruit_categories", "*", "id", true, 2),
+      fetchAll<BrandRecord>("brands", "*", "id", true, 2),
+      fetchAll<FruitVariety>("fruit_varieties", "*", "id", true, 3),
+      fetchAll<SeasonalityRecord>("seasonality", "*", "id", true, 4),
+      fetchAll<VarietyAlias>("variety_aliases", "*", "id", true, 4),
+      fetchAll<RepresentativeSpecRecord>("variety_representative_specs", "*", "id", true, 3),
+      fetchAll<SearchKeywordRecord>("variety_search_keywords", "*", "id", true, 4),
       client
         .from("search_volume_snapshots")
         .select("*")
         .order("collected_date_kst", { ascending: false })
-        .limit(200),
+        .limit(500),
       client
         .from("product_variety_matches")
         .select("product_id, variety_id")
         .eq("is_active", true)
-        .eq("validation_state", "auto_ready"),
+        .eq("validation_state", "auto_ready")
+        .limit(1000),
       client
         .from("products")
-        .select("id, current_status, is_gift_set, quality_tier, package_spec_key"),
+        .select("id, current_status, is_gift_set, quality_tier, package_spec_key")
+        .limit(1000),
       client
         .from("price_history")
         .select("product_id, observed_date_kst, effective_public_price_krw, price_per_100g_krw")
         .order("observed_date_kst", { ascending: false })
-        .limit(500),
+        .limit(1000),
       client
         .from("news_articles")
         .select("*")
         .order("published_at", { ascending: false })
-        .limit(6),
+        .limit(8),
     ]);
 
     if (catRes.error || varRes.error) {
@@ -916,6 +941,7 @@ export async function getDataLabSnapshot() {
   const [
     catRes,
     varRes,
+    photoVarRes,
     prodCountRes,
     priceCountRes,
     newsRes,
@@ -926,6 +952,7 @@ export async function getDataLabSnapshot() {
     retailersRes,
     prodsListRes,
     pricesListRes,
+    matchesListRes,
     sourcesRes,
     runsRes,
     jobsRes,
@@ -934,6 +961,11 @@ export async function getDataLabSnapshot() {
   ] = await Promise.all([
     client.from("fruit_categories").select("*", { count: "exact", head: true }),
     client.from("fruit_varieties").select("*", { count: "exact", head: true }),
+    client
+      .from("fruit_varieties")
+      .select("*", { count: "exact", head: true })
+      .not("hero_image_path", "is", null)
+      .eq("hero_image_is_ai_generated", false),
     client.from("products").select("*", { count: "exact", head: true }),
     client.from("price_history").select("*", { count: "exact", head: true }),
     client.from("news_articles").select("*", { count: "exact", head: true }),
@@ -948,6 +980,12 @@ export async function getDataLabSnapshot() {
     client.from("retailers").select("id, retailer_group"),
     client.from("products").select("id, retailer_id, current_status").limit(1000),
     client.from("price_history").select("product_id, price_type").limit(2000),
+    client
+      .from("product_variety_matches")
+      .select("variety_id, product_id")
+      .eq("is_active", true)
+      .eq("validation_state", "auto_ready")
+      .limit(1000),
     client.from("data_sources").select("*").order("id", { ascending: true }),
     client
       .from("collection_runs")
@@ -1077,10 +1115,24 @@ export async function getDataLabSnapshot() {
     };
   });
 
+  const pricedProductIds = new Set((pricesListRes.data ?? []).map((p) => Number(p.product_id)));
+  const pricedVarietiesCount = new Set(
+    (matchesListRes.data ?? [])
+      .filter((m) => pricedProductIds.has(Number(m.product_id)))
+      .map((m) => Number(m.variety_id)),
+  ).size;
+  const totalVarCount = varRes.count ?? 0;
+  const photoVarCount = photoVarRes.count ?? 0;
+  const photoCoveragePct =
+    totalVarCount > 0 ? Math.round((photoVarCount / totalVarCount) * 100) : 0;
+
   return {
     counts: {
       categories: catRes.count ?? 0,
-      varieties: varRes.count ?? 0,
+      varieties: totalVarCount,
+      photoVarieties: photoVarCount,
+      photoCoveragePct,
+      pricedVarieties: pricedVarietiesCount,
       products: prodCountRes.count ?? 0,
       prices: priceCountRes.count ?? 0,
       news: newsRes.count ?? 0,

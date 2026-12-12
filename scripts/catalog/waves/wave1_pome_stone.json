@@ -1,0 +1,964 @@
+{
+  "wave_title": "Wave 1 — 핵과·인과류 (사과·배·복숭아·천도복숭아·자두·살구·대추·감·모과)",
+  "categories": [
+    { "slug": "pear", "name_ko": "배", "name_en": "Pear", "scientific_genus": "Pyrus", "description_ko": "한국·일본계 아삭한 동양배와 후숙해 부드럽게 먹는 서양배 품종군" },
+    { "slug": "nectarine", "name_ko": "천도복숭아", "name_en": "Nectarine", "scientific_genus": "Prunus persica var. nucipersica", "description_ko": "껍질에 털이 없고 새콤달콤한 풍미가 진한 복숭아 변종군" },
+    { "slug": "plum", "name_ko": "자두", "name_en": "Plum", "scientific_genus": "Prunus salicina", "description_ko": "여름철 국내 주력 동양자두 및 자두×살구 교잡종 플럼코트 품종군" },
+    { "slug": "apricot", "name_ko": "살구", "name_en": "Apricot", "scientific_genus": "Prunus armeniaca", "description_ko": "초여름 짧은 기간 출하되는 향긋한 핵과류" },
+    { "slug": "jujube", "name_ko": "대추", "name_en": "Jujube", "scientific_genus": "Ziziphus jujuba", "description_ko": "가을철 아삭하게 먹는 생대추·사과대추 및 건대추용 국내 재배 품종군" },
+    { "slug": "persimmon", "name_ko": "감", "name_en": "Persimmon", "scientific_genus": "Diospyros kaki", "description_ko": "아삭한 단감과 연시·홍시·곶감으로 즐기는 떫은감 품종군" },
+    { "slug": "quince", "name_ko": "모과", "name_en": "Chinese Quince", "scientific_genus": "Pseudocydonia sinensis", "description_ko": "가을철 진한 방향을 지녀 국내에서 재배·유통되는 장미과 열매" }
+  ],
+  "brands": [
+    { "slug": "pink-lady", "name_ko": "핑크레이디", "name_en": "Pink Lady", "owner_company": "Apple and Pear Australia Limited", "country": "호주", "official_url": "https://www.pinkladyapples.com" },
+    { "slug": "jazz-apple", "name_ko": "재즈", "name_en": "JAZZ", "owner_company": "T&G Global", "country": "뉴질랜드", "official_url": "https://www.jazzapple.com" }
+  ],
+  "varieties": [
+    {
+      "slug": "fuji-apple", "category_slug": "apple", "official_cultivar_name": "Fuji",
+      "name_ko": "부사 (후지 사과)", "name_en": "Fuji Apple",
+      "developer_country": "일본", "breeder_org": "일본 농림성 원예시험장 도호쿠지장",
+      "cultivation_countries": ["대한민국", "일본", "중국", "미국"], "developed_year": 1939,
+      "appearance_color": "줄무늬가 있는 붉은 과피와 크림색 과육", "avg_weight_g": 300, "brix_min": 14.0, "brix_max": 16.0,
+      "acidity_note": "당산비가 균형 잡힌 은은한 산미", "aroma_note": "깔끔하고 달콤한 사과 향", "texture_note": "치밀하고 아삭하며 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "저장성이 매우 뛰어나 냉장 보관 시 수개월간 아삭함 유지",
+      "diff_from_common": "국내 사과 재배 면적의 절반 이상을 차지하는 대표 만생종으로, 꿀(밀병)이 잘 들고 저장성이 탁월합니다.",
+      "aliases": ["부사", "후지", "꿀부사"],
+      "relationships": [
+        { "name": "국광 (Ralls Janet)", "type": "maternal_parent" },
+        { "name": "딜리셔스 (Red Delicious)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [11], "notes": "만생종 가을 수확" },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 5, "peak_months": [11, 12, 1, 2], "notes": "저온 저장 유통 포함" }
+      ],
+      "search_keyword": "부사 사과", "exclude_homonyms": ["부사"],
+      "en_wiki": "Fuji (apple)", "ko_wiki": "후지 (사과)"
+    },
+    {
+      "slug": "hongro-apple", "category_slug": "apple", "official_cultivar_name": "Hongro",
+      "name_ko": "홍로 사과", "name_en": "Hongro Apple",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1988,
+      "appearance_color": "전면이 짙고 선명한 붉은색", "avg_weight_g": 300, "brix_min": 14.0, "brix_max": 15.5,
+      "acidity_note": "산미가 낮아 단맛이 두드러짐", "aroma_note": "부드러운 단향", "texture_note": "단단하고 아삭한 식감",
+      "ripening_required": false, "storage_guide": "폴리백 밀봉 후 0~4°C 냉장 보관",
+      "diff_from_common": "추석 명절 출하를 대표하는 국산 중생종 사과로, 산미가 적고 착색이 균일합니다.",
+      "aliases": ["홍로", "추석사과"],
+      "relationships": [
+        { "name": "스퍼얼리블레이즈 (Spur Earliblaze)", "type": "maternal_parent" },
+        { "name": "스퍼골든딜리셔스 (Spur Golden Delicious)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "홍로 사과", "exclude_homonyms": ["홍로"],
+      "ko_wiki": "홍로", "use_wiki_image": false, "commons_query": "Hongro apple",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1988년 육성 국내 대표 추석용 중생종 사과 품종" }]
+    },
+    {
+      "slug": "arisu-apple", "category_slug": "apple", "official_cultivar_name": "Arisu",
+      "name_ko": "아리수 사과", "name_en": "Arisu Apple",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2013,
+      "appearance_color": "선명한 홍색 과피", "avg_weight_g": 285, "brix_min": 14.5, "brix_max": 16.0,
+      "acidity_note": "적당한 산미로 상큼한 당산 조화", "aroma_note": "산뜻한 과실향", "texture_note": "단단하고 아삭하며 과즙이 많음",
+      "ripening_required": false, "storage_guide": "냉장 보관 시 약 3주 이상 신선도 유지",
+      "diff_from_common": "고온기에도 붉게 잘 착색되도록 국산 육성된 중생종으로, 홍로보다 새콤달콤한 밸런스가 뚜렷합니다.",
+      "aliases": ["아리수"],
+      "relationships": [
+        { "name": "양광 (Yoko)", "type": "maternal_parent" },
+        { "name": "천추 (Senshu)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "아리수 사과", "exclude_homonyms": ["아리수"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 국립원예특작과학원 2013년 육성 국산 중생종 사과 아리수" }]
+    },
+    {
+      "slug": "gamhong-apple", "category_slug": "apple", "official_cultivar_name": "Gamhong",
+      "name_ko": "감홍 사과", "name_en": "Gamhong Apple",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1992,
+      "appearance_color": "검붉은 홍색 바탕에 미세 동녹이 생기는 대과", "avg_weight_g": 380, "brix_min": 16.0, "brix_max": 18.0,
+      "acidity_note": "적정 산미가 높은 당도를 받쳐줌", "aroma_note": "짙고 고급스러운 꿀 사과 향", "texture_note": "과육이 치밀하고 풍부한 과즙",
+      "ripening_required": false, "storage_guide": "저온 냉장 보관(장기 저장보다 제철 10~11월 생식 권장)",
+      "diff_from_common": "경북 문경 특산으로 유명한 초고당도 국산 품종으로, 16°Bx 이상의 진한 풍미를 지닙니다.",
+      "aliases": ["감홍", "문경 감홍사과"],
+      "relationships": [
+        { "name": "스퍼얼리블레이즈 (Spur Earliblaze)", "type": "maternal_parent" },
+        { "name": "스퍼골든딜리셔스 (Spur Golden Delicious)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 11, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "감홍 사과", "exclude_homonyms": ["감홍"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1992년 육성 고당도 중만생종 감홍 사과" }]
+    },
+    {
+      "slug": "sinano-gold-apple", "category_slug": "apple", "official_cultivar_name": "Shinano Gold",
+      "name_ko": "시나노골드 사과", "name_en": "Shinano Gold Apple",
+      "developer_country": "일본", "breeder_org": "일본 나가노현 과수시험장",
+      "cultivation_countries": ["대한민국", "일본", "이탈리아"], "developed_year": 1999,
+      "appearance_color": "선명한 황금빛 노란 과피", "avg_weight_g": 320, "brix_min": 14.0, "brix_max": 16.0,
+      "acidity_note": "상큼하고 경쾌한 산미가 돋보임", "aroma_note": "상쾌한 감귤류 계열의 향긋함", "texture_note": "매우 아삭하고 단단한 과육",
+      "ripening_required": false, "storage_guide": "저장성이 우수해 냉장 보관 시 오래 아삭함 유지",
+      "diff_from_common": "국내 황금사과 열풍을 이끈 노란 사과 품종으로, 단맛과 상큼한 산미의 조화가 뛰어납니다.",
+      "aliases": ["시나노골드", "황금사과"],
+      "relationships": [
+        { "name": "골든딜리셔스 (Golden Delicious)", "type": "maternal_parent" },
+        { "name": "천추 (Senshu)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 1, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "시나노골드 사과",
+      "en_wiki": "Shinano Gold", "commons_query": "Shinano Gold apple"
+    },
+    {
+      "slug": "sinano-sweet-apple", "category_slug": "apple", "official_cultivar_name": "Shinano Sweet",
+      "name_ko": "시나노스위트 사과", "name_en": "Shinano Sweet Apple",
+      "developer_country": "일본", "breeder_org": "일본 나가노현 과수시험장",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1996,
+      "appearance_color": "화사한 선홍색 줄무늬", "avg_weight_g": 320, "brix_min": 14.0, "brix_max": 15.5,
+      "acidity_note": "산미가 부드럽고 순함", "aroma_note": "은은하고 달콤한 사과 향", "texture_note": "아삭하면서도 과즙이 톡 터지는 식감",
+      "ripening_required": false, "storage_guide": "밀봉 냉장 보관",
+      "diff_from_common": "부사와 쓰가루를 교배한 중생종으로 시나노골드와 달리 붉은 과피와 순한 단맛이 특징입니다.",
+      "aliases": ["시나노스위트"],
+      "relationships": [
+        { "name": "부사 (Fuji)", "type": "maternal_parent" },
+        { "name": "쓰가루 (Tsugaru)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "시나노스위트 사과",
+      "use_wiki_image": false, "commons_query": "Shinano Sweet apple",
+      "evidence": [{ "url": "https://www.naro.go.jp", "source_code": "naro_jp", "quote": "일본 나가노현 과수시험장 1996년 육성 중생종 사과 시나노스위트" }]
+    },
+    {
+      "slug": "tsugaru-apple", "category_slug": "apple", "official_cultivar_name": "Tsugaru",
+      "name_ko": "쓰가루 (아오리 사과)", "name_en": "Tsugaru Apple",
+      "developer_country": "일본", "breeder_org": "일본 아오모리현 사과시험장",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1975,
+      "appearance_color": "국내에서는 연두색 미숙기 유통이 많으며 완숙 시 붉은 줄무늬 발현", "avg_weight_g": 280, "brix_min": 12.5, "brix_max": 14.0,
+      "acidity_note": "풋사과 시기 특유의 산뜻한 산미", "aroma_note": "청량한 풋사과 향", "texture_note": "과육이 부드럽고 아삭하며 수분감이 많음",
+      "ripening_required": false, "storage_guide": "저장성이 짧아 구입 후 신속히 냉장 보관·섭취",
+      "diff_from_common": "국내에서 '아오리 사과'로 널리 유통되는 대표 여름 조생종 풋사과 품종입니다.",
+      "aliases": ["아오리", "아오리사과", "쓰가루"],
+      "relationships": [
+        { "name": "골든딜리셔스 (Golden Delicious)", "type": "maternal_parent" },
+        { "name": "홍옥 (Jonathan)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [8] }
+      ],
+      "search_keyword": "아오리 사과",
+      "en_wiki": "Tsugaru (apple)", "ko_wiki": "쓰가루"
+    },
+    {
+      "slug": "jonathan-hongok-apple", "category_slug": "apple", "official_cultivar_name": "Jonathan",
+      "name_ko": "홍옥 사과", "name_en": "Jonathan Apple",
+      "developer_country": "미국", "breeder_org": "미국 뉴욕 우드스톡 자연실생",
+      "cultivation_countries": ["대한민국", "미국", "일본"], "developed_year": 1826,
+      "appearance_color": "광택 있는 진한 붉은 중소과", "avg_weight_g": 200, "brix_min": 13.0, "brix_max": 14.5,
+      "acidity_note": "높고 선명한 산미(베이킹·생식 모두 인기)", "aroma_note": "강렬하고 클래식한 사과 향", "texture_note": "단단하고 껍질이 얇음",
+      "ripening_required": false, "storage_guide": "냉장 보관(장기 저장 시 반점 주의)",
+      "diff_from_common": "현대 고당도 사과와 달리 새콤달콤한 강한 산미와 향이 특징인 전통 클래식 품종입니다.",
+      "aliases": ["홍옥", "조나단 사과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [10] }
+      ],
+      "search_keyword": "홍옥 사과", "exclude_homonyms": ["홍옥"],
+      "en_wiki": "Jonathan (apple)", "ko_wiki": "홍옥"
+    },
+    {
+      "slug": "yoko-apple", "category_slug": "apple", "official_cultivar_name": "Yoko",
+      "name_ko": "양광 사과", "name_en": "Yoko Apple",
+      "developer_country": "일본", "breeder_org": "일본 군마현 원예시험장",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1981,
+      "appearance_color": "아름답고 매끈한 선홍색 과피", "avg_weight_g": 310, "brix_min": 14.0, "brix_max": 15.0,
+      "acidity_note": "은은하고 깔끔한 산미", "aroma_note": "맑은 사과 향", "texture_note": "부드러우면서도 아삭한 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "홍로와 부사 사이 10월 초·중순에 출하되는 중만생종으로, 국산 아리수 사과의 모본이기도 합니다.",
+      "aliases": ["양광"],
+      "relationships": [{ "name": "골든딜리셔스 (Golden Delicious)", "type": "maternal_parent" }],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "양광 사과", "exclude_homonyms": ["양광"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "국내 10월 중만생종 주요 보급 사과 품종 양광" }]
+    },
+    {
+      "slug": "ruby-s-apple", "category_slug": "apple", "official_cultivar_name": "RubyS",
+      "name_ko": "루비에스 미니사과", "name_en": "RubyS Mini Apple",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2015,
+      "appearance_color": "탁구공보다 약간 큰 진붉은 미니 사과", "avg_weight_g": 86, "brix_min": 13.5, "brix_max": 15.0,
+      "acidity_note": "경쾌한 산미와 단맛의 균형", "aroma_note": "상큼한 사과 향", "texture_note": "껍질째 먹기 좋은 단단하고 아삭한 식감",
+      "ripening_required": false, "storage_guide": "밀봉 냉장 보관(상온에서도 저장성 우수)",
+      "diff_from_common": "기존 일본 미니사과 알프스오토메의 낙과·떫은맛을 개선해 국내 육성한 한입 크기 국산 미니사과입니다.",
+      "aliases": ["루비에스", "국산 미니사과"],
+      "relationships": [
+        { "name": "알프스오토메 (Alps Otome)", "type": "maternal_parent" },
+        { "name": "산사 (Sansa)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "루비에스 사과",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2015년 육성 국산 미니사과 루비에스(RubyS)" }]
+    },
+    {
+      "slug": "summer-king-apple", "category_slug": "apple", "official_cultivar_name": "Summer King",
+      "name_ko": "썸머킹 사과", "name_en": "Summer King Apple",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2010,
+      "appearance_color": "황록색 바탕에 옅은 홍색 줄무늬", "avg_weight_g": 270, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "아오리보다 풍미가 살아있는 상큼한 산미", "aroma_note": "시원한 여름 사과 향", "texture_note": "과육이 치밀하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "여름 조생종으로 냉장 보관 후 빠른 섭취 권장",
+      "diff_from_common": "일본 쓰가루(아오리)를 대체하기 위해 국산 육성된 7월 하순 출하 여름 조생종 사과입니다.",
+      "aliases": ["썸머킹", "서머킹"],
+      "relationships": [
+        { "name": "부사 (Fuji)", "type": "maternal_parent" },
+        { "name": "골든딜리셔스 (Golden Delicious)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7, 8] }
+      ],
+      "search_keyword": "썸머킹 사과",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2010년 육성 국산 여름 조생종 사과 썸머킹" }]
+    },
+    {
+      "slug": "picnic-apple", "category_slug": "apple", "official_cultivar_name": "Picnic",
+      "name_ko": "피크닉 사과", "name_en": "Picnic Apple",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2008,
+      "appearance_color": "한 손에 들어오는 붉은 중·소과", "avg_weight_g": 220, "brix_min": 14.0, "brix_max": 15.5,
+      "acidity_note": "당산비가 뛰어난 경쾌한 산미", "aroma_note": "산뜻한 향", "texture_note": "아삭하고 껍질째 먹기 좋음",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "1인 가구·나들이용 중·소과 트렌드에 맞춰 국내 육성된 학교급식·소포장 특화 품종입니다.",
+      "aliases": ["피크닉"],
+      "relationships": [
+        { "name": "부사 (Fuji)", "type": "maternal_parent" },
+        { "name": "산사 (Sansa)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9, 10] }
+      ],
+      "search_keyword": "피크닉 사과", "exclude_homonyms": ["피크닉"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2008년 육성 중소과 국산 사과 품종 피크닉" }]
+    },
+    {
+      "slug": "cripps-pink-apple", "category_slug": "apple", "brand_slug": "pink-lady", "official_cultivar_name": "Cripps Pink",
+      "name_ko": "핑크레이디 사과", "name_en": "Pink Lady (Cripps Pink)",
+      "developer_country": "호주", "breeder_org": "서호주 농무부 (John Cripps)",
+      "cultivation_countries": ["호주", "뉴질랜드", "미국", "대한민국"], "developed_year": 1973,
+      "appearance_color": "연노랑 바탕에 선명한 분홍빛 과피", "avg_weight_g": 220, "brix_min": 14.0, "brix_max": 16.0,
+      "acidity_note": "짜릿하고 생기 있는 높은 산미", "aroma_note": "꽃향과 베리류가 어우러진 화사한 향", "texture_note": "매우 치밀하고 경쾌한 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관 시 갈변이 느리고 아삭함이 오래감",
+      "diff_from_common": "실제 품종명은 크립스 핑크(Cripps Pink)이며 기준 품질 통과 과실만 핑크레이디 브랜드로 유통되는 글로벌 클럽 품종입니다.",
+      "aliases": ["핑크레이디", "크립스핑크"],
+      "relationships": [
+        { "name": "골든딜리셔스 (Golden Delicious)", "type": "maternal_parent" },
+        { "name": "레이디 윌리엄스 (Lady Williams)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 11, "end_month": 11, "peak_months": [11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 2, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "핑크레이디 사과",
+      "en_wiki": "Cripps Pink"
+    },
+    {
+      "slug": "jazz-scifresh-apple", "category_slug": "apple", "brand_slug": "jazz-apple", "official_cultivar_name": "Scifresh",
+      "name_ko": "재즈 사과", "name_en": "JAZZ Apple (Scifresh)",
+      "developer_country": "뉴질랜드", "breeder_org": "Plant & Food Research",
+      "cultivation_countries": ["뉴질랜드", "미국", "프랑스", "영국"], "developed_year": 1985,
+      "korea_launch_status": "past_history",
+      "appearance_color": "붉은빛과 오렌지빛이 섞인 매끄러운 중소과", "avg_weight_g": 180, "brix_min": 13.5, "brix_max": 15.0,
+      "acidity_note": "산뜻하고 톡 쏘는 새콤달콤함", "aroma_note": "배·사과가 섞인 상쾌한 향", "texture_note": "매우 단단하고 쫀득한 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "엔비 사과와 동일한 부모본(로얄갈라×브래번)에서 탄생한 형제 클럽 품종으로, 엔비보다 작고 산미가 살아있습니다.",
+      "aliases": ["재즈사과", "사이프레시"],
+      "relationships": [
+        { "name": "로얄 갈라 (Royal Gala)", "type": "maternal_parent" },
+        { "name": "브래번 (Braeburn)", "type": "paternal_parent" },
+        { "name": "엔비 사과 (Scilate)", "type": "sibling", "notes": "동일 교배조합 형제 품종" }
+      ],
+      "seasons": [
+        { "country_code": "NZ", "season_type": "harvest", "start_month": 3, "end_month": 4, "peak_months": [4] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 8, "peak_months": [6, 7], "notes": "수입·국내 시험 재배 이력" }
+      ],
+      "search_keyword": "재즈 사과", "exclude_homonyms": ["재즈"],
+      "en_wiki": "Jazz (apple)"
+    },
+    {
+      "slug": "honeycrisp-apple", "category_slug": "apple", "official_cultivar_name": "Honeycrisp",
+      "name_ko": "허니크리스프 사과", "name_en": "Honeycrisp Apple",
+      "developer_country": "미국", "breeder_org": "미국 미네소타대학교",
+      "cultivation_countries": ["미국", "캐나다", "대한민국"], "developed_year": 1991,
+      "appearance_color": "노란 바탕에 얼룩무늬 붉은 착색", "avg_weight_g": 260, "brix_min": 13.0, "brix_max": 15.0,
+      "acidity_note": "꿀처럼 달면서 산미가 경쾌함", "aroma_note": "꿀과 신선한 사과 향", "texture_note": "세포 크기가 커서 씹을 때 폭발적으로 아삭함",
+      "ripening_required": false, "storage_guide": "저온 보관(3°C 내외)",
+      "diff_from_common": "일반 사과보다 세포가 2배 가까이 커서 깨물었을 때 과즙이 터지는 특유의 바삭한 식감으로 유명합니다.",
+      "aliases": ["허니크리스프"],
+      "relationships": [{ "name": "킵세이크 (Keepsake)", "type": "maternal_parent" }],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "허니크리스프 사과",
+      "en_wiki": "Honeycrisp"
+    },
+    {
+      "slug": "granny-smith-apple", "category_slug": "apple", "official_cultivar_name": "Granny Smith",
+      "name_ko": "그래니 스미스 청사과", "name_en": "Granny Smith Apple",
+      "developer_country": "호주", "breeder_org": "호주 시드니 Maria Ann Smith",
+      "cultivation_countries": ["호주", "미국", "뉴질랜드", "대한민국"], "developed_year": 1868,
+      "appearance_color": "선명한 초록색 광택 과피", "avg_weight_g": 210, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "강하고 깔끔한 신맛이 대표적", "aroma_note": "상쾌한 청사과 향", "texture_note": "매우 단단하고 치밀한 과육",
+      "ripening_required": false, "storage_guide": "냉장 보관 시 장기 저장 우수",
+      "diff_from_common": "완숙되어도 선명한 초록색을 유지하는 정통 청사과로, 국내에서도 샐러드·베이킹·저당 간식용으로 소량 재배 유통됩니다.",
+      "aliases": ["그래니스미스", "정통 청사과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 2, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "그래니스미스 사과",
+      "en_wiki": "Granny Smith"
+    },
+
+    {
+      "slug": "singo-pear", "category_slug": "pear", "official_cultivar_name": "Niitaka",
+      "name_ko": "신고 배", "name_en": "Niitaka (Singo) Asian Pear",
+      "developer_country": "일본", "breeder_org": "일본 도쿄부 농사시험장",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1927,
+      "appearance_color": "황갈색 과피의 대과", "avg_weight_g": 650, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "산미가 거의 없이 시원하고 순함", "aroma_note": "은은한 동양배 향", "texture_note": "아삭하고 수분이 매우 풍부함",
+      "ripening_required": false, "storage_guide": "신문지·랩으로 감싸 0~2°C 냉장 보관(장기 저장 우수)",
+      "diff_from_common": "국내 배 재배의 대부분을 차지하는 대표 만생종 대과로, 추석·설 명절 선물과 겨울 저장 배의 기준 품종입니다.",
+      "aliases": ["신고", "나주 신고배"],
+      "relationships": [
+        { "name": "천의천 (Amanogawa)", "type": "maternal_parent" },
+        { "name": "금촌추 (Imamuraaki)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 4, "peak_months": [10, 11, 12, 1] }
+      ],
+      "search_keyword": "신고배", "exclude_homonyms": ["신고"],
+      "en_wiki": "Pyrus pyrifolia", "use_wiki_image": false, "commons_query": "Niitaka pear"
+    },
+    {
+      "slug": "wonhwang-pear", "category_slug": "pear", "official_cultivar_name": "Wonhwang",
+      "name_ko": "원황 배", "name_en": "Wonhwang Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1994,
+      "appearance_color": "밝은 황갈색의 둥근 대과", "avg_weight_g": 560, "brix_min": 12.5, "brix_max": 13.5,
+      "acidity_note": "산미가 적고 부드러운 단맛", "aroma_note": "시원하고 달콤한 배 향", "texture_note": "석세포가 적어 신고보다 부드럽고 즙이 많음",
+      "ripening_required": false, "storage_guide": "조생종이므로 냉장 보관 후 2주 이내 섭취 권장",
+      "diff_from_common": "신고보다 먼저 8월 하순~9월 초에 출하되는 국산 대표 조생종 배로, 과육이 부드럽고 당도가 높습니다.",
+      "aliases": ["원황"],
+      "relationships": [
+        { "name": "조생적 (Waseaka)", "type": "maternal_parent" },
+        { "name": "만삼길 (Okusankichi)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 9, "peak_months": [9] }
+      ],
+      "search_keyword": "원황배",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1994년 육성 국산 조생종 원황배" }]
+    },
+    {
+      "slug": "hwangkeumbae-pear", "category_slug": "pear", "official_cultivar_name": "Whangkeumbae",
+      "name_ko": "황금배", "name_en": "Whangkeumbae Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1984,
+      "appearance_color": "매끄럽고 투명한 황금빛 노란 과피", "avg_weight_g": 450, "brix_min": 13.0, "brix_max": 14.5,
+      "acidity_note": "은은한 산미가 단맛을 살려줌", "aroma_note": "달콤하고 깔끔한 배 향", "texture_note": "석세포가 거의 없어 매우 부드럽고 과즙이 넘침",
+      "ripening_required": false, "storage_guide": "껍질이 얇아 흠집이 나기 쉬우므로 개별 포장 냉장 보관",
+      "diff_from_common": "신고와 이십세기를 교배한 국산 품종으로, 갈색 배와 달리 화사한 황금색 껍질과 부드러운 식감이 매력입니다.",
+      "aliases": ["황금배"],
+      "relationships": [
+        { "name": "신고 (Niitaka)", "type": "maternal_parent" },
+        { "name": "이십세기 (Nijisseiki)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "황금배",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1984년 육성 황금색 국산 배 품종 황금배" }]
+    },
+    {
+      "slug": "chuhwang-pear", "category_slug": "pear", "official_cultivar_name": "Chuhwangbae",
+      "name_ko": "추황배", "name_en": "Chuhwangbae Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1985,
+      "appearance_color": "황갈색 중과", "avg_weight_g": 420, "brix_min": 13.5, "brix_max": 15.0,
+      "acidity_note": "신고보다 산미가 살아있어 새콤달콤함", "aroma_note": "깊고 진한 배 향", "texture_note": "아삭하고 단단하며 껍질째 먹기 좋음",
+      "ripening_required": false, "storage_guide": "저장성이 매우 우수해 이듬해 봄까지 냉장 보관 가능",
+      "diff_from_common": "당도와 산미가 모두 높아 배 특유의 깊은 맛을 좋아하는 소비자에게 인기가 높은 국산 만생종입니다.",
+      "aliases": ["추황배"],
+      "relationships": [
+        { "name": "금촌추 (Imamuraaki)", "type": "maternal_parent" },
+        { "name": "이십세기 (Nijisseiki)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 3, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "추황배",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1985년 육성 고당도·장기저장 국산 배 추황배" }]
+    },
+    {
+      "slug": "shinhwa-pear", "category_slug": "pear", "official_cultivar_name": "Shinhwa",
+      "name_ko": "신화 배", "name_en": "Shinhwa Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2009,
+      "appearance_color": "균일하고 고운 황갈색 대과", "avg_weight_g": 620, "brix_min": 13.0, "brix_max": 14.0,
+      "acidity_note": "산미가 적고 깔끔한 단맛", "aroma_note": "산뜻한 배 향", "texture_note": "아삭하고 과육이 연해 식미가 우수함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "신고보다 2주 이상 일찍 익으면서도 당도가 높고 크기가 커서 추석 신고배를 대체하는 차세대 국산 품종입니다.",
+      "aliases": ["신화배"],
+      "relationships": [
+        { "name": "신고 (Niitaka)", "type": "maternal_parent" },
+        { "name": "화산 (Hwasan)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 11, "peak_months": [9, 10] }
+      ],
+      "search_keyword": "신화배", "exclude_homonyms": ["신화"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2009년 육성 추석용 국산 대과 신화배" }]
+    },
+    {
+      "slug": "greensis-pear", "category_slug": "pear", "official_cultivar_name": "Greensis",
+      "name_ko": "그린시스 배", "name_en": "Greensis Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2012,
+      "appearance_color": "청량한 초록빛 과피의 중소과", "avg_weight_g": 440, "brix_min": 12.5, "brix_max": 13.5,
+      "acidity_note": "은은한 산미", "aroma_note": "서양배의 향긋함이 살짝 감도는 상쾌한 향", "texture_note": "껍질이 얇아 껍질째 먹기 좋고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "동양배(황금배)와 서양배(바틀렛)를 교배해 만든 국내 최초의 녹색 껍질·흑성병 저항성 국산 배 품종입니다.",
+      "aliases": ["그린시스", "초록배"],
+      "relationships": [
+        { "name": "황금배 (Whangkeumbae)", "type": "maternal_parent" },
+        { "name": "바틀렛 (Bartlett)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9, 10] }
+      ],
+      "search_keyword": "그린시스 배",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2012년 육성 동서양배 교잡 녹색 품종 그린시스" }]
+    },
+    {
+      "slug": "hwasan-pear", "category_slug": "pear", "official_cultivar_name": "Hwasan",
+      "name_ko": "화산 배", "name_en": "Hwasan Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예연구소",
+      "cultivation_countries": ["대한민국"], "developed_year": 1992,
+      "appearance_color": "고운 담황갈색 대과", "avg_weight_g": 540, "brix_min": 12.5, "brix_max": 13.5,
+      "acidity_note": "산미가 낮고 시원한 단맛", "aroma_note": "깔끔한 배 향", "texture_note": "과육이 부드럽고 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "신고보다 수확기가 빠르고 당도가 균일해 추석 선물 및 신화배 육성의 부본으로 활약한 국산 중생종입니다.",
+      "aliases": ["화산배"],
+      "relationships": [
+        { "name": "풍수 (Hosui)", "type": "maternal_parent" },
+        { "name": "만삼길 (Okusankichi)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "화산배", "exclude_homonyms": ["화산"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1992년 육성 국산 중생종 화산배" }]
+    },
+    {
+      "slug": "supergold-pear", "category_slug": "pear", "official_cultivar_name": "Supergold",
+      "name_ko": "슈퍼골드 배", "name_en": "Supergold Pear",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2008,
+      "appearance_color": "녹황색의 매끈한 대과", "avg_weight_g": 570, "brix_min": 13.0, "brix_max": 14.0,
+      "acidity_note": "적당한 산미와 높은 당도의 조화", "aroma_note": "은은한 과실향", "texture_note": "부드럽고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "추황배와 만풍배를 교배해 당도와 과중을 동시에 높인 녹황색 국산 중생종 배입니다.",
+      "aliases": ["슈퍼골드"],
+      "relationships": [
+        { "name": "추황배 (Chuhwangbae)", "type": "maternal_parent" },
+        { "name": "만풍배 (Manpungbae)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "슈퍼골드 배",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2008년 육성 녹황색 대과 슈퍼골드 배" }]
+    },
+    {
+      "slug": "bartlett-pear", "category_slug": "pear", "official_cultivar_name": "Williams' Bon Chrétien",
+      "name_ko": "바틀렛 서양배", "name_en": "Bartlett (Williams) Pear",
+      "developer_country": "영국", "breeder_org": "영국 버크셔 선발 (1770)",
+      "cultivation_countries": ["미국", "아르헨티나", "유럽", "대한민국"], "developed_year": 1770,
+      "appearance_color": "호리병 모양의 초록색에서 후숙 시 황금색으로 변함", "avg_weight_g": 220, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "은은한 산미", "aroma_note": "후숙 시 강렬하고 우아한 서양배 머스크 향", "texture_note": "후숙하면 버터처럼 녹는 부드러운 과육",
+      "ripening_required": true, "storage_guide": "상온에서 꼭지 주변이 살짝 눌릴 때까지 후숙 후 냉장 보관",
+      "diff_from_common": "동양배와 달리 반드시 후숙해 버터처럼 부드럽게 먹는 대표 서양배로 국내 백화점·수입 과일 코너에서 유통됩니다.",
+      "aliases": ["바틀렛", "윌리엄스 배", "서양배"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 12, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "바틀렛 서양배",
+      "en_wiki": "Williams pear"
+    },
+
+    {
+      "slug": "kawanakajima-hakuto-peach", "category_slug": "peach", "official_cultivar_name": "Kawanakajima Hakuto",
+      "name_ko": "천중도백도 복숭아", "name_en": "Kawanakajima Hakuto Peach",
+      "developer_country": "일본", "breeder_org": "일본 나가노현 가와나카지마 우연실생",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1977,
+      "appearance_color": "진분홍빛 과피와 붉은빛이 감도는 유백색 과육", "avg_weight_g": 320, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "산미가 적고 부드러운 단맛", "aroma_note": "진하고 풍부한 백도 향", "texture_note": "수확 직후엔 아삭하고 후숙 시 부드럽게 녹는 물복 식감",
+      "ripening_required": true, "storage_guide": "서늘한 실온 후숙 후 먹기 1~2시간 전 냉장 권장(저온 장해 주의)",
+      "diff_from_common": "국내 8월 중하순 백도 시장을 대표하는 대형·고당도 품종입니다.",
+      "aliases": ["천중도", "천중도백도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 8, "peak_months": [8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 9, "peak_months": [8] }
+      ],
+      "search_keyword": "천중도 복숭아",
+      "ko_wiki": "복숭아", "use_wiki_image": false, "commons_query": "Kawanakajima Hakuto peach"
+    },
+    {
+      "slug": "changhowon-hwangdo-peach", "category_slug": "peach", "official_cultivar_name": "Changhowon Hwangdo",
+      "name_ko": "장호원황도 복숭아", "name_en": "Changhowon Hwangdo Peach",
+      "developer_country": "대한민국", "breeder_org": "경기 이천 장호원 선발",
+      "cultivation_countries": ["대한민국"], "developed_year": 1993,
+      "appearance_color": "노란 바탕에 붉은빛이 도는 황육 대과", "avg_weight_g": 340, "brix_min": 13.0, "brix_max": 15.0,
+      "acidity_note": "산미가 낮고 꿀처럼 진한 단맛", "aroma_note": "짙고 농후한 황도 특유의 향", "texture_note": "치밀하고 부드러운 황도 물복 식감",
+      "ripening_required": true, "storage_guide": "실온에서 말랑하게 후숙 후 먹기 직전 냉장",
+      "diff_from_common": "가을 초입 9월 중·하순에 출하되는 국내 대표 만생종 황도로 '햇사레' 브랜드의 주력 품종입니다.",
+      "aliases": ["장호원황도", "엘버타 황도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "장호원황도",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "대한민국 경기 이천 장호원 선발 대표 만생종 황도 복숭아" }]
+    },
+    {
+      "slug": "yumyeong-peach", "category_slug": "peach", "official_cultivar_name": "Yumyeong",
+      "name_ko": "유명 복숭아", "name_en": "Yumyeong Peach",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1977,
+      "appearance_color": "유백색 바탕에 선홍색 착색", "avg_weight_g": 270, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "산미가 적고 담백한 단맛", "aroma_note": "은은한 백도 향", "texture_note": "불용질 과육으로 익어도 아삭함이 유지되는 대표 딱복",
+      "ripening_required": false, "storage_guide": "서늘한 곳 또는 단기 냉장 보관",
+      "diff_from_common": "국산 딱딱한 복숭아(딱복)의 원조 격인 불용질 품종으로, 저장·유통성이 매우 뛰어납니다.",
+      "aliases": ["유명", "유명 딱복"],
+      "relationships": [
+        { "name": "백도 (Hakuto)", "type": "maternal_parent" },
+        { "name": "포목조생 (Nunome Wase)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 8, "peak_months": [8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 8, "peak_months": [8] }
+      ],
+      "search_keyword": "유명 복숭아", "exclude_homonyms": ["유명"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1977년 육성 대표 불용질 딱복 품종 유명" }]
+    },
+    {
+      "slug": "mihong-peach", "category_slug": "peach", "official_cultivar_name": "Mihong",
+      "name_ko": "미홍 복숭아", "name_en": "Mihong Peach",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2005,
+      "appearance_color": "전체가 선홍빛으로 붉게 물드는 조생 백도", "avg_weight_g": 250, "brix_min": 11.5, "brix_max": 12.5,
+      "acidity_note": "산미가 적고 깔끔함", "aroma_note": "초여름 싱그러운 복숭아 향", "texture_note": "부드러운 용질 과육",
+      "ripening_required": false, "storage_guide": "서늘한 실온 보관 후 빠르게 섭취",
+      "diff_from_common": "6월 하순~7월 초에 가장 먼저 만나는 국산 극조생 백도 대표 품종입니다.",
+      "aliases": ["미홍"],
+      "relationships": [{ "name": "유명 (Yumyeong)", "type": "maternal_parent" }],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "미홍 복숭아", "exclude_homonyms": ["미홍"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2005년 육성 국산 극조생 백도 미홍" }]
+    },
+    {
+      "slug": "flat-saturn-peach", "category_slug": "peach", "official_cultivar_name": "Prunus persica var. platycarpa",
+      "name_ko": "납작복숭아 (반도)", "name_en": "Flat Peach (Saturn / Donut Peach)",
+      "developer_country": "중국", "breeder_org": "중국 기원 · 유럽/국내 재배 확산",
+      "cultivation_countries": ["스페인", "프랑스", "중국", "대한민국"],
+      "appearance_color": "도넛처럼 위아래가 납작한 붉은·노란 과피", "avg_weight_g": 120, "brix_min": 13.0, "brix_max": 16.0,
+      "acidity_note": "산미가 매우 낮고 농축된 단맛", "aroma_note": "은은한 아몬드·꿀 백도 향", "texture_note": "부드럽고 과즙이 풍부하며 씨가 작음",
+      "ripening_required": true, "storage_guide": "실온 후숙 후 단기 냉장",
+      "diff_from_common": "유럽 여행 인기 과일로 알려지며 경북·충북 등 국내 농가에서도 재배·출하가 확대된 납작한 도넛형 복숭아입니다.",
+      "aliases": ["납작복숭아", "반도복숭아", "도넛복숭아", "거반도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7, 8] }
+      ],
+      "search_keyword": "납작복숭아",
+      "en_wiki": "Flat peach"
+    },
+    {
+      "slug": "madoka-peach", "category_slug": "peach", "official_cultivar_name": "Madoka",
+      "name_ko": "마도카 복숭아", "name_en": "Madoka Peach",
+      "developer_country": "일본", "breeder_org": "일본 후쿠시마현 선발",
+      "cultivation_countries": ["대한민국", "일본"],
+      "appearance_color": "선명한 홍색 대과", "avg_weight_g": 310, "brix_min": 12.5, "brix_max": 14.5,
+      "acidity_note": "산미가 적고 진한 단맛", "aroma_note": "풍부한 백도 향", "texture_note": "아삭하고 단단한 과육(후숙 시 부드러워짐)",
+      "ripening_required": false, "storage_guide": "서늘한 곳 보관",
+      "diff_from_common": "아삭한 식감과 높은 당도를 겸비해 국내에서 '아삭이·딱복' 인기 품종으로 널리 유통됩니다.",
+      "aliases": ["마도카"],
+      "relationships": [{ "name": "아카츠키 (Akatsuki)", "type": "mutation_of" }],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [8] }
+      ],
+      "search_keyword": "마도카 복숭아", "exclude_homonyms": ["마도카"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 8월 대표 아삭이 백도 보급 품종 마도카" }]
+    },
+
+    {
+      "slug": "cheonhong-nectarine", "category_slug": "nectarine", "official_cultivar_name": "Cheonhong",
+      "name_ko": "천홍 천도복숭아", "name_en": "Cheonhong Nectarine",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1989,
+      "appearance_color": "털이 없고 매끈한 진홍색 과피와 황색 과육", "avg_weight_g": 230, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "천도 특유의 강하고 상큼한 산미", "aroma_note": "진한 천도복숭아 향", "texture_note": "단단하고 아삭한 식감",
+      "ripening_required": false, "storage_guide": "실온 1~2일 후숙 시 산미가 부드러워짐",
+      "diff_from_common": "국내 천도복숭아 재배를 대표해 온 국산 중생종으로, 털 알레르기 없이 껍질째 먹기 좋습니다.",
+      "aliases": ["천홍"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7, 8] }
+      ],
+      "search_keyword": "천홍 천도복숭아", "exclude_homonyms": ["천홍"],
+      "use_wiki_image": false, "commons_query": "Nectarine halved",
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1989년 육성 대표 국산 천도복숭아 천홍" }]
+    },
+    {
+      "slug": "sunfre-nectarine", "category_slug": "nectarine", "official_cultivar_name": "Sunfre",
+      "name_ko": "선프레 천도복숭아", "name_en": "Sunfre Nectarine",
+      "developer_country": "미국", "breeder_org": "미국 플로리다대학교",
+      "cultivation_countries": ["미국", "대한민국"],
+      "appearance_color": "선명한 붉은색 과피와 황육", "avg_weight_g": 180, "brix_min": 11.0, "brix_max": 12.5,
+      "acidity_note": "새콤달콤한 조생 천도 풍미", "aroma_note": "산뜻한 향", "texture_note": "아삭하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "실온 단기 후숙 후 섭취",
+      "diff_from_common": "국내 6월 하순~7월 초에 출하되는 대표 조생종 천도복숭아입니다.",
+      "aliases": ["선프레"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [7] }
+      ],
+      "search_keyword": "선프레 천도복숭아",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 조생종 천도복숭아 주요 재배 품종 선프레" }]
+    },
+    {
+      "slug": "yellow-dream-nectarine", "category_slug": "nectarine", "official_cultivar_name": "Yellow Dream",
+      "name_ko": "옐로드림 천도복숭아", "name_en": "Yellow Dream Nectarine",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2016,
+      "appearance_color": "매끈한 붉은 과피와 짙은 황금색 과육", "avg_weight_g": 210, "brix_min": 12.5, "brix_max": 14.0,
+      "acidity_note": "기존 천도보다 산미가 매우 낮고 망고처럼 달콤함", "aroma_note": "달콤한 열대과일 뉘앙스의 황도 향", "texture_note": "부드럽고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "실온 1~2일 보관 후 섭취",
+      "diff_from_common": "천도복숭아의 강한 신맛을 획기적으로 낮춰 '망고처럼 달콤한 천도'로 인기 높은 국산 신품종입니다.",
+      "aliases": ["옐로드림", "스위트천도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 7, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 7, "peak_months": [7] }
+      ],
+      "search_keyword": "옐로드림 복숭아",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2016년 육성 저산도 고당도 국산 천도복숭아 옐로드림" }]
+    },
+
+    {
+      "slug": "oishi-wase-plum", "category_slug": "plum", "official_cultivar_name": "Oishi Wase",
+      "name_ko": "대석조생 자두", "name_en": "Oishi Wase Plum",
+      "developer_country": "일본", "breeder_org": "일본 후쿠시마현 오이시 선발",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1952,
+      "appearance_color": "연두빛에서 익을수록 붉게 물드는 소·중과", "avg_weight_g": 65, "brix_min": 11.0, "brix_max": 13.0,
+      "acidity_note": "껍질 부근의 새콤한 산미와 과육의 단맛 조화", "aroma_note": "상큼한 여름 자두 향", "texture_note": "과즙이 많고 부드러움",
+      "ripening_required": true, "storage_guide": "실온에서 붉게 후숙 후 냉장 보관",
+      "diff_from_common": "김천·의성 등 국내에서 6월 하순 가장 먼저 출하되는 대표 조생종 자두입니다.",
+      "aliases": ["대석", "대석자두", "대석조생"],
+      "relationships": [{ "name": "포모사 (Formosa)", "type": "maternal_parent" }],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "대석 자두",
+      "ko_wiki": "자두", "use_wiki_image": false
+    },
+    {
+      "slug": "formosa-plum", "category_slug": "plum", "official_cultivar_name": "Formosa",
+      "name_ko": "후무사 (포모사 자두)", "name_en": "Formosa Plum",
+      "developer_country": "미국", "breeder_org": "미국 루터 버뱅크 (Luther Burbank)",
+      "cultivation_countries": ["대한민국", "미국", "일본"], "developed_year": 1907,
+      "appearance_color": "붉은빛이 고르게 드는 대과", "avg_weight_g": 120, "brix_min": 12.5, "brix_max": 14.5,
+      "acidity_note": "대석보다 신맛이 적고 단맛이 짙음", "aroma_note": "진하고 달콤한 자두 향", "texture_note": "과육이 쫀득하고 즙이 매우 풍부함",
+      "ripening_required": true, "storage_guide": "실온 1~2일 후숙 후 냉장 보관",
+      "diff_from_common": "국내에서 '후무사'로 불리는 7월 중·하순 주력 중생종 대과 자두로, 과즙과 당도가 뛰어납니다.",
+      "aliases": ["후무사", "포모사"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 7, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7] }
+      ],
+      "search_keyword": "후무사 자두",
+      "en_wiki": "Prunus salicina", "use_wiki_image": true
+    },
+    {
+      "slug": "chuhee-plum", "category_slug": "plum", "official_cultivar_name": "Akihime",
+      "name_ko": "추희 자두", "name_en": "Akihime (Chuhee) Plum",
+      "developer_country": "일본", "breeder_org": "일본 야마나시현 선발",
+      "cultivation_countries": ["대한민국", "일본"],
+      "appearance_color": "황록색에서 검붉게 착색되는 대형 만생 자두", "avg_weight_g": 130, "brix_min": 13.0, "brix_max": 15.0,
+      "acidity_note": "후숙 시 신맛이 줄고 농후한 단맛이 올라옴", "aroma_note": "깊은 가을 자두 향", "texture_note": "단단하고 쫀득한 육질",
+      "ripening_required": true, "storage_guide": "단단할 때 구입해 실온 2~3일 후숙 후 냉장",
+      "diff_from_common": "가을 초입 9월 초·중순에 만나는 국내 대표 만생종 자두로, 크기가 크고 저장성이 뛰어납니다.",
+      "aliases": ["추희", "가을자두"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 9, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "추희 자두",
+      "ko_wiki": "자두", "use_wiki_image": false
+    },
+    {
+      "slug": "harmony-plumcot", "category_slug": "plum", "official_cultivar_name": "Harmony",
+      "name_ko": "하모니 플럼코트", "name_en": "Harmony Plumcot",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2007,
+      "appearance_color": "살구빛 바탕에 붉은빛이 감돌고 솜털이 살짝 있음", "avg_weight_g": 85, "brix_min": 13.0, "brix_max": 15.0,
+      "acidity_note": "살구의 향긋함과 자두의 새콤달콤함이 조화", "aroma_note": "진한 살구·자두 복합 향", "texture_note": "후숙하면 매우 부드럽고 과즙이 풍부함",
+      "ripening_required": true, "storage_guide": "실온에서 말랑해질 때 섭취(호흡량이 높아 빠른 섭취 권장)",
+      "diff_from_common": "자두(솔담)와 살구(하코트)를 50:50으로 교배해 국내 최초로 육성한 국산 플럼코트 대표 품종입니다.",
+      "aliases": ["플럼코트", "하모니", "자두살구"],
+      "relationships": [
+        { "name": "솔담 자두 (Soldam)", "type": "maternal_parent" },
+        { "name": "하코트 살구 (Harcot)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "플럼코트 하모니", "exclude_homonyms": ["하모니"],
+      "en_wiki": "Pluot", "use_wiki_image": true,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2007년 육성 국내 최초 플럼코트 품종 하모니" }]
+    },
+
+    {
+      "slug": "harcot-apricot", "category_slug": "apricot", "official_cultivar_name": "Harcot",
+      "name_ko": "하코트 살구", "name_en": "Harcot Apricot",
+      "developer_country": "캐나다", "breeder_org": "캐나다 농업부 해로우연구소",
+      "cultivation_countries": ["대한민국", "캐나다", "미국"], "developed_year": 1977,
+      "appearance_color": "선명한 주황빛 바탕에 햇볕 면 붉은 착색", "avg_weight_g": 65, "brix_min": 13.0, "brix_max": 15.0,
+      "acidity_note": "산미가 부드럽고 달콤함이 진함", "aroma_note": "살구 특유의 화사하고 달콤한 향", "texture_note": "과육이 치밀하고 부드러우며 씨 분리가 잘됨",
+      "ripening_required": false, "storage_guide": "냉장 보관 후 3~5일 이내 섭취",
+      "diff_from_common": "국내 생식용 살구 중 당도와 크기가 가장 우수한 주력 품종이며 국산 플럼코트 하모니의 부본입니다.",
+      "aliases": ["하코트", "꿀살구"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 6, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [6] }
+      ],
+      "search_keyword": "하코트 살구",
+      "en_wiki": "Apricot", "use_wiki_image": true
+    },
+    {
+      "slug": "yamagata-3-apricot", "category_slug": "apricot", "official_cultivar_name": "Yamagata 3",
+      "name_ko": "산형3호 (평화 살구)", "name_en": "Yamagata No.3 Apricot",
+      "developer_country": "일본", "breeder_org": "일본 야마가타현 선발",
+      "cultivation_countries": ["대한민국", "일본"],
+      "appearance_color": "주황빛 중대과", "avg_weight_g": 60, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "새콤달콤한 전통 살구 산미", "aroma_note": "짙은 살구 향", "texture_note": "과즙이 풍부하고 부드러움",
+      "ripening_required": false, "storage_guide": "냉장 보관 후 빠른 섭취",
+      "diff_from_common": "경북 영천 등 국내 살구 주산지에서 오랫동안 생식·가공 겸용으로 재배되어 온 대표 품종입니다.",
+      "aliases": ["산형3호", "평화살구"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 6, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 6, "peak_months": [6] }
+      ],
+      "search_keyword": "산형3호 살구",
+      "ko_wiki": "살구", "use_wiki_image": false
+    },
+
+    {
+      "slug": "bokjo-jujube", "category_slug": "jujube", "official_cultivar_name": "Bokjo",
+      "name_ko": "복조 대추", "name_en": "Bokjo Jujube",
+      "developer_country": "대한민국", "breeder_org": "충북 보은·경북 경산 국내 재래 선발",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "타원형의 적갈색 윤기 과피", "avg_weight_g": 15, "brix_min": 24.0, "brix_max": 28.0,
+      "acidity_note": "산미가 거의 없는 깊은 단맛", "aroma_note": "구수하고 달콤한 대추 향", "texture_note": "생대추 시 아삭하고 치밀함",
+      "ripening_required": false, "storage_guide": "생대추는 지퍼백 밀봉 김치냉장고 보관",
+      "diff_from_common": "국내 대추 재배의 80% 이상을 차지하는 대표 국산 품종으로, 가을철 생대추와 건대추 모두에 쓰입니다.",
+      "aliases": ["복조", "보은 생대추"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "복조 생대추",
+      "en_wiki": "Jujube", "ko_wiki": "대추", "use_wiki_image": true
+    },
+    {
+      "slug": "apple-jujube-cheonhwang", "category_slug": "jujube", "official_cultivar_name": "Cheonhwang (왕대추)",
+      "name_ko": "사과대추 (천황 대추)", "name_en": "Apple Jujube (Giant Jujube)",
+      "developer_country": "중국", "breeder_org": "중국 도입 · 국내 보급 대과종",
+      "cultivation_countries": ["대한민국", "중국"],
+      "appearance_color": "미니 사과처럼 크고 둥근 연두·적갈색 대과", "avg_weight_g": 45, "brix_min": 20.0, "brix_max": 26.0,
+      "acidity_note": "산미 없이 시원하고 진한 단맛", "aroma_note": "사과와 생대추가 섞인 깔끔한 향", "texture_note": "과육이 두껍고 수분이 많아 사과처럼 아삭함",
+      "ripening_required": false, "storage_guide": "키친타월로 감싸 밀봉 후 냉장 보관",
+      "diff_from_common": "일반 복조 대추보다 2~3배 크고 수분이 많아 가을철 생과일 간식으로 폭발적인 인기를 얻은 왕대추 품종입니다.",
+      "aliases": ["사과대추", "왕대추", "천황대추"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "사과대추",
+      "ko_wiki": "대추", "use_wiki_image": false, "commons_query": "Giant jujube fruit"
+    },
+
+    {
+      "slug": "fuyu-persimmon", "category_slug": "persimmon", "official_cultivar_name": "Fuyu",
+      "name_ko": "부유 단감", "name_en": "Fuyu Persimmon",
+      "developer_country": "일본", "breeder_org": "일본 기후현 선발",
+      "cultivation_countries": ["대한민국", "일본", "미국", "뉴질랜드"], "developed_year": 1902,
+      "appearance_color": "납작하고 둥근 진주황색 단감", "avg_weight_g": 230, "brix_min": 14.0, "brix_max": 16.0,
+      "acidity_note": "떫은맛이 완전히 사라진 깔끔한 단맛", "aroma_note": "담백한 감 향", "texture_note": "단단하고 아삭한 식감",
+      "ripening_required": false, "storage_guide": "지퍼백 밀봉 0°C 내외 냉장 보관 시 저장성 매우 우수",
+      "diff_from_common": "국내 단감 생산량의 80% 이상을 차지하는 완전단감 대표 품종입니다.",
+      "aliases": ["부유", "창원 단감"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 2, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "부유 단감", "exclude_homonyms": ["부유"],
+      "en_wiki": "Diospyros kaki", "use_wiki_image": false, "commons_query": "Fuyu persimmon"
+    },
+    {
+      "slug": "taechu-persimmon", "category_slug": "persimmon", "official_cultivar_name": "Taishu",
+      "name_ko": "태추 단감", "name_en": "Taishu Persimmon",
+      "developer_country": "일본", "breeder_org": "일본 농연기구(NARO) 과수시험장",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1994,
+      "appearance_color": "연주황·황록색 바탕에 미세 조문(줄무늬)이 드는 초대과", "avg_weight_g": 350, "brix_min": 15.0, "brix_max": 17.5,
+      "acidity_note": "떫은맛 없이 맑고 깊은 단맛", "aroma_note": "배처럼 시원한 감 향", "texture_note": "일반 단감보다 훨씬 연하고 아삭하며 배처럼 과즙이 터짐",
+      "ripening_required": false, "storage_guide": "밀봉 냉장 보관(부유보다 저장 기간이 짧아 신선 섭취 권장)",
+      "diff_from_common": "'배단감'이라는 별명처럼 아삭한 배 식감과 높은 당도를 지닌 프리미엄 단감으로, 표면의 미세한 검은 줄(조문)이 고당도의 신호입니다.",
+      "aliases": ["태추", "태추단감", "배단감"],
+      "relationships": [{ "name": "부유 (Fuyu)", "type": "maternal_parent" }],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "태추 단감",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.naro.go.jp", "source_code": "naro_jp", "quote": "일본 NARO 1994년 육성 대과·다즙 완전단감 태추(Taishu)" }]
+    },
+    {
+      "slug": "daebong-hachiya-persimmon", "category_slug": "persimmon", "official_cultivar_name": "Koshu Hyakume (Hachiya)",
+      "name_ko": "대봉감 (갑주백목)", "name_en": "Hachiya (Daebong) Persimmon",
+      "developer_country": "일본", "breeder_org": "일본 야마나시현 기원 · 국내 영암/하동 주산",
+      "cultivation_countries": ["대한민국", "일본", "미국"],
+      "appearance_color": "도토리처럼 길쭉하고 큼직한 진주황 대과", "avg_weight_g": 320, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "미숙 시 떫은맛이 강하나 완숙 홍시 시 사라짐", "aroma_note": "농후한 홍시 향", "texture_note": "후숙하면 젤리처럼 부드럽고 진한 홍시 식감",
+      "ripening_required": true, "storage_guide": "꼭지가 아래로 가게 상온 후숙해 말랑한 홍시로 섭취·냉동 보관 가능",
+      "diff_from_common": "단감과 달리 반드시 후숙해 홍시나 반건시로 먹는 대표 떫은감 초대과 품종입니다.",
+      "aliases": ["대봉", "대봉감", "대봉홍시"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 1, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "대봉감",
+      "en_wiki": "Diospyros kaki", "use_wiki_image": false, "commons_query": "Hachiya persimmon"
+    },
+    {
+      "slug": "cheongdo-bansi-persimmon", "category_slug": "persimmon", "official_cultivar_name": "Cheongdo Bansi",
+      "name_ko": "청도반시 (씨없는 감)", "name_en": "Cheongdo Bansi Persimmon",
+      "developer_country": "대한민국", "breeder_org": "경북 청도 재래종",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "쟁반처럼 납작하고 씨가 없는 주황색 감", "avg_weight_g": 180, "brix_min": 16.0, "brix_max": 18.0,
+      "acidity_note": "탈삽·홍시 숙성 후 진하고 깔끔한 단맛", "aroma_note": "달콤한 홍시·반건시 향", "texture_note": "부드럽고 육질이 치밀하며 씨가 없어 먹기 편함",
+      "ripening_required": true, "storage_guide": "홍시 또는 아이스홍시·반건시로 냉장/냉동 보관",
+      "diff_from_common": "전국 유일의 씨 없는 재래종 감으로, 청도 지리적 표시 등록 특산물이자 반건시·아이스홍시로 널리 유통됩니다.",
+      "aliases": ["청도반시", "씨없는 감"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 12, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "청도반시",
+      "use_wiki_image": false, "commons_query": "Korean persimmon fruit",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "경북 청도 재래종 씨 없는 감 청도반시 (지리적 표시 등록 특산물)" }]
+    },
+    {
+      "slug": "sangju-dungsi-persimmon", "category_slug": "persimmon", "official_cultivar_name": "Sangju Dungsi",
+      "name_ko": "상주둥시 감", "name_en": "Sangju Dungsi Persimmon",
+      "developer_country": "대한민국", "breeder_org": "경북 상주 재래종",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "둥글고 탄탄한 주황색 떫은감", "avg_weight_g": 170, "brix_min": 15.0, "brix_max": 17.5,
+      "acidity_note": "건조·홍시 숙성 시 떫은맛이 단맛으로 전환", "aroma_note": "전통 감·곶감 향", "texture_note": "과육이 치밀하고 탄력 있어 곶감·반건시에 최적",
+      "ripening_required": true, "storage_guide": "홍시 후숙 또는 곶감·반건시 냉동 보관",
+      "diff_from_common": "대한민국 곶감의 본고장 경북 상주를 대표하는 재래종 떫은감입니다.",
+      "aliases": ["상주둥시", "둥시감"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [10, 11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 1, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "상주둥시 감",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "경북 상주 재래종 곶감·반건시용 감 품종 상주둥시" }]
+    },
+
+    {
+      "slug": "korean-quince", "category_slug": "quince", "official_cultivar_name": "Pseudocydonia sinensis",
+      "name_ko": "재래 모과", "name_en": "Chinese Quince (Mogwa)",
+      "developer_country": "중국", "breeder_org": "동아시아 자생 · 국내 전통 재배",
+      "cultivation_countries": ["대한민국", "중국", "일본"],
+      "appearance_color": "울퉁불퉁한 타원형의 샛노란 과피", "avg_weight_g": 400, "brix_min": null, "brix_max": null,
+      "acidity_note": "생식하기 어려울 정도로 신맛과 떫은맛이 강함", "aroma_note": "매우 진하고 상쾌한 특유의 방향", "texture_note": "과육이 매우 단단하고 석세포가 많음",
+      "ripening_required": false, "storage_guide": "서늘한 실온에 두면 향이 짙어지며, 장기간은 냉장 보관",
+      "diff_from_common": "국내 가을철 생과일로 유통되어 방향·청·차 재료로 널리 애용되는 전통 과실입니다.",
+      "aliases": ["모과", "생모과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [10, 11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 12, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "생모과",
+      "en_wiki": "Pseudocydonia", "ko_wiki": "모과", "use_wiki_image": true
+    }
+  ]
+}

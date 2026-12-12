@@ -1,0 +1,106 @@
+{
+  "wave": "20261212050400_wave4_melon_specialty",
+  "categories_count": 8,
+  "brands_count": 0,
+  "varieties_count": 17,
+  "en_wiki_verified": 11,
+  "ko_wiki_verified": 7,
+  "verified_images_count": 10,
+  "verified_images_ratio_pct": 58.8,
+  "avg_candidates_per_photo": 5.2,
+  "image_failures": [],
+  "missing_sources": [],
+  "migration_file": "migrations\\20261212050400_wave4_melon_specialty.sql",
+  "verified_images": {
+    "sambok-honey-watermelon": {
+      "public_path": "/images/varieties/sambok-honey-watermelon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fruit_salad_(1).jpg",
+      "author": "Renee Comet (Photographer)",
+      "license": "Public domain",
+      "file": "File:Fruit salad (1).jpg",
+      "score": 107.5,
+      "candidates_evaluated": 3
+    },
+    "black-mango-watermelon": {
+      "public_path": "/images/varieties/black-mango-watermelon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:9909Yellow_Crimson_Watermelon_06.jpg",
+      "author": "JFVelasquez Floro",
+      "license": "CC0",
+      "file": "File:9909Yellow Crimson Watermelon 06.jpg",
+      "score": 115.5,
+      "candidates_evaluated": 5
+    },
+    "geumssaragi-chamoe": {
+      "public_path": "/images/varieties/geumssaragi-chamoe.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Korean_melon-Chamoe-01.jpg",
+      "author": "hutch",
+      "license": "CC BY 2.0",
+      "file": "File:Korean melon-Chamoe-01.jpg",
+      "score": 110.5,
+      "candidates_evaluated": 8
+    },
+    "cantaloupe-melon": {
+      "public_path": "/images/varieties/cantaloupe-melon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Meloen_vrucht_met_bloem.jpg",
+      "author": "Rasbak at Dutch Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Meloen vrucht met bloem.jpg",
+      "score": 78.0,
+      "candidates_evaluated": 1
+    },
+    "honeydew-melon": {
+      "public_path": "/images/varieties/honeydew-melon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Honeydew.jpg",
+      "author": "Yotoen",
+      "license": "Public domain",
+      "file": "File:Honeydew.jpg",
+      "score": 116.5,
+      "candidates_evaluated": 3
+    },
+    "hami-melon": {
+      "public_path": "/images/varieties/hami-melon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:A_hami_melon_for_sale_at_a_Publix_market_in_Knoxville,_Tennessee.jpg",
+      "author": "Harrison Keely",
+      "license": "CC BY 4.0",
+      "file": "File:A hami melon for sale at a Publix market in Knoxville, Tennessee.jpg",
+      "score": 112.0,
+      "candidates_evaluated": 7
+    },
+    "namgo-maesil": {
+      "public_path": "/images/varieties/namgo-maesil.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Prunus_mume_MHNT.BOT.2010.13.4.jpg",
+      "author": "Jean-Pierre Chéreau & Roger Culos",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Prunus mume MHNT.BOT.2010.13.4.jpg",
+      "score": 94.0,
+      "candidates_evaluated": 4
+    },
+    "nero-aronia": {
+      "public_path": "/images/varieties/nero-aronia.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Aronia_melanocarpa_berries_outside_the_Toledo_Museum_of_Art.jpg",
+      "author": "Jason Zhang",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Aronia melanocarpa berries outside the Toledo Museum of Art.jpg",
+      "score": 86.5,
+      "candidates_evaluated": 7
+    },
+    "american-cranberry": {
+      "public_path": "/images/varieties/american-cranberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Cranberrys_beim_Ernten.jpeg",
+      "author": "Keith Weller, USDA-ARS",
+      "license": "Public domain",
+      "file": "File:Cranberrys beim Ernten.jpeg",
+      "score": 103.0,
+      "candidates_evaluated": 7
+    },
+    "wando-loquat": {
+      "public_path": "/images/varieties/wando-loquat.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Eriobotrya_japonica2.jpg",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Eriobotrya japonica2.jpg",
+      "score": 111.0,
+      "candidates_evaluated": 7
+    }
+  }
+}

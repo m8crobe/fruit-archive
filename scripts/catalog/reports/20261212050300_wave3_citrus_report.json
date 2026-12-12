@@ -1,0 +1,160 @@
+{
+  "wave": "20261212050300_wave3_citrus",
+  "categories_count": 7,
+  "brands_count": 1,
+  "varieties_count": 22,
+  "en_wiki_verified": 16,
+  "ko_wiki_verified": 6,
+  "verified_images_count": 16,
+  "verified_images_ratio_pct": 72.7,
+  "avg_candidates_per_photo": 4.8,
+  "image_failures": [],
+  "missing_sources": [],
+  "migration_file": "migrations\\20261212050300_wave3_citrus.sql",
+  "verified_images": {
+    "miyagawa-wase-mandarin": {
+      "public_path": "/images/varieties/miyagawa-wase-mandarin.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu-unshu_mikan.jpg",
+      "author": "Tomomarusan",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Citrus unshiu-unshu mikan.jpg",
+      "score": 88.5,
+      "candidates_evaluated": 8
+    },
+    "hallabong-dekopon": {
+      "public_path": "/images/varieties/hallabong-dekopon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Dekopon.jpg",
+      "author": "Laitr Keiows",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Dekopon.jpg",
+      "score": 96.5,
+      "candidates_evaluated": 6
+    },
+    "cheonhyehyang-setoka": {
+      "public_path": "/images/varieties/cheonhyehyang-setoka.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Setoka_orange,_strawberry_and_mint.jpg",
+      "author": "Paul Keller",
+      "license": "CC BY 2.0",
+      "file": "File:Setoka orange, strawberry and mint.jpg",
+      "score": 106.5,
+      "candidates_evaluated": 8
+    },
+    "hwanggeumhyang-benimadonna": {
+      "public_path": "/images/varieties/hwanggeumhyang-benimadonna.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ehime_Beni_Madonna_2021-12_ac.jpg",
+      "author": "Asturio Cantabrio",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Ehime Beni Madonna 2021-12 ac.jpg",
+      "score": 112.0,
+      "candidates_evaluated": 3
+    },
+    "navel-orange": {
+      "public_path": "/images/varieties/navel-orange.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Navel_orange.jpg",
+      "author": "Enoryt nwased lamaj",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Navel orange.jpg",
+      "score": 94.0,
+      "candidates_evaluated": 1
+    },
+    "cara-cara-orange": {
+      "public_path": "/images/varieties/cara-cara-orange.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Cara_cara_orange_cut_in_half.JPG",
+      "author": "user:WLU",
+      "license": "Public domain",
+      "file": "File:Cara cara orange cut in half.JPG",
+      "score": 153.0,
+      "candidates_evaluated": 3
+    },
+    "tarocco-blood-orange": {
+      "public_path": "/images/varieties/tarocco-blood-orange.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Blood_orange_on_white.jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Blood orange on white.jpg",
+      "score": 118.5,
+      "candidates_evaluated": 7
+    },
+    "valencia-orange": {
+      "public_path": "/images/varieties/valencia-orange.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Valenciaorange.jpg",
+      "author": "javic",
+      "license": "CC BY-SA 2.0",
+      "file": "File:Valenciaorange.jpg",
+      "score": 110.5,
+      "candidates_evaluated": 6
+    },
+    "eureka-lemon": {
+      "public_path": "/images/varieties/eureka-lemon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:P1030323.JPG",
+      "author": "Elena Chochkova",
+      "license": "CC BY-SA 4.0",
+      "file": "File:P1030323.JPG",
+      "score": 86.5,
+      "candidates_evaluated": 1
+    },
+    "meyer-lemon": {
+      "public_path": "/images/varieties/meyer-lemon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Citrus_%C3%97_limon_Meyeri_-_fruits.jpg",
+      "author": "Genet (Diskussion)",
+      "license": "CC BY-SA 3.0 de",
+      "file": "File:Citrus × limon Meyeri - fruits.jpg",
+      "score": 116.5,
+      "candidates_evaluated": 5
+    },
+    "ruby-red-grapefruit": {
+      "public_path": "/images/varieties/ruby-red-grapefruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Grapefruits - whole-halved-segments.jpg",
+      "score": 147.0,
+      "candidates_evaluated": 2
+    },
+    "oroblanco-sweety-grapefruit": {
+      "public_path": "/images/varieties/oroblanco-sweety-grapefruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Oroblanco_(sweetie)_fruits.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Oroblanco (sweetie) fruits.jpg",
+      "score": 150.5,
+      "candidates_evaluated": 4
+    },
+    "melogold-grapefruit": {
+      "public_path": "/images/varieties/melogold-grapefruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Citrus_grandis_Osbeck_%C3%97_C_Paradisi_Macf_for_sale_in_Kanagawa_2024_Dec_14.jpeg",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "file": "File:Citrus grandis Osbeck × C Paradisi Macf for sale in Kanagawa 2024 Dec 14.jpeg",
+      "score": 72.0,
+      "candidates_evaluated": 2
+    },
+    "pomelo-citrus": {
+      "public_path": "/images/varieties/pomelo-citrus.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Citrus_paradisi_(Grapefruit,_pink)_white_bg.jpg",
+      "author": "Citrus_paradisi_(Grapefruit,_pink).jpg: א (Aleph) derivative work: — raeky",
+      "license": "CC BY-SA 2.5",
+      "file": "File:Citrus paradisi (Grapefruit, pink) white bg.jpg",
+      "score": 130.5,
+      "candidates_evaluated": 6
+    },
+    "goheung-yuzu": {
+      "public_path": "/images/varieties/goheung-yuzu.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Citrus_junos_fruits.jpg",
+      "author": "경빈마마",
+      "license": "CC BY 4.0",
+      "file": "File:Citrus junos fruits.jpg",
+      "score": 104.5,
+      "candidates_evaluated": 6
+    },
+    "ningpo-kumquat": {
+      "public_path": "/images/varieties/ningpo-kumquat.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kumquat_from_Spain.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Kumquat from Spain.jpg",
+      "score": 118.5,
+      "candidates_evaluated": 8
+    }
+  }
+}

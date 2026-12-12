@@ -1,0 +1,77 @@
+{
+  "base_url": "https://preview-qrnl--fruit-archive.amplify.app",
+  "before_counts": {
+    "fruit_categories": 50,
+    "published_varieties": 175,
+    "retailers": 20,
+    "products": 12,
+    "price_history": 12,
+    "news_articles": 9
+  },
+  "run1": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "run_id": 5,
+      "run_key": "bulk-seed-prices-news-2026-12-12-kst",
+      "job_code": "fruit_price_tracker",
+      "status": "partial_success",
+      "counts": {
+        "products_upserted": 21,
+        "prices_upserted": 21,
+        "news_upserted": 6,
+        "candidates_upserted": 0,
+        "representative_specs_updated": 12,
+        "validation_passed": 27,
+        "validation_failed": 0,
+        "errors_logged": 6
+      },
+      "rejected": []
+    }
+  },
+  "run2": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "run_id": 5,
+      "run_key": "bulk-seed-prices-news-2026-12-12-kst",
+      "job_code": "fruit_price_tracker",
+      "status": "partial_success",
+      "counts": {
+        "products_upserted": 21,
+        "prices_upserted": 21,
+        "news_upserted": 6,
+        "candidates_upserted": 0,
+        "representative_specs_updated": 12,
+        "validation_passed": 27,
+        "validation_failed": 0,
+        "errors_logged": 6
+      },
+      "rejected": []
+    }
+  },
+  "counts_after_run1": {
+    "fruit_categories": 50,
+    "published_varieties": 175,
+    "retailers": 20,
+    "products": 33,
+    "price_history": 33,
+    "news_articles": 14
+  },
+  "counts_after_run2": {
+    "fruit_categories": 50,
+    "published_varieties": 175,
+    "retailers": 20,
+    "products": 33,
+    "price_history": 33,
+    "news_articles": 14
+  },
+  "idempotency_verified": {
+    "run1_status": 200,
+    "run2_status": 200,
+    "same_run_id": true,
+    "run_id": 5,
+    "counts_identical_after_rerun": true,
+    "rejected_count_run1": 0
+  }
+}

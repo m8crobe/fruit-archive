@@ -1,0 +1,861 @@
+{
+  "wave_title": "Wave 2 — 베리·포도·키위·무화과 (딸기·블루베리·체리·라즈베리·블랙베리·키위·포도·무화과·오디·앵두)",
+  "categories": [
+    { "slug": "blueberry", "name_ko": "블루베리", "name_en": "Blueberry", "scientific_genus": "Vaccinium", "description_ko": "국내 노지·하우스 재배와 칠레·미국 수입산으로 연중 유통되는 진달래과 베리류" },
+    { "slug": "cherry", "name_ko": "체리", "name_en": "Sweet Cherry", "scientific_genus": "Prunus avium", "description_ko": "미국 워싱턴·캘리포니아, 칠레, 호주 수입산과 경주·대구 등 국산 재배 생체리 품종군" },
+    { "slug": "raspberry", "name_ko": "라즈베리 · 산딸기", "name_en": "Raspberry", "scientific_genus": "Rubus", "description_ko": "초여름 김해 산딸기와 생과·냉동 유통되는 서양 라즈베리 품종군" },
+    { "slug": "blackberry", "name_ko": "블랙베리", "name_en": "Blackberry", "scientific_genus": "Rubus", "description_ko": "진한 흑자색의 새콤달콤한 장미과 베리류" },
+    { "slug": "fig", "name_ko": "무화과", "name_en": "Fig", "scientific_genus": "Ficus carica", "description_ko": "전남 영암·해남 등 남부 지역에서 8~11월 집중 출하되는 부드러운 꿀과육 열매" },
+    { "slug": "mulberry", "name_ko": "오디", "name_en": "Mulberry", "scientific_genus": "Morus", "description_ko": "5~6월 짧은 제철 동안 전북 부안·고창 등에서 출하되는 뽕나무 열매" },
+    { "slug": "korean-cherry", "name_ko": "앵두", "name_en": "Nanking Cherry (Aengdu)", "scientific_genus": "Prunus tomentosa", "description_ko": "초여름 5~6월 투명한 붉은빛으로 익는 국내 전통 소과류" }
+  ],
+  "brands": [
+    { "slug": "nw-cherries", "name_ko": "워싱턴 체리", "name_en": "Northwest Cherries", "owner_company": "Northwest Cherry Growers", "country": "미국", "official_url": "https://www.nwcherries.com" },
+    { "slug": "driscolls", "name_ko": "드리스콜", "name_en": "Driscoll's", "owner_company": "Driscoll's Inc.", "country": "미국", "official_url": "https://www.driscolls.com" }
+  ],
+  "varieties": [
+    {
+      "slug": "seolhyang-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Seolhyang",
+      "name_ko": "설향 딸기", "name_en": "Seolhyang Strawberry",
+      "developer_country": "대한민국", "breeder_org": "충청남도농업기술원 논산딸기시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 2005,
+      "appearance_color": "밝고 선명한 붉은색 원추형", "avg_weight_g": 18, "brix_min": 10.5, "brix_max": 12.5,
+      "acidity_note": "상큼한 산미와 시원한 단맛의 균형", "aroma_note": "깔끔하고 맑은 겨울 딸기 향", "texture_note": "과육이 부드럽고 수분이 풍부함",
+      "ripening_required": false, "storage_guide": "씻지 않고 밀폐 용기에 키친타월을 깔아 냉장 보관",
+      "diff_from_common": "국내 딸기 재배 면적의 80% 이상을 차지하며 일본 품종 로열티를 대체한 대한민국 대표 국산 딸기입니다.",
+      "aliases": ["설향", "논산 설향딸기"],
+      "relationships": [
+        { "name": "아키히메 (장희)", "type": "maternal_parent" },
+        { "name": "레드펄 (육보)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 11, "end_month": 5, "peak_months": [1, 2, 3] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 5, "peak_months": [12, 1, 2, 3] }
+      ],
+      "search_keyword": "설향 딸기",
+      "ko_wiki": "설향", "use_wiki_image": false, "commons_query": "Seolhyang strawberry",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "충남농업기술원 2005년 육성 국내 점유율 1위 딸기 품종 설향" }]
+    },
+    {
+      "slug": "maehyang-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Maehyang",
+      "name_ko": "매향 딸기", "name_en": "Maehyang Strawberry",
+      "developer_country": "대한민국", "breeder_org": "충청남도농업기술원 논산딸기시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 2002,
+      "appearance_color": "길쭉하고 윤기 있는 선홍색", "avg_weight_g": 15, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "산미가 조화롭고 단맛이 깔끔함", "aroma_note": "매화처럼 은은하고 맑은 향", "texture_note": "설향보다 경도가 단단해 무르지 않음",
+      "ripening_required": false, "storage_guide": "냉장 보관(수출용으로 쓰일 만큼 저장성 양호)",
+      "diff_from_common": "설향보다 앞서 개발되어 동남아 수출 대표 품종이자 금실·죽향·싼타의 교배 부모본으로 활약한 국산 품종입니다.",
+      "aliases": ["매향"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 11, "end_month": 4, "peak_months": [1, 2] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 4, "peak_months": [12, 1, 2] }
+      ],
+      "search_keyword": "매향 딸기", "exclude_homonyms": ["매향"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "충남농업기술원 2002년 육성 고경도 수출용 국산 딸기 매향" }]
+    },
+    {
+      "slug": "jukhyang-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Jukhyang",
+      "name_ko": "죽향 딸기", "name_en": "Jukhyang Strawberry",
+      "developer_country": "대한민국", "breeder_org": "전남 담양군 농업기술센터",
+      "cultivation_countries": ["대한민국"], "developed_year": 2012,
+      "appearance_color": "짙은 진홍색의 탄탄한 원추형", "avg_weight_g": 22, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "단맛이 진하고 산미가 고급스럽게 받쳐줌", "aroma_note": "농후하고 진한 딸기 향", "texture_note": "설향보다 훨씬 단단하고 쫀득한 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관 시 무름이 적어 유통성이 뛰어남",
+      "diff_from_common": "전남 담양군이 자체 육성한 프리미엄 품종으로, 백화점·프리미엄 식품몰에서 높은 가격대에 유통됩니다.",
+      "aliases": ["죽향", "담양 죽향딸기"],
+      "relationships": [
+        { "name": "레드펄 (육보)", "type": "maternal_parent" },
+        { "name": "매향 (Maehyang)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 12, "end_month": 4, "peak_months": [1, 2, 3] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 4, "peak_months": [1, 2, 3] }
+      ],
+      "search_keyword": "죽향 딸기",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "전남 담양군 농업기술센터 2012년 육성 고당도·고경도 프리미엄 딸기 죽향" }]
+    },
+    {
+      "slug": "arihyang-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Arihyang",
+      "name_ko": "아리향 딸기", "name_en": "Arihyang Strawberry",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2017,
+      "appearance_color": "설향보다 약 50% 이상 큰 진붉은 특대과", "avg_weight_g": 28, "brix_min": 11.0, "brix_max": 12.5,
+      "acidity_note": "당산비가 조화로움", "aroma_note": "진한 딸기 향", "texture_note": "단단하고 꽉 찬 아삭한 과육",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "크기가 매우 크면서도 속이 비지 않고 경도가 단단해 비타민C 함량이 높은 국산 프리미엄 대과종입니다.",
+      "aliases": ["아리향"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 12, "end_month": 4, "peak_months": [1, 2] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 4, "peak_months": [1, 2] }
+      ],
+      "search_keyword": "아리향 딸기",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2017년 육성 특대과·고경도 국산 딸기 아리향" }]
+    },
+    {
+      "slug": "vitaberry-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Vitaberry",
+      "name_ko": "비타베리 딸기", "name_en": "Vitaberry Strawberry",
+      "developer_country": "대한민국", "breeder_org": "충청남도농업기술원 딸기연구소",
+      "cultivation_countries": ["대한민국"], "developed_year": 2019,
+      "appearance_color": "고운 선홍색 원추형", "avg_weight_g": 18, "brix_min": 11.5, "brix_max": 13.5,
+      "acidity_note": "상큼하고 깔끔한 산미", "aroma_note": "은은한 복숭아·베리 향", "texture_note": "설향보다 단단하고 탄탄함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "설향 대비 비타민C 함량이 약 30% 이상 높고 경도와 당도를 끌어올린 충남 딸기연구소 신품종입니다.",
+      "aliases": ["비타베리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 12, "end_month": 4, "peak_months": [1, 2, 3] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 4, "peak_months": [1, 2, 3] }
+      ],
+      "search_keyword": "비타베리 딸기",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "충남농업기술원 2019년 육성 비타민C 고함량 신품종 비타베리" }]
+    },
+    {
+      "slug": "highberry-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Highberry",
+      "name_ko": "하이베리 딸기", "name_en": "Highberry Strawberry",
+      "developer_country": "대한민국", "breeder_org": "충청남도농업기술원 딸기연구소",
+      "cultivation_countries": ["대한민국"], "developed_year": 2020,
+      "appearance_color": "윤기가 흐르는 선명한 붉은색", "avg_weight_g": 20, "brix_min": 11.5, "brix_max": 13.0,
+      "acidity_note": "당산비가 조화롭고 뒷맛이 깔끔함", "aroma_note": "화사한 딸기 향", "texture_note": "경도가 높아 배송·수출에도 무름이 적음",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "국내·수출 겸용으로 경도와 수확량을 모두 끌어올린 차세대 국산 신품종 딸기입니다.",
+      "aliases": ["하이베리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 12, "end_month": 4, "peak_months": [1, 2] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 4, "peak_months": [1, 2] }
+      ],
+      "search_keyword": "하이베리 딸기",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "충남농업기술원 2020년 육성 고경도 신품종 딸기 하이베리" }]
+    },
+    {
+      "slug": "santa-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Santa",
+      "name_ko": "싼타 딸기", "name_en": "Santa Strawberry",
+      "developer_country": "대한민국", "breeder_org": "경상북도농업기술원 성주참외과채류연구소",
+      "cultivation_countries": ["대한민국"], "developed_year": 2010,
+      "appearance_color": "선명한 붉은색의 매끈한 대과", "avg_weight_g": 20, "brix_min": 11.0, "brix_max": 12.5,
+      "acidity_note": "산미가 부드럽고 달콤함", "aroma_note": "은은한 딸기 향", "texture_note": "단단하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "크리스마스 시즌에 맞춰 초겨울 조기 출하에 강점이 있어 '싼타'라는 이름이 붙은 경북 육성 품종입니다.",
+      "aliases": ["싼타", "산타딸기"],
+      "relationships": [
+        { "name": "설향 (Seolhyang)", "type": "maternal_parent" },
+        { "name": "매향 (Maehyang)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 11, "end_month": 4, "peak_months": [12, 1] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 4, "peak_months": [12, 1] }
+      ],
+      "search_keyword": "싼타 딸기", "exclude_homonyms": ["산타", "싼타"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "경북농업기술원 2010년 육성 조기 출하 국산 딸기 싼타" }]
+    },
+    {
+      "slug": "akihime-janghee-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Akihime",
+      "name_ko": "장희 (아키히메 딸기)", "name_en": "Akihime Strawberry",
+      "developer_country": "일본", "breeder_org": "일본 시즈오카현 하기와라 아키히로",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1992,
+      "appearance_color": "길쭉하고 뾰족한 원추형 선홍색", "avg_weight_g": 20, "brix_min": 11.0, "brix_max": 13.0,
+      "acidity_note": "산미가 매우 적어 부드러운 단맛이 돋보임", "aroma_note": "달콤하고 온화한 향", "texture_note": "매우 부드럽고 과즙이 많음",
+      "ripening_required": false, "storage_guide": "과육이 매우 연하므로 당일~2일 내 냉장 섭취 권장",
+      "diff_from_common": "국내에서 신맛 없는 달콤한 딸기를 선호하는 소비자층에 꾸준히 사랑받으며 설향의 모본이 된 품종입니다.",
+      "aliases": ["장희", "장희딸기", "아키히메"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 11, "end_month": 4, "peak_months": [12, 1, 2] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 11, "end_month": 4, "peak_months": [12, 1, 2] }
+      ],
+      "search_keyword": "장희 딸기", "exclude_homonyms": ["장희"],
+      "en_wiki": "Akihime", "commons_query": "Akihime strawberry"
+    },
+    {
+      "slug": "redpearl-yukbo-strawberry", "category_slug": "strawberry", "official_cultivar_name": "Red Pearl",
+      "name_ko": "육보 (레드펄 딸기)", "name_en": "Red Pearl Strawberry",
+      "developer_country": "일본", "breeder_org": "일본 에히메현 니시다",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1993,
+      "korea_launch_status": "past_history",
+      "appearance_color": "과피와 과육 속까지 붉게 물드는 진홍색", "avg_weight_g": 18, "brix_min": 11.0, "brix_max": 12.5,
+      "acidity_note": "당도와 산미가 모두 진한 전통 딸기 맛", "aroma_note": "진한 클래식 딸기 향", "texture_note": "장희보다 단단하고 탄력 있음",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "국산 설향·죽향 육성의 부모본으로 국내 딸기 역사를 바꾼 품종으로 현재는 소량 특화 재배됩니다.",
+      "aliases": ["육보", "레드펄"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 12, "end_month": 4, "peak_months": [1, 2] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 4, "peak_months": [1, 2] }
+      ],
+      "search_keyword": "육보 딸기",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 설향·죽향 육성 부모본 및 전통 재배 품종 육보(레드펄)" }]
+    },
+
+    {
+      "slug": "duke-blueberry", "category_slug": "blueberry", "official_cultivar_name": "Duke",
+      "name_ko": "듀크 블루베리", "name_en": "Duke Blueberry",
+      "developer_country": "미국", "breeder_org": "미국 농무부(USDA-ARS)",
+      "cultivation_countries": ["대한민국", "미국", "칠레"], "developed_year": 1987,
+      "appearance_color": "하얀 과분(블룸)이 짙은 맑은 하늘·청보라색 대립", "avg_weight_g": 2, "brix_min": 11.0, "brix_max": 13.0,
+      "acidity_note": "신맛이 순하고 균형 잡힘", "aroma_note": "은은하고 깔끔한 베리 향", "texture_note": "탱글탱글하고 단단한 과육",
+      "ripening_required": false, "storage_guide": "씻지 않고 밀폐 냉장 보관(먹기 직전 세척)",
+      "diff_from_common": "국내 노지·하우스 블루베리 재배에서 가장 비중이 높은 대표 조생종 북부하이부시 품종입니다.",
+      "aliases": ["듀크"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 8, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "듀크 블루베리", "exclude_homonyms": ["듀크"],
+      "en_wiki": "Vaccinium corymbosum", "use_wiki_image": true
+    },
+    {
+      "slug": "bluecrop-blueberry", "category_slug": "blueberry", "official_cultivar_name": "Bluecrop",
+      "name_ko": "블루크롭 블루베리", "name_en": "Bluecrop Blueberry",
+      "developer_country": "미국", "breeder_org": "미국 농무부(USDA-ARS)",
+      "cultivation_countries": ["대한민국", "미국", "유럽"], "developed_year": 1952,
+      "appearance_color": "밝은 청색의 균일한 중대과", "avg_weight_g": 2, "brix_min": 11.0, "brix_max": 12.5,
+      "acidity_note": "새콤달콤한 정석 블루베리 맛", "aroma_note": "풍부한 블루베리 향", "texture_note": "단단하고 껍질이 얇음",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "전 세계 블루베리 품종 평가의 기준점이 되는 대표 중생종 북부하이부시 품종입니다.",
+      "aliases": ["블루크롭"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 8, "peak_months": [7] }
+      ],
+      "search_keyword": "블루크롭 블루베리",
+      "use_wiki_image": false, "commons_query": "Bluecrop blueberry",
+      "evidence": [{ "url": "https://npgsweb.ars-grin.gov", "source_code": "usda_grin", "quote": "미국 USDA 1952년 육성 표준 중생종 북부하이부시 블루베리 Bluecrop" }]
+    },
+    {
+      "slug": "reka-blueberry", "category_slug": "blueberry", "official_cultivar_name": "Reka",
+      "name_ko": "레카 블루베리", "name_en": "Reka Blueberry",
+      "developer_country": "뉴질랜드", "breeder_org": "뉴질랜드 HortResearch",
+      "cultivation_countries": ["대한민국", "뉴질랜드", "미국"], "developed_year": 1988,
+      "appearance_color": "짙은 진청색 중립", "avg_weight_g": 2, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "진하고 복합적인 새콤달콤함", "aroma_note": "야생 블루베리에 가까운 깊은 향", "texture_note": "탱탱하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "국내 6월 조생종 중 풍미와 당도가 특히 진해 산지 직송 팬층이 두터운 뉴질랜드 육성 품종입니다.",
+      "aliases": ["레카"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [6] }
+      ],
+      "search_keyword": "레카 블루베리", "exclude_homonyms": ["레카"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 조생종 주력 보급 품종 레카(Reka) 블루베리" }]
+    },
+    {
+      "slug": "draper-blueberry", "category_slug": "blueberry", "official_cultivar_name": "Draper",
+      "name_ko": "드래퍼 블루베리", "name_en": "Draper Blueberry",
+      "developer_country": "미국", "breeder_org": "미국 미시간주립대학교",
+      "cultivation_countries": ["대한민국", "미국", "칠레", "페루"], "developed_year": 2004,
+      "appearance_color": "밝은 분이 뽀얗게 앉은 대립", "avg_weight_g": 2, "brix_min": 12.0, "brix_max": 13.5,
+      "acidity_note": "산미가 깔끔하고 균형 잡힘", "aroma_note": "상큼한 베리 향", "texture_note": "아삭하고 톡 터지는 매우 단단한 경도",
+      "ripening_required": false, "storage_guide": "저장성이 매우 우수해 냉장 보관 시 오래 탱글함 유지",
+      "diff_from_common": "국내 재배와 칠레·미국 수입 프리미엄 블루베리 모두에서 식감과 저장성으로 각광받는 품종입니다.",
+      "aliases": ["드래퍼"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [2, 3, 7], "notes": "겨울 칠레·페루 수입 + 여름 국내산" }
+      ],
+      "search_keyword": "드래퍼 블루베리",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "미국 미시간주립대 2004년 육성 고경도 블루베리 드래퍼" }]
+    },
+    {
+      "slug": "chandler-blueberry", "category_slug": "blueberry", "official_cultivar_name": "Chandler",
+      "name_ko": "챈들러 블루베리", "name_en": "Chandler Blueberry",
+      "developer_country": "미국", "breeder_org": "미국 농무부(USDA-ARS)",
+      "cultivation_countries": ["대한민국", "미국"], "developed_year": 1994,
+      "appearance_color": "지름 2cm 이상 500원 동전 크기의 초대과", "avg_weight_g": 4, "brix_min": 11.5, "brix_max": 13.5,
+      "acidity_note": "풍부한 단맛과 적절한 산미", "aroma_note": "시원하고 달콤한 향", "texture_note": "과육이 꽉 차고 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "'왕블루베리'로 불리는 세계 최대급 과실 크기의 품종으로 국내 여름 산지 직송에서 인기가 높습니다.",
+      "aliases": ["챈들러", "왕블루베리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7] }
+      ],
+      "search_keyword": "챈들러 블루베리",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://npgsweb.ars-grin.gov", "source_code": "usda_grin", "quote": "미국 USDA 1994년 육성 초대과 블루베리 Chandler" }]
+    },
+    {
+      "slug": "emerald-blueberry", "category_slug": "blueberry", "official_cultivar_name": "Emerald",
+      "name_ko": "에메랄드 블루베리", "name_en": "Emerald Blueberry",
+      "developer_country": "미국", "breeder_org": "미국 플로리다대학교",
+      "cultivation_countries": ["대한민국", "미국", "페루", "칠레"], "developed_year": 1999,
+      "appearance_color": "알이 굵고 균일한 청보라색 대과", "avg_weight_g": 3, "brix_min": 12.0, "brix_max": 14.0,
+      "acidity_note": "산미가 부드럽고 달콤함이 진함", "aroma_note": "향긋한 남부하이부시 향", "texture_note": "단단하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "제주·남부 가온 하우스에서 3~5월 국내에서 가장 일찍 출하되는 대표 남부하이부시 블루베리입니다.",
+      "aliases": ["에메랄드", "제주 조기 블루베리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 3, "end_month": 5, "peak_months": [4, 5], "notes": "제주·남부 하우스 조기 수확" },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 3, "end_month": 6, "peak_months": [4, 5] }
+      ],
+      "search_keyword": "에메랄드 블루베리", "exclude_homonyms": ["에메랄드"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "미국 플로리다대 육성 제주·남부 하우스 주력 남부하이부시 에메랄드" }]
+    },
+
+    {
+      "slug": "bing-cherry", "category_slug": "cherry", "brand_slug": "nw-cherries", "official_cultivar_name": "Bing",
+      "name_ko": "빙 체리", "name_en": "Bing Cherry",
+      "developer_country": "미국", "breeder_org": "미국 오리건주 Seth Lewelling & Ah Bing",
+      "cultivation_countries": ["미국", "칠레", "호주"], "developed_year": 1875,
+      "appearance_color": "윤기 나는 검붉은 마호가니색 하트형 대과", "avg_weight_g": 10, "brix_min": 17.0, "brix_max": 20.0,
+      "acidity_note": "진한 단맛을 받쳐주는 깊은 산미", "aroma_note": "풍부하고 진한 다크 체리 향", "texture_note": "매우 단단하고 탱글한 과육",
+      "ripening_required": false, "storage_guide": "물기 없이 밀폐해 0~2°C 냉장 보관(꼭지 유지)",
+      "diff_from_common": "국내 6~7월 미국산 워싱턴·캘리포니아 체리 수입 시장을 대표하는 최고 인기 다크 스위트 체리입니다.",
+      "aliases": ["빙", "워싱턴 빙체리"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 5, "end_month": 7, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 8, "peak_months": [6, 7], "notes": "미국산 여름 + 칠레산 겨울 유통" }
+      ],
+      "search_keyword": "빙 체리", "exclude_homonyms": ["빙"],
+      "en_wiki": "Bing cherry"
+    },
+    {
+      "slug": "rainier-cherry", "category_slug": "cherry", "brand_slug": "nw-cherries", "official_cultivar_name": "Rainier",
+      "name_ko": "레이니어 체리", "name_en": "Rainier Cherry",
+      "developer_country": "미국", "breeder_org": "미국 워싱턴주립대학교 (Harold Fogle)",
+      "cultivation_countries": ["미국", "칠레", "대한민국"], "developed_year": 1952,
+      "appearance_color": "노란 크림빛 바탕에 선명한 붉은 볼터치", "avg_weight_g": 11, "brix_min": 19.0, "brix_max": 23.0,
+      "acidity_note": "산미가 매우 낮고 복숭아처럼 달콤함", "aroma_note": "화사하고 부드러운 꿀·체리 향", "texture_note": "껍질이 얇고 부드러우며 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "멍이 잘 들므로 소량 밀봉 냉장 후 신속 섭취",
+      "diff_from_common": "일반 검붉은 체리와 달리 노랗고 붉은 투톤 색상에 20°Bx를 넘나드는 초고당도 프리미엄 체리입니다.",
+      "aliases": ["레이니어", "노란체리", "화이트체리"],
+      "relationships": [
+        { "name": "빙 (Bing)", "type": "maternal_parent" },
+        { "name": "밴 (Van)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 6, "end_month": 7, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 6, "end_month": 7, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "레이니어 체리",
+      "en_wiki": "Rainier cherry"
+    },
+    {
+      "slug": "skeena-cherry", "category_slug": "cherry", "brand_slug": "nw-cherries", "official_cultivar_name": "Skeena",
+      "name_ko": "스키나 체리", "name_en": "Skeena Cherry",
+      "developer_country": "캐나다", "breeder_org": "캐나다 농업부(AAFC Summerland)",
+      "cultivation_countries": ["미국", "캐나다", "칠레"], "developed_year": 1997,
+      "appearance_color": "매우 어둡고 윤기 있는 검붉은 대과", "avg_weight_g": 11, "brix_min": 18.0, "brix_max": 20.0,
+      "acidity_note": "진한 단맛과 탄탄한 산미", "aroma_note": "묵직한 다크 체리 향", "texture_note": "단단하고 아삭한 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "빙 체리 시즌 직후인 7월 중·하순 워싱턴산 후기 주력 품종으로 알이 굵고 경도가 뛰어납니다.",
+      "aliases": ["스키나"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 8, "peak_months": [7] }
+      ],
+      "search_keyword": "스키나 체리",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nwcherries.com", "source_code": "wikipedia_ko_en", "quote": "미국 워싱턴 체리 공식 중만생 대과 품종 Skeena" }]
+    },
+    {
+      "slug": "lapins-cherry", "category_slug": "cherry", "official_cultivar_name": "Lapins",
+      "name_ko": "라핀 체리", "name_en": "Lapins Cherry",
+      "developer_country": "캐나다", "breeder_org": "캐나다 농업부(AAFC Summerland)",
+      "cultivation_countries": ["칠레", "미국", "호주", "뉴질랜드"], "developed_year": 1983,
+      "appearance_color": "광택 있는 검붉은 대과", "avg_weight_g": 11, "brix_min": 16.5, "brix_max": 19.0,
+      "acidity_note": "균형 잡힌 새콤달콤함", "aroma_note": "깔끔한 스위트 체리 향", "texture_note": "과육이 단단하고 열과에 강함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "겨울철(12~2월) 국내에 대량 수입되는 칠레·호주·뉴질랜드산 체리의 핵심 주력 품종입니다.",
+      "aliases": ["라핀", "칠레 겨울체리"],
+      "relationships": [
+        { "name": "밴 (Van)", "type": "maternal_parent" },
+        { "name": "스텔라 (Stella)", "type": "paternal_parent" }
+      ],
+      "seasons": [
+        { "country_code": "CL", "season_type": "harvest", "start_month": 12, "end_month": 1, "peak_months": [12, 1] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 2, "peak_months": [12, 1], "notes": "남반구 겨울 수입 + 여름 북미산" }
+      ],
+      "search_keyword": "라핀 체리",
+      "en_wiki": "Lapins cherry"
+    },
+    {
+      "slug": "sweetheart-cherry", "category_slug": "cherry", "brand_slug": "nw-cherries", "official_cultivar_name": "Sweetheart",
+      "name_ko": "스위트하트 체리", "name_en": "Sweetheart Cherry",
+      "developer_country": "캐나다", "breeder_org": "캐나다 농업부(AAFC Summerland)",
+      "cultivation_countries": ["미국", "캐나다", "칠레", "호주"], "developed_year": 1994,
+      "appearance_color": "이름처럼 하트 모양의 선명한 진붉은색", "avg_weight_g": 10, "brix_min": 17.0, "brix_max": 19.5,
+      "acidity_note": "상큼하고 깔끔한 산미", "aroma_note": "달콤한 체리 향", "texture_note": "단단하고 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "여름 워싱턴산과 겨울 칠레·호주산 모두에서 시즌 후반부를 책임지는 대표 만생종 체리입니다.",
+      "aliases": ["스위트하트"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 2, "peak_months": [1, 2], "notes": "1~2월 칠레·태즈메이니아산 + 8월 워싱턴산" }
+      ],
+      "search_keyword": "스위트하트 체리",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nwcherries.com", "source_code": "wikipedia_ko_en", "quote": "캐나다 AAFC 1994년 육성 만생 스위트 체리 Sweetheart" }]
+    },
+    {
+      "slug": "satonishiki-cherry", "category_slug": "cherry", "official_cultivar_name": "Satonishiki",
+      "name_ko": "좌등금 체리", "name_en": "Satonishiki Cherry",
+      "developer_country": "일본", "breeder_org": "일본 야마가타현 사토 에이스케",
+      "cultivation_countries": ["일본", "대한민국"], "developed_year": 1928,
+      "appearance_color": "투명한 주홍빛이 도는 연노랑·선홍색", "avg_weight_g": 8, "brix_min": 15.0, "brix_max": 18.0,
+      "acidity_note": "수입 다크체리보다 산뜻하고 섬세한 새콤달콤함", "aroma_note": "맑고 화사한 향", "texture_note": "껍질이 얇고 과육이 매우 부드러움",
+      "ripening_required": false, "storage_guide": "저장성이 짧아 수확 직후 냉장 신선 섭취",
+      "diff_from_common": "경북 경주·대구 등 국내 체리 주산지에서 5~6월 국산 생체리로 재배·출하되는 대표 품종입니다.",
+      "aliases": ["좌등금", "사토니시키", "경주 국산체리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 6, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 6, "peak_months": [6] }
+      ],
+      "search_keyword": "좌등금 체리",
+      "use_wiki_image": false, "commons_query": "Satonishiki cherry",
+      "evidence": [{ "url": "https://www.naro.go.jp", "source_code": "naro_jp", "quote": "일본 야마가타현 1928년 육성 및 경북 경주 등 국산 생체리 재배 품종 좌등금(Satonishiki)" }]
+    },
+
+    {
+      "slug": "heritage-raspberry", "category_slug": "raspberry", "official_cultivar_name": "Heritage",
+      "name_ko": "헤리티지 라즈베리", "name_en": "Heritage Red Raspberry",
+      "developer_country": "미국", "breeder_org": "미국 코넬대학교",
+      "cultivation_countries": ["미국", "멕시코", "대한민국", "칠레"], "developed_year": 1969,
+      "appearance_color": "속이 비어 있는 진분홍·선홍색 집합과", "avg_weight_g": 4, "brix_min": 10.0, "brix_max": 12.0,
+      "acidity_note": "톡 쏘는 상큼한 산미", "aroma_note": "강렬하고 화려한 라즈베리 향", "texture_note": "알갱이가 톡톡 터지며 매우 부드러움",
+      "ripening_required": false, "storage_guide": "습기에 약하므로 씻지 않고 냉장 2~3일 내 섭취",
+      "diff_from_common": "백화점·마켓컬리 등에서 생과 및 디저트용으로 유통되는 대표 서양 라즈베리 품종입니다.",
+      "aliases": ["라즈베리", "헤리티지 라즈베리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 9, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [6, 7, 8], "notes": "국내 재배 + 멕시코·미국산 수입" }
+      ],
+      "search_keyword": "생 라즈베리",
+      "en_wiki": "Rubus idaeus", "use_wiki_image": true
+    },
+    {
+      "slug": "korean-mountain-raspberry", "category_slug": "raspberry", "official_cultivar_name": "Rubus crataegifolius",
+      "name_ko": "국산 산딸기 (김해 산딸기)", "name_en": "Korean Raspberry (Santtalgi)",
+      "developer_country": "대한민국", "breeder_org": "한반도 자생 · 경남 김해 주산 재배",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "광택 있는 밝은 다홍색 원추형 집합과", "avg_weight_g": 4, "brix_min": 10.0, "brix_max": 12.5,
+      "acidity_note": "서양 라즈베리보다 신맛이 부드럽고 상큼함", "aroma_note": "향긋한 초여름 야생 산딸기 향", "texture_note": "매우 연하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "무르기 쉬우므로 냉장 보관 후 1~2일 내 섭취",
+      "diff_from_common": "서양 라즈베리와 달리 5~6월 초여름 경남 김해 등에서 집중 출하되는 한국 고유 산딸기입니다.",
+      "aliases": ["산딸기", "김해 산딸기"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 6, "peak_months": [5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 6, "peak_months": [5, 6] }
+      ],
+      "search_keyword": "김해 산딸기",
+      "en_wiki": "Rubus crataegifolius", "ko_wiki": "산딸기", "use_wiki_image": true
+    },
+    {
+      "slug": "chester-blackberry", "category_slug": "blackberry", "brand_slug": "driscolls", "official_cultivar_name": "Chester Thornless",
+      "name_ko": "체스터 블랙베리", "name_en": "Chester Thornless Blackberry",
+      "developer_country": "미국", "breeder_org": "미국 농무부(USDA-ARS)",
+      "cultivation_countries": ["미국", "멕시코", "대한민국"], "developed_year": 1985,
+      "appearance_color": "윤기가 흐르는 칠흑색 대립 집합과", "avg_weight_g": 6, "brix_min": 10.0, "brix_max": 12.0,
+      "acidity_note": "깊고 진한 베리 산미", "aroma_note": "묵직한 블랙베리 향", "texture_note": "라즈베리보다 단단하고 탱글함",
+      "ripening_required": false, "storage_guide": "냉장 보관 후 빠른 섭취",
+      "diff_from_common": "라즈베리와 달리 속이 채워져 있어 단단하며 국내 일부 농가 및 멕시코·미국산 수입 생과로 유통됩니다.",
+      "aliases": ["블랙베리", "체스터 블랙베리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 8, "peak_months": [7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [6, 7], "notes": "수입 생과 + 여름 국내산" }
+      ],
+      "search_keyword": "생 블랙베리",
+      "en_wiki": "Blackberry", "use_wiki_image": true
+    },
+
+    {
+      "slug": "hayward-green-kiwi", "category_slug": "kiwi", "brand_slug": "zespri", "official_cultivar_name": "Hayward",
+      "name_ko": "그린키위 (헤이워드)", "name_en": "Hayward Green Kiwifruit",
+      "developer_country": "뉴질랜드", "breeder_org": "Hayward Wright (뉴질랜드 오클랜드)",
+      "cultivation_countries": ["뉴질랜드", "대한민국", "이탈리아", "칠레"], "developed_year": 1924,
+      "appearance_color": "갈색 잔털 과피와 선명한 에메랄드 초록 과육", "avg_weight_g": 105, "brix_min": 13.0, "brix_max": 15.0,
+      "acidity_note": "시원하고 상큼한 높은 산미", "aroma_note": "상쾌한 그린키위 향", "texture_note": "단단하면서도 후숙 시 즙이 풍부함",
+      "ripening_required": true, "storage_guide": "실온에서 사과와 함께 두면 빠르게 후숙되며, 말랑해지면 냉장 보관",
+      "diff_from_common": "전 세계 그린키위의 표준 품종으로, 골드·루비레드 대비 식이섬유와 상큼한 산미가 돋보입니다.",
+      "aliases": ["그린키위", "헤이워드", "제스프리 그린키위"],
+      "seasons": [
+        { "country_code": "NZ", "season_type": "harvest", "start_month": 4, "end_month": 6, "peak_months": [5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 11, 12], "notes": "봄~가을 뉴질랜드산 + 겨울 제주·전남 국산" }
+      ],
+      "search_keyword": "그린키위",
+      "en_wiki": "Hayward (kiwifruit)", "commons_query": "Kiwifruit Hayward"
+    },
+    {
+      "slug": "sungold-zesy002-kiwi", "category_slug": "kiwi", "brand_slug": "zespri", "official_cultivar_name": "Zesy002",
+      "name_ko": "썬골드 키위 (제스프리 골드)", "name_en": "Zespri SunGold Kiwifruit (Zesy002)",
+      "developer_country": "뉴질랜드", "breeder_org": "Plant & Food Research / Zespri",
+      "cultivation_countries": ["뉴질랜드", "대한민국", "이탈리아"], "developed_year": 2010,
+      "appearance_color": "털이 거의 없는 매끈한 갈색 과피와 밝은 황금색 과육", "avg_weight_g": 115, "brix_min": 15.5, "brix_max": 18.0,
+      "acidity_note": "산미가 부드럽고 열대과일처럼 달콤함", "aroma_note": "망고·파인애플 뉘앙스의 달콤한 향", "texture_note": "매우 부드럽고 과즙이 넘침",
+      "ripening_required": true, "storage_guide": "말랑하게 후숙해 냉장 보관",
+      "diff_from_common": "국내 수입·제주 계약재배 골드키위 시장을 대표하는 품종으로 비타민C 함량이 매우 높습니다.",
+      "aliases": ["썬골드", "제스프리 골드키위", "Zesy002"],
+      "seasons": [
+        { "country_code": "NZ", "season_type": "harvest", "start_month": 3, "end_month": 5, "peak_months": [4] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 7, 11], "notes": "뉴질랜드산 + 제주 계약재배 연중 유통" }
+      ],
+      "search_keyword": "썬골드 키위",
+      "en_wiki": "Kiwifruit", "use_wiki_image": false, "commons_query": "Zespri SunGold kiwi"
+    },
+    {
+      "slug": "sweetgold-kiwi", "category_slug": "kiwi", "official_cultivar_name": "Sweet Gold",
+      "name_ko": "스위트골드 키위", "name_en": "Sweet Gold Kiwifruit",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2014,
+      "appearance_color": "털이 적고 짙은 황금색 과육", "avg_weight_g": 95, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "산미가 매우 낮고 진한 단맛", "aroma_note": "달콤한 골드키위 향", "texture_note": "부드럽고 과즙이 풍부함",
+      "ripening_required": true, "storage_guide": "실온 후숙 후 냉장 보관",
+      "diff_from_common": "제주·남해안에서 재배되는 국산 고당도 골드키위로 당도가 16~19°Bx에 달합니다.",
+      "aliases": ["스위트골드"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 10, "end_month": 11, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 2, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "스위트골드 키위",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2014년 육성 국산 고당도 골드키위 스위트골드" }]
+    },
+    {
+      "slug": "hongyang-red-kiwi", "category_slug": "kiwi", "official_cultivar_name": "Hongyang",
+      "name_ko": "홍양 레드키위", "name_en": "Hongyang Red Kiwifruit",
+      "developer_country": "중국", "breeder_org": "중국 쓰촨성 자연자원과학연구원",
+      "cultivation_countries": ["대한민국", "중국"], "developed_year": 1997,
+      "appearance_color": "녹황색 과육 중심부 방사형 붉은 무늬", "avg_weight_g": 85, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "산미가 거의 없이 꿀처럼 달콤함", "aroma_note": "은은하고 달콤한 향", "texture_note": "부드럽고 즙이 많음",
+      "ripening_required": true, "storage_guide": "후숙 속도가 빠르므로 말랑해지면 바로 냉장 보관",
+      "diff_from_common": "제스프리 루비레드(전체 붉은 과육, 4~5월)와 달리 중심부만 붉으며 국내 제주·전남에서 가을(10~12월)에 출하됩니다.",
+      "aliases": ["홍양", "국산 레드키위", "제주 레드키위"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 12, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "제주 레드키위",
+      "use_wiki_image": false, "commons_query": "Red kiwifruit slice",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 제주·전남 가을 출하 레드키위 품종 홍양(Hongyang)" }]
+    },
+    {
+      "slug": "hardy-kiwi-darae", "category_slug": "kiwi", "official_cultivar_name": "Actinidia arguta (Cheongsan)",
+      "name_ko": "토종 다래 (청산 미니키위)", "name_en": "Hardy Kiwi (Darae / Kiwi Berry)",
+      "developer_country": "대한민국", "breeder_org": "한반도 자생 · 국립산림과학원 개량",
+      "cultivation_countries": ["대한민국", "뉴질랜드", "미국"],
+      "appearance_color": "털 없이 매끈한 초록색 방울토마토 크기 미니키위", "avg_weight_g": 15, "brix_min": 14.0, "brix_max": 18.0,
+      "acidity_note": "달콤하면서 키위 특유의 상큼함", "aroma_note": "진한 열대·키위 향", "texture_note": "껍질째 한입에 톡 터뜨려 먹는 부드러운 식감",
+      "ripening_required": true, "storage_guide": "실온 1~2일 후숙 후 냉장 보관",
+      "diff_from_common": "껍질에 털이 없어 깎지 않고 통째로 먹는 한국 토종 미니키위(다래)로 강원 영월·전남 광양 등에서 9~10월 출하됩니다.",
+      "aliases": ["토종다래", "참다래 미니", "키위베리", "청산다래"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 10, "peak_months": [9, 10] }
+      ],
+      "search_keyword": "토종 다래", "exclude_homonyms": ["다래"],
+      "en_wiki": "Actinidia arguta", "ko_wiki": "다래", "use_wiki_image": true
+    },
+
+    {
+      "slug": "shine-muscat", "category_slug": "grape", "official_cultivar_name": "Shine Muscat",
+      "name_ko": "샤인머스캣", "name_en": "Shine Muscat",
+      "developer_country": "일본", "breeder_org": "일본 농업·식품산업기술종합연구기구(NARO)",
+      "cultivation_countries": ["대한민국", "일본", "중국"], "developed_year": 1988,
+      "en_wiki": "Shine Muscat", "ko_wiki": "샤인머스캣", "use_wiki_image": true,
+      "search_keyword": "샤인머스캣"
+    },
+    {
+      "slug": "campbell-early-grape", "category_slug": "grape", "official_cultivar_name": "Campbell Early",
+      "name_ko": "캠벨얼리 포도", "name_en": "Campbell Early Grape",
+      "developer_country": "미국", "breeder_org": "George W. Campbell (미국 오하이오)",
+      "cultivation_countries": ["대한민국", "미국", "일본"], "developed_year": 1892,
+      "appearance_color": "짙은 흑자색 과피와 하얀 과분", "avg_weight_g": 380, "brix_min": 14.0, "brix_max": 16.0,
+      "acidity_note": "진하고 상큼한 포도 특유의 산미", "aroma_note": "강렬한 정통 폭시(Foxy) 포도 향", "texture_note": "껍질이 잘 벗겨지고 탱글한 과육",
+      "ripening_required": false, "storage_guide": "종이에 싸서 밀폐 냉장 보관",
+      "diff_from_common": "수십 년간 한국인이 가장 친숙하게 먹어 온 전통 흑포도로, 샤인머스캣과 달리 진한 포도 향과 상큼한 산미가 특징입니다.",
+      "aliases": ["캠벨", "캠벨포도", "캠벨얼리"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 10, "peak_months": [8, 9] }
+      ],
+      "search_keyword": "캠벨 포도",
+      "en_wiki": "Campbell Early", "ko_wiki": "캠벨얼리"
+    },
+    {
+      "slug": "kyoho-geobong-grape", "category_slug": "grape", "official_cultivar_name": "Kyoho",
+      "name_ko": "거봉 포도", "name_en": "Kyoho Grape",
+      "developer_country": "일본", "breeder_org": "일본 시즈오카현 오이노우에 야스시",
+      "cultivation_countries": ["대한민국", "일본", "대만", "중국"], "developed_year": 1937,
+      "appearance_color": "알이 매우 굵은 흑자색 대립종", "avg_weight_g": 450, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "캠벨보다 산미가 낮고 진한 단맛", "aroma_note": "풍부하고 농후한 흑포도 향", "texture_note": "알이 크고 과즙이 넘치는 부드러운 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "천안 입장 등 국내 주산지에서 오랫동안 프리미엄 대립 흑포도의 대명사로 자리 잡은 품종입니다.",
+      "aliases": ["거봉", "천안 거봉"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 10, "peak_months": [8, 9] }
+      ],
+      "search_keyword": "거봉 포도",
+      "en_wiki": "Kyoho (grape)", "ko_wiki": "거봉"
+    },
+    {
+      "slug": "mba-meoru-grape", "category_slug": "grape", "official_cultivar_name": "Muscat Bailey A",
+      "name_ko": "머루포도 (MBA)", "name_en": "Muscat Bailey A Grape",
+      "developer_country": "일본", "breeder_org": "일본 니가타현 가와카미 젠베",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1927,
+      "appearance_color": "짙은 흑자색 밀착 송이", "avg_weight_g": 400, "brix_min": 17.0, "brix_max": 20.0,
+      "acidity_note": "가을철 서늘한 기온에서 당산 균형이 깊어짐", "aroma_note": "머루와 적포도주를 연상시키는 진한 향", "texture_note": "탄력 있고 즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관(저장성 양호)",
+      "diff_from_common": "국내에서 '영천 머루포도'로 널리 유통되는 가을 만생종으로, 야생 머루가 아니라 MBA 품종입니다.",
+      "aliases": ["머루포도", "MBA포도", "영천 머루포도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "머루포도",
+      "use_wiki_image": false, "commons_query": "Muscat Bailey A grape",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "영천·김천 등 국내 가을 주력 고당도 머루포도 품종 MBA(Muscat Bailey A)" }]
+    },
+    {
+      "slug": "cheongsu-grape", "category_slug": "grape", "official_cultivar_name": "Cheongsu",
+      "name_ko": "청수 포도", "name_en": "Cheongsu Grape",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 원예시험장",
+      "cultivation_countries": ["대한민국"], "developed_year": 1993,
+      "appearance_color": "맑은 연녹색·황록색 씨 없는 청포도", "avg_weight_g": 320, "brix_min": 16.0, "brix_max": 18.0,
+      "acidity_note": "상큼한 화이트와인풍 산미와 단맛", "aroma_note": "상쾌한 청포도·머스캣 향", "texture_note": "부드럽고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "생식용 씨 없는 국산 청포도이자 한국 화이트와인 양조용으로도 극찬받는 국산 육성 품종입니다.",
+      "aliases": ["청수", "청수 청포도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 9, "peak_months": [8, 9] }
+      ],
+      "search_keyword": "청수 포도", "exclude_homonyms": ["청수"],
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 1993년 육성 국산 씨없는 청포도 청수" }]
+    },
+    {
+      "slug": "hongju-seedless-grape", "category_slug": "grape", "official_cultivar_name": "Hongju Seedless",
+      "name_ko": "홍주씨들리스 포도", "name_en": "Hongju Seedless Grape",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청 국립원예특작과학원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2013,
+      "appearance_color": "선명한 루비빛 붉은 과피", "avg_weight_g": 420, "brix_min": 18.0, "brix_max": 20.0,
+      "acidity_note": "은은한 산미가 높은 당도와 조화", "aroma_note": "화사한 머스캣 계열 향", "texture_note": "아삭하고 껍질째 먹기 좋음",
+      "ripening_required": false, "storage_guide": "냉장 보관(저장성 우수)",
+      "diff_from_common": "샤인머스캣 편중을 해소하기 위해 국내 육성된 씨 없고 껍질째 먹는 고당도 국산 적포도입니다.",
+      "aliases": ["홍주씨들리스", "홍주포도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [9, 10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "홍주씨들리스 포도",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nihhs.go.kr", "source_code": "nihhs_rda", "quote": "농촌진흥청 2013년 육성 국산 씨없는 적포도 홍주씨들리스" }]
+    },
+    {
+      "slug": "red-claret-grape", "category_slug": "grape", "official_cultivar_name": "Red Claret",
+      "name_ko": "레드클라렛 포도", "name_en": "Red Claret Grape",
+      "developer_country": "대한민국", "breeder_org": "경상북도농업기술원",
+      "cultivation_countries": ["대한민국"], "developed_year": 2021,
+      "appearance_color": "선명한 적자색 대립종", "avg_weight_g": 650, "brix_min": 19.0, "brix_max": 22.0,
+      "acidity_note": "산미가 순하고 매우 높은 당도", "aroma_note": "깊고 고급스러운 머스캣 향", "texture_note": "아삭하고 껍질째 먹는 탱글한 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "경북농업기술원이 샤인머스캣 이후 시장을 겨냥해 육성한 초고당도 붉은 국산 신품종 포도입니다.",
+      "aliases": ["레드클라렛", "빨간 샤인머스캣"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 10, "peak_months": [9, 10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 11, "peak_months": [10] }
+      ],
+      "search_keyword": "레드클라렛 포도",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "경북농업기술원 2021년 육성 고당도 적포도 레드클라렛" }]
+    },
+    {
+      "slug": "black-sapphire-grape", "category_slug": "grape", "official_cultivar_name": "IFG Six (Sweet Sapphire)",
+      "name_ko": "블랙사파이어 포도 (가지포도)", "name_en": "Black Sapphire (Sweet Sapphire / Moon Drops) Grape",
+      "developer_country": "미국", "breeder_org": "International Fruit Genetics (IFG)",
+      "cultivation_countries": ["미국", "호주", "칠레", "대한민국"], "developed_year": 2004,
+      "appearance_color": "작은 가지나 손가락처럼 길쭉한 칠흑색", "avg_weight_g": 500, "brix_min": 18.0, "brix_max": 22.0,
+      "acidity_note": "산미가 거의 없이 진하고 깔끔한 단맛", "aroma_note": "은은한 흑포도 향", "texture_note": "씨 없이 껍질째 아삭하게 씹히는 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "독특한 길쭉한 모양으로 '가지포도·마녀손가락 포도'로 불리며 수입산과 국내 재배산 모두 인기 높습니다.",
+      "aliases": ["블랙사파이어", "가지포도", "마녀손가락포도", "문드롭스"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 8, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 3, "end_month": 11, "peak_months": [4, 5, 9, 10], "notes": "봄 호주·칠레산 + 가을 미국·국산" }
+      ],
+      "search_keyword": "블랙사파이어 포도",
+      "en_wiki": "Moon Drops grapes", "commons_query": "Sweet Sapphire grape"
+    },
+    {
+      "slug": "crimson-seedless-grape", "category_slug": "grape", "official_cultivar_name": "Crimson Seedless",
+      "name_ko": "크림슨 적포도", "name_en": "Crimson Seedless Grape",
+      "developer_country": "미국", "breeder_org": "미국 농무부(USDA-ARS)",
+      "cultivation_countries": ["미국", "칠레", "호주", "페루"], "developed_year": 1989,
+      "appearance_color": "타원형의 선명한 붉은 씨 없는 포도", "avg_weight_g": 500, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "새콤달콤한 깔끔한 산미", "aroma_note": "산뜻한 적포도 향", "texture_note": "껍질이 단단하고 아삭아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관 시 저장성 매우 우수",
+      "diff_from_common": "국내 대형마트에서 겨울~봄철 칠레·호주산, 가을철 미국산으로 가장 널리 판매되는 씨 없는 수입 적포도입니다.",
+      "aliases": ["크림슨", "크림슨 씨들리스", "수입 적포도"],
+      "seasons": [
+        { "country_code": "CL", "season_type": "harvest", "start_month": 2, "end_month": 4, "peak_months": [3] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [3, 4, 5, 11] }
+      ],
+      "search_keyword": "크림슨 적포도",
+      "en_wiki": "Crimson Seedless", "commons_query": "Crimson Seedless grapes"
+    },
+    {
+      "slug": "thompson-seedless-grape", "category_slug": "grape", "official_cultivar_name": "Sultana (Thompson Seedless)",
+      "name_ko": "톰슨 씨들리스 청포도", "name_en": "Thompson Seedless Grape",
+      "developer_country": "튀르키예", "breeder_org": "오스만·지중해 기원 (미국 캘리포니아 보급)",
+      "cultivation_countries": ["칠레", "미국", "페루", "호주"],
+      "appearance_color": "길쭉한 타원형의 연초록 씨 없는 청포도", "avg_weight_g": 500, "brix_min": 15.5, "brix_max": 18.0,
+      "acidity_note": "상큼하고 가벼운 산미", "aroma_note": "맑은 청포도 향", "texture_note": "껍질째 가볍게 아삭함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "전 세계 수입 씨 없는 청포도의 원조 품종으로 국내 대형마트에서 칠레·페루·미국산으로 연중 유통됩니다.",
+      "aliases": ["톰슨 청포도", "술타나", "수입 청포도"],
+      "seasons": [
+        { "country_code": "CL", "season_type": "harvest", "start_month": 1, "end_month": 4, "peak_months": [2, 3] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [2, 3, 4] }
+      ],
+      "search_keyword": "톰슨 청포도",
+      "en_wiki": "Sultana (grape)"
+    },
+    {
+      "slug": "autumn-crisp-grape", "category_slug": "grape", "official_cultivar_name": "Sugrathirtyfive",
+      "name_ko": "어텀크리스프 청포도", "name_en": "Autumn Crisp Grape",
+      "developer_country": "미국", "breeder_org": "Sun World International",
+      "cultivation_countries": ["미국", "호주", "페루", "칠레"],
+      "appearance_color": "알이 매우 굵고 둥근 밝은 연두색", "avg_weight_g": 600, "brix_min": 17.0, "brix_max": 20.0,
+      "acidity_note": "산미가 깔끔하고 달콤함이 시원함", "aroma_note": "은은한 머스캣 향", "texture_note": "이름처럼 매우 아삭하고 과즙이 터지는 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "국내 마트·코스트코에서 '샤인머스캣급 식감의 수입 청포도'로 급부상한 대립 아삭이 청포도입니다.",
+      "aliases": ["어텀크리스프", "오텀크리스프"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 9, "end_month": 11, "peak_months": [10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 3, "end_month": 12, "peak_months": [4, 5, 11, 12] }
+      ],
+      "search_keyword": "어텀크리스프 포도",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.sun-world.com", "source_code": "wikipedia_ko_en", "quote": "Sun World 육성 대립 씨없는 수입 청포도 Autumn Crisp (Sugrathirtyfive)" }]
+    },
+    {
+      "slug": "cotton-candy-grape", "category_slug": "grape", "official_cultivar_name": "IFG Seven",
+      "name_ko": "코튼캔디 포도", "name_en": "Cotton Candy Grape",
+      "developer_country": "미국", "breeder_org": "International Fruit Genetics (David Cain)",
+      "cultivation_countries": ["미국", "페루", "칠레", "호주"], "developed_year": 2011,
+      "appearance_color": "맑은 연황록색 씨 없는 청포도", "avg_weight_g": 450, "brix_min": 18.0, "brix_max": 22.0,
+      "acidity_note": "산미가 극도로 낮아 솜사탕 같은 단맛이 두드러짐", "aroma_note": "진짜 바닐라·솜사탕 같은 독특한 향", "texture_note": "아삭하고 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "인공 착향 없이 자연 교배만으로 솜사탕 향을 구현해 국내 코스트코·백화점·마켓컬리에서 화제가 된 수입 품종입니다.",
+      "aliases": ["코튼캔디", "솜사탕포도"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 8, "end_month": 9, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 2, "end_month": 10, "peak_months": [3, 4, 9], "notes": "봄 페루·칠레산 + 가을 미국산" }
+      ],
+      "search_keyword": "코튼캔디 포도",
+      "en_wiki": "Cotton Candy grapes"
+    },
+    {
+      "slug": "delaware-grape", "category_slug": "grape", "official_cultivar_name": "Delaware",
+      "name_ko": "델라웨어 포도", "name_en": "Delaware Grape",
+      "developer_country": "미국", "breeder_org": "미국 오하이오 델라웨어 보급",
+      "cultivation_countries": ["대한민국", "일본", "미국"], "developed_year": 1849,
+      "appearance_color": "알이 작고 촘촘한 연붉은 미니 송이", "avg_weight_g": 150, "brix_min": 18.0, "brix_max": 21.0,
+      "acidity_note": "산미와 높은 당도의 진한 조화", "aroma_note": "상큼하고 달콤한 적포도 향", "texture_note": "씨 없이 껍질이 톡 벗겨지는 부드러운 알맹이",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "대전 산내 등 국내 하우스에서 4~6월 봄철 가장 먼저 출하되는 씨 없는 고당도 미니 포도입니다.",
+      "aliases": ["델라웨어", "산내 델라웨어", "미니포도"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 4, "end_month": 6, "peak_months": [5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 6, "peak_months": [5] }
+      ],
+      "search_keyword": "델라웨어 포도",
+      "en_wiki": "Delaware (grape)"
+    },
+
+    {
+      "slug": "masui-dauphine-fig", "category_slug": "fig", "official_cultivar_name": "Masui Dauphine",
+      "name_ko": "도핀 무화과 (마스이도핀)", "name_en": "Masui Dauphine Fig",
+      "developer_country": "미국", "breeder_org": "미국 캘리포니아 선발 · 일본 도입 · 국내 주력",
+      "cultivation_countries": ["대한민국", "일본"], "developed_year": 1909,
+      "appearance_color": "자갈색 과피와 선홍빛 부드러운 속살", "avg_weight_g": 90, "brix_min": 13.0, "brix_max": 16.0,
+      "acidity_note": "산미 없이 꿀처럼 은은한 단맛", "aroma_note": "부드러운 꿀·무화과 향", "texture_note": "촉촉하고 부드러우며 잔씨가 톡톡 씹힘",
+      "ripening_required": false, "storage_guide": "저장성이 매우 짧아 키친타월로 싸서 밀폐 냉장 후 2~3일 내 섭취",
+      "diff_from_common": "전남 영암 등 국내 무화과 생산의 대부분을 차지하는 대표 대과종 생무화과입니다.",
+      "aliases": ["도핀", "마스이도핀", "영암 무화과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 11, "peak_months": [8, 9, 10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 11, "peak_months": [9, 10] }
+      ],
+      "search_keyword": "도핀 무화과",
+      "en_wiki": "Fig", "use_wiki_image": true
+    },
+    {
+      "slug": "bongraesi-fig", "category_slug": "fig", "official_cultivar_name": "Horaishi",
+      "name_ko": "봉래시 무화과", "name_en": "Horaishi (Bongraesi) Fig",
+      "developer_country": "일본", "breeder_org": "일본 재래 도입 · 국내 남해안 전통 재배",
+      "cultivation_countries": ["대한민국", "일본"],
+      "appearance_color": "도핀보다 작은 옅은 적갈색 소과", "avg_weight_g": 55, "brix_min": 14.0, "brix_max": 17.0,
+      "acidity_note": "산미 없이 진한 단맛", "aroma_note": "깊고 진한 전통 무화과 향", "texture_note": "도핀보다 껍질이 얇고 과육이 쫀득함",
+      "ripening_required": false, "storage_guide": "냉장 보관 후 즉시 섭취",
+      "diff_from_common": "크기는 작지만 당도와 쫀득함이 진해 무화과 마니아층이 찾는 재래 보급 품종입니다.",
+      "aliases": ["봉래시", "재래 무화과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "봉래시 무화과",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 남부 전통 재배 무화과 품종 봉래시(Horaishi)" }]
+    },
+    {
+      "slug": "banane-green-fig", "category_slug": "fig", "official_cultivar_name": "Banane (Longue d'Août)",
+      "name_ko": "바나네 청무화과", "name_en": "Banane Green Fig",
+      "developer_country": "프랑스", "breeder_org": "프랑스 기원 · 국내 남부 농가 보급",
+      "cultivation_countries": ["프랑스", "일본", "대한민국"],
+      "appearance_color": "익어도 연두·황록색을 유지하는 길쭉한 청무화과", "avg_weight_g": 95, "brix_min": 16.0, "brix_max": 20.0,
+      "acidity_note": "산미 없이 잼처럼 농축된 단맛", "aroma_note": "꿀·베리가 섞인 깊은 향", "texture_note": "매우 쫀득하고 잼처럼 진한 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관 후 빠른 섭취",
+      "diff_from_common": "익어도 껍질이 초록색을 띠며 일반 무화과보다 당도가 월등히 높아 '청무화과'로 인기 급상승 중인 품종입니다.",
+      "aliases": ["청무화과", "바나네 무화과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 8, "end_month": 10, "peak_months": [9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 8, "end_month": 10, "peak_months": [9] }
+      ],
+      "search_keyword": "청무화과 바나네",
+      "use_wiki_image": false, "commons_query": "Green fig fruit",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 재배 확대 고당도 청무화과 품종 바나네" }]
+    },
+
+    {
+      "slug": "cheongil-mulberry", "category_slug": "mulberry", "official_cultivar_name": "Morus alba (Suwon / Daeshim)",
+      "name_ko": "참뽕 오디 (대심)", "name_en": "Korean Mulberry (Odi)",
+      "developer_country": "대한민국", "breeder_org": "농촌진흥청·전북 부안 참뽕 보급",
+      "cultivation_countries": ["대한민국"],
+      "appearance_color": "윤기 나는 검보라색 길쭉한 집합과", "avg_weight_g": 4, "brix_min": 13.0, "brix_max": 16.0,
+      "acidity_note": "산미가 거의 없이 달콤함", "aroma_note": "은은하고 부드러운 베리 향", "texture_note": "매우 부드럽고 진한 보라색 과즙이 풍부함",
+      "ripening_required": false, "storage_guide": "생과는 하루 이틀 내 섭취하거나 급속 냉동 보관",
+      "diff_from_common": "5월 하순~6월 중순 단 3주 남짓만 생과로 만날 수 있는 국내 초여름 제철 뽕나무 열매입니다.",
+      "aliases": ["오디", "부안 참뽕오디", "생오디"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 6, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 6, "peak_months": [6] }
+      ],
+      "search_keyword": "생오디",
+      "en_wiki": "Morus (plant)", "ko_wiki": "오디", "use_wiki_image": true
+    },
+    {
+      "slug": "korean-aengdu-cherry", "category_slug": "korean-cherry", "official_cultivar_name": "Prunus tomentosa",
+      "name_ko": "토종 앵두", "name_en": "Nanking Cherry (Aengdu)",
+      "developer_country": "대한민국", "breeder_org": "동아시아 자생 · 국내 재배",
+      "cultivation_countries": ["대한민국", "중국", "일본"],
+      "appearance_color": "구슬처럼 작고 투명한 선홍색 열매", "avg_weight_g": 3, "brix_min": 11.0, "brix_max": 14.0,
+      "acidity_note": "체리보다 상큼하고 발랄한 산미", "aroma_note": "맑은 초여름 핵과 향", "texture_note": "껍질이 얇고 부드러우며 과즙이 많음",
+      "ripening_required": false, "storage_guide": "무르기 쉬우므로 냉장 보관 후 2일 내 섭취",
+      "diff_from_common": "수입 스위트 체리와 다른 종(Prunus tomentosa)으로 초여름 짧은 기간 국내 시장·산지 직송으로 유통됩니다.",
+      "aliases": ["앵두", "생앵두"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 6, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 6, "peak_months": [6] }
+      ],
+      "search_keyword": "생앵두",
+      "en_wiki": "Prunus tomentosa", "ko_wiki": "앵두", "use_wiki_image": true
+    }
+  ]
+}

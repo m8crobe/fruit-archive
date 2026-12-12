@@ -1,0 +1,277 @@
+{
+  "wave": "20261212050500_wave5_tropical",
+  "categories_count": 15,
+  "brands_count": 2,
+  "varieties_count": 32,
+  "en_wiki_verified": 27,
+  "ko_wiki_verified": 9,
+  "verified_images_count": 29,
+  "verified_images_ratio_pct": 90.6,
+  "avg_candidates_per_photo": 4.9,
+  "image_failures": [],
+  "missing_sources": [],
+  "migration_file": "migrations\\20261212050500_wave5_tropical.sql",
+  "verified_images": {
+    "irwin-apple-mango": {
+      "public_path": "/images/varieties/irwin-apple-mango.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Irwin_Mango_20110726.jpg",
+      "author": "Evo101469 at Chinese Wikipedia",
+      "license": "Public domain",
+      "file": "File:Irwin Mango 20110726.jpg",
+      "score": 116.5,
+      "candidates_evaluated": 3
+    },
+    "nam-dok-mai-mango": {
+      "public_path": "/images/varieties/nam-dok-mai-mango.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Mango fruit Nam Dok Mai - cross section.jpg",
+      "score": 190.5,
+      "candidates_evaluated": 7
+    },
+    "carabao-mango": {
+      "public_path": "/images/varieties/carabao-mango.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Carabao_mangoes_(Philippines).jpg",
+      "author": "Obsidian Soul",
+      "license": "CC0",
+      "file": "File:Carabao mangoes (Philippines).jpg",
+      "score": 116.5,
+      "candidates_evaluated": 6
+    },
+    "kent-mango": {
+      "public_path": "/images/varieties/kent-mango.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kent_mango_fruit.jpg",
+      "author": "Squam256",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Kent mango fruit.jpg",
+      "score": 116.5,
+      "candidates_evaluated": 3
+    },
+    "tommy-atkins-mango": {
+      "public_path": "/images/varieties/tommy-atkins-mango.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Mango_TommyAtkins06_Asit.jpg",
+      "author": "Asit K. Ghosh Thaumaturgist",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Mango TommyAtkins06 Asit.jpg",
+      "score": 150.0,
+      "candidates_evaluated": 7
+    },
+    "ataulfo-honey-mango": {
+      "public_path": "/images/varieties/ataulfo-honey-mango.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Yay,_the_Ataulfos_Have_Arrived.jpg",
+      "author": "Dennis Sylvester Hurd",
+      "license": "CC0",
+      "file": "File:Yay, the Ataulfos Have Arrived.jpg",
+      "score": 106.5,
+      "candidates_evaluated": 7
+    },
+    "cavendish-banana": {
+      "public_path": "/images/varieties/cavendish-banana.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Cavendish_Banana_DS.jpg",
+      "author": "Augustus Binu : flickr",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Cavendish Banana DS.jpg",
+      "score": 112.0,
+      "candidates_evaluated": 7
+    },
+    "monkey-ladyfinger-banana": {
+      "public_path": "/images/varieties/monkey-ladyfinger-banana.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Lady_Finger_Bananas.jpg",
+      "author": "ILikeMangos999",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Lady Finger Bananas.jpg",
+      "score": 102.0,
+      "candidates_evaluated": 7
+    },
+    "red-banana": {
+      "public_path": "/images/varieties/red-banana.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Musa_acuminata_(AAA_Group)_%27Red_Dacca%27_-_red_banana.jpg",
+      "author": "Genet",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Musa acuminata (AAA Group) 'Red Dacca' - red banana.jpg",
+      "score": 130.5,
+      "candidates_evaluated": 7
+    },
+    "md2-gold-pineapple": {
+      "public_path": "/images/varieties/md2-gold-pineapple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fruit_d%C3%A9coup%C3%A9_sur_fond_blanc.jpg",
+      "author": "Filo gèn'",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Fruit découpé sur fond blanc.jpg",
+      "score": 103.0,
+      "candidates_evaluated": 3
+    },
+    "queen-mini-pineapple": {
+      "public_path": "/images/varieties/queen-mini-pineapple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fruits_in_Roma_01.jpg",
+      "author": "Nicholas Gemini",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Fruits in Roma 01.jpg",
+      "score": 86.5,
+      "candidates_evaluated": 5
+    },
+    "hass-avocado": {
+      "public_path": "/images/varieties/hass-avocado.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Avocado Hass - single and halved.jpg",
+      "score": 162.5,
+      "candidates_evaluated": 2
+    },
+    "reed-avocado": {
+      "public_path": "/images/varieties/reed-avocado.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Palta_Reed_cortada_al_medio_con_semilla_visible,_destacando_su_pulpa_cremosa_y_color_intenso.jpg",
+      "author": "Horacio Cambeiro",
+      "license": "CC BY 4.0",
+      "file": "File:Palta Reed cortada al medio con semilla visible, destacando su pulpa cremosa y color intenso.jpg",
+      "score": 118.5,
+      "candidates_evaluated": 4
+    },
+    "fuerte-avocado": {
+      "public_path": "/images/varieties/fuerte-avocado.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fuerte_(avocado_cultivar)_20230719_171045_(cropped).jpg",
+      "author": "Prosperosity",
+      "license": "CC BY 4.0",
+      "file": "File:Fuerte (avocado cultivar) 20230719 171045 (cropped).jpg",
+      "score": 102.0,
+      "candidates_evaluated": 7
+    },
+    "white-dragonfruit": {
+      "public_path": "/images/varieties/white-dragonfruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Yellow_dragon_fruit_(50815s).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Yellow dragon fruit (50815s).jpg",
+      "score": 139.5,
+      "candidates_evaluated": 2
+    },
+    "red-dragonfruit": {
+      "public_path": "/images/varieties/red-dragonfruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:%E5%93%A5%E6%96%AF%E8%BE%BE%E9%BB%8E%E5%8A%A0%E9%87%8F%E5%A4%A9%E5%B0%BA%E7%9A%84%E8%8A%B1.jpg",
+      "author": "Eduardo Chacón Madrigal",
+      "license": "CC BY 4.0",
+      "file": "File:哥斯达黎加量天尺的花.jpg",
+      "score": 50.0,
+      "candidates_evaluated": 1
+    },
+    "yellow-dragonfruit": {
+      "public_path": "/images/varieties/yellow-dragonfruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Yellow_pitaya.jpg",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Yellow pitaya.jpg",
+      "score": 113.0,
+      "candidates_evaluated": 4
+    },
+    "fresh-lychee": {
+      "public_path": "/images/varieties/fresh-lychee.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Lychee_fruits_and_seed.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Lychee fruits and seed.jpg",
+      "score": 135.0,
+      "candidates_evaluated": 7
+    },
+    "rongrien-rambutan": {
+      "public_path": "/images/varieties/rongrien-rambutan.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Rambutans_with_seed.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Rambutans with seed.jpg",
+      "score": 147.0,
+      "candidates_evaluated": 7
+    },
+    "purple-mangosteen": {
+      "public_path": "/images/varieties/purple-mangosteen.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Sweet_mangosteen.jpg",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Sweet mangosteen.jpg",
+      "score": 135.0,
+      "candidates_evaluated": 7
+    },
+    "monthong-durian": {
+      "public_path": "/images/varieties/monthong-durian.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Durian_in_black.jpg",
+      "author": "مانفی",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Durian in black.jpg",
+      "score": 82.0,
+      "candidates_evaluated": 8
+    },
+    "musang-king-durian": {
+      "public_path": "/images/varieties/musang-king-durian.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Musang_King_durian_(1298527252).jpg",
+      "author": "irrational_cat",
+      "license": "CC BY-SA 2.0",
+      "file": "File:Musang King durian (1298527252).jpg",
+      "score": 132.0,
+      "candidates_evaluated": 5
+    },
+    "purple-passionfruit": {
+      "public_path": "/images/varieties/purple-passionfruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Passion_fruits_-_whole_and_halved.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Passion fruits - whole and halved.jpg",
+      "score": 157.0,
+      "candidates_evaluated": 2
+    },
+    "pink-guava": {
+      "public_path": "/images/varieties/pink-guava.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Guava pink fruit.jpg",
+      "score": 121.0,
+      "candidates_evaluated": 1
+    },
+    "red-lady-solo-papaya": {
+      "public_path": "/images/varieties/red-lady-solo-papaya.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Carica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg",
+      "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+      "license": "Public domain",
+      "file": "File:Carica papaya - Köhler–s Medizinal-Pflanzen-029.jpg",
+      "score": 60.0,
+      "candidates_evaluated": 1
+    },
+    "green-papaya": {
+      "public_path": "/images/varieties/green-papaya.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Papaya_-_longitudinal_section.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Papaya - longitudinal section.jpg",
+      "score": 140.5,
+      "candidates_evaluated": 5
+    },
+    "nam-hom-young-coconut": {
+      "public_path": "/images/varieties/nam-hom-young-coconut.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Stephanie_Drinks_Coconut_Milk.jpg",
+      "author": "Stephanie Young Merzel",
+      "license": "CC BY 2.0",
+      "file": "File:Stephanie Drinks Coconut Milk.jpg",
+      "score": 102.0,
+      "candidates_evaluated": 5
+    },
+    "starfruit-carambola": {
+      "public_path": "/images/varieties/starfruit-carambola.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Carambola_Starfruit.jpg",
+      "author": "SMasters",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Carambola Starfruit.jpg",
+      "score": 151.5,
+      "candidates_evaluated": 7
+    },
+    "fresh-jackfruit": {
+      "public_path": "/images/varieties/fresh-jackfruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Jackfruit_Flesh.jpg",
+      "author": "Mullookkaaran",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Jackfruit Flesh.jpg",
+      "score": 113.0,
+      "candidates_evaluated": 5
+    }
+  }
+}

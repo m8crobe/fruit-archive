@@ -1,0 +1,232 @@
+{
+  "wave": "20261212050200_wave2_berry_grape_kiwi_fig",
+  "categories_count": 7,
+  "brands_count": 2,
+  "varieties_count": 47,
+  "en_wiki_verified": 20,
+  "ko_wiki_verified": 6,
+  "verified_images_count": 24,
+  "verified_images_ratio_pct": 51.1,
+  "avg_candidates_per_photo": 5.0,
+  "image_failures": [],
+  "missing_sources": [],
+  "migration_file": "migrations\\20261212050200_wave2_berry_grape_kiwi_fig.sql",
+  "verified_images": {
+    "akihime-janghee-strawberry": {
+      "public_path": "/images/varieties/akihime-janghee-strawberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Sliced_open_strawberry_-_akihime_-_2023_March_19.jpeg",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "file": "File:Sliced open strawberry - akihime - 2023 March 19.jpeg",
+      "score": 115.5,
+      "candidates_evaluated": 1
+    },
+    "duke-blueberry": {
+      "public_path": "/images/varieties/duke-blueberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum_Beeren.jpg",
+      "author": "Darkone (talk · contribs)",
+      "license": "CC BY-SA 2.5",
+      "file": "File:Vaccinium corymbosum Beeren.jpg",
+      "score": 97.0,
+      "candidates_evaluated": 7
+    },
+    "bluecrop-blueberry": {
+      "public_path": "/images/varieties/bluecrop-blueberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ripening_Blueberry_%27Bluecrop%27_-_geograph.org.uk_-_1397769.jpg",
+      "author": "Jonathan Billinger",
+      "license": "CC BY-SA 2.0",
+      "file": "File:Ripening Blueberry 'Bluecrop' - geograph.org.uk - 1397769.jpg",
+      "score": 81.5,
+      "candidates_evaluated": 1
+    },
+    "bing-cherry": {
+      "public_path": "/images/varieties/bing-cherry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Bing_Cherries_(USDA_ARS).jpg",
+      "author": "Peggy Greb, USDA ARS",
+      "license": "Public domain",
+      "file": "File:Bing Cherries (USDA ARS).jpg",
+      "score": 74.5,
+      "candidates_evaluated": 4
+    },
+    "rainier-cherry": {
+      "public_path": "/images/varieties/rainier-cherry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Rainier_Aerial_West_Close_Washington_Mar23_R16_07149.jpg",
+      "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Rainier Aerial West Close Washington Mar23 R16 07149.jpg",
+      "score": 128.5,
+      "candidates_evaluated": 7
+    },
+    "lapins-cherry": {
+      "public_path": "/images/varieties/lapins-cherry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Cherokee_Pass2.jpg",
+      "author": "Jenks, Daniel A.",
+      "license": "Public domain",
+      "file": "File:Cherokee Pass2.jpg",
+      "score": 94.0,
+      "candidates_evaluated": 7
+    },
+    "heritage-raspberry": {
+      "public_path": "/images/varieties/heritage-raspberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Raspberry_-_whole_(Rubus_idaeus).jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Raspberry - whole (Rubus idaeus).jpg",
+      "score": 123.0,
+      "candidates_evaluated": 5
+    },
+    "korean-mountain-raspberry": {
+      "public_path": "/images/varieties/korean-mountain-raspberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Rubus_crataegifolius_(fruits).JPG",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Rubus crataegifolius (fruits).JPG",
+      "score": 106.5,
+      "candidates_evaluated": 8
+    },
+    "chester-blackberry": {
+      "public_path": "/images/varieties/chester-blackberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Blackberry_(Rubus_fruticosus).jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Blackberry (Rubus fruticosus).jpg",
+      "score": 130.5,
+      "candidates_evaluated": 3
+    },
+    "hayward-green-kiwi": {
+      "public_path": "/images/varieties/hayward-green-kiwi.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kiwifruit_cross_section.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Kiwifruit cross section.jpg",
+      "score": 134.0,
+      "candidates_evaluated": 5
+    },
+    "sungold-zesy002-kiwi": {
+      "public_path": "/images/varieties/sungold-zesy002-kiwi.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kiwifruit_%27Gold%27_cross_section.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Kiwifruit 'Gold' cross section.jpg",
+      "score": 110.5,
+      "candidates_evaluated": 4
+    },
+    "hongyang-red-kiwi": {
+      "public_path": "/images/varieties/hongyang-red-kiwi.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Red_kiwi_fruit_slices.jpg",
+      "author": "“Keith S Brown (Ksbrown)”",
+      "license": "CC BY-SA 2.5",
+      "file": "File:Red kiwi fruit slices.jpg",
+      "score": 105.5,
+      "candidates_evaluated": 6
+    },
+    "hardy-kiwi-darae": {
+      "public_path": "/images/varieties/hardy-kiwi-darae.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Actinidia_arguta_fruit_-_hardy_kiwi_-_Kiwibeere_05.jpg",
+      "author": "Rillke",
+      "license": "CC BY 3.0",
+      "file": "File:Actinidia arguta fruit - hardy kiwi - Kiwibeere 05.jpg",
+      "score": 172.5,
+      "candidates_evaluated": 8
+    },
+    "shine-muscat": {
+      "public_path": "/images/varieties/shine-muscat.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Shine_muscat_grapes_(20240913).jpg",
+      "author": "Fumikas Sagisavas",
+      "license": "CC0",
+      "file": "File:Shine muscat grapes (20240913).jpg",
+      "score": 122.0,
+      "candidates_evaluated": 6
+    },
+    "campbell-early-grape": {
+      "public_path": "/images/varieties/campbell-early-grape.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Campbell_Early.jpg",
+      "author": "Tae Hun Kim",
+      "license": "CC0",
+      "file": "File:Campbell Early.jpg",
+      "score": 122.0,
+      "candidates_evaluated": 6
+    },
+    "kyoho-geobong-grape": {
+      "public_path": "/images/varieties/kyoho-geobong-grape.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kyoho_grapes_and_figs_(8041074600).jpg",
+      "author": "Eunice",
+      "license": "CC BY-SA 2.0",
+      "file": "File:Kyoho grapes and figs (8041074600).jpg",
+      "score": 116.5,
+      "candidates_evaluated": 6
+    },
+    "black-sapphire-grape": {
+      "public_path": "/images/varieties/black-sapphire-grape.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Long_grapes.jpg",
+      "author": "Qualiesin",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Long grapes.jpg",
+      "score": 24.0,
+      "candidates_evaluated": 1
+    },
+    "crimson-seedless-grape": {
+      "public_path": "/images/varieties/crimson-seedless-grape.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Crimson_Seedless_berry_and_seed_section_05.jpg",
+      "author": "V.Boldychev",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Crimson Seedless berry and seed section 05.jpg",
+      "score": 138.5,
+      "candidates_evaluated": 7
+    },
+    "thompson-seedless-grape": {
+      "public_path": "/images/varieties/thompson-seedless-grape.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Thompson_seedless_grapes.JPG",
+      "author": "Glane23",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Thompson seedless grapes.JPG",
+      "score": 132.0,
+      "candidates_evaluated": 6
+    },
+    "delaware-grape": {
+      "public_path": "/images/varieties/delaware-grape.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg",
+      "author": "Emanuel Leutze",
+      "license": "Public domain",
+      "file": "File:Washington Crossing the Delaware by Emanuel Leutze, MMA-NYC, 1851.jpg",
+      "score": 114.0,
+      "candidates_evaluated": 7
+    },
+    "masui-dauphine-fig": {
+      "public_path": "/images/varieties/masui-dauphine-fig.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica)_fruit_halved.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "file": "File:Fig (Ficus carica) fruit halved.jpg",
+      "score": 100.5,
+      "candidates_evaluated": 7
+    },
+    "banane-green-fig": {
+      "public_path": "/images/varieties/banane-green-fig.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Green_fruit_beetle_(53135523690).jpg",
+      "author": "BLMArizona",
+      "license": "Public domain",
+      "file": "File:Green fruit beetle (53135523690).jpg",
+      "score": 86.5,
+      "candidates_evaluated": 2
+    },
+    "cheongil-mulberry": {
+      "public_path": "/images/varieties/cheongil-mulberry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Morus_bassanus_adu.jpg",
+      "author": "Andreas Trepte",
+      "license": "CC BY-SA 2.5",
+      "file": "File:Morus bassanus adu.jpg",
+      "score": 114.0,
+      "candidates_evaluated": 5
+    },
+    "korean-aengdu-cherry": {
+      "public_path": "/images/varieties/korean-aengdu-cherry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Prunus_tomentosa_(Nanking_cherry),_ripe_red_fruits_(SaatPilot).jpg",
+      "author": "Steffen Bauer (www.saatpilot.de)",
+      "license": "CC BY 4.0",
+      "file": "File:Prunus tomentosa (Nanking cherry), ripe red fruits (SaatPilot).jpg",
+      "score": 121.0,
+      "candidates_evaluated": 2
+    }
+  }
+}

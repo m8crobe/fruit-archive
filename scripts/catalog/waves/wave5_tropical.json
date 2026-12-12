@@ -1,0 +1,579 @@
+{
+  "wave_title": "Wave 5 — 열대·아열대 수입 및 국내 재배 과일 (망고·바나나·파인애플·아보카도·용과·리치·람부탄·망고스틴·두리안·패션프루트·구아바·파파야·코코넛·스타프루트·잭프루트)",
+  "categories": [
+    { "slug": "mango", "name_ko": "망고", "name_en": "Mango", "scientific_genus": "Mangifera indica", "description_ko": "제주·국내 재배 애플망고부터 태국·필리핀·페루·멕시코 수입산 망고 품종군" },
+    { "slug": "banana", "name_ko": "바나나", "name_en": "Banana", "scientific_genus": "Musa", "description_ko": "필리핀·에콰도르 수입 캐번디시·고산지 스위티오·몽키·레드 바나나 및 제주 재배 바나나" },
+    { "slug": "pineapple", "name_ko": "파인애플", "name_en": "Pineapple", "scientific_genus": "Ananas comosus", "description_ko": "골드파인애플(MD-2)·허니글로우·핑크글로우·미니파인애플 등 수입 및 국내 재배 품종군" },
+    { "slug": "avocado", "name_ko": "아보카도", "name_en": "Avocado", "scientific_genus": "Persea americana", "description_ko": "멕시코·페루·미국·뉴질랜드·호주에서 연중 수입되는 버터 같은 과육의 열대과일" },
+    { "slug": "dragonfruit", "name_ko": "용과 (드래곤프루트)", "name_en": "Dragon Fruit (Pitaya)", "scientific_genus": "Selenicereus", "description_ko": "베트남·에콰도르 수입산과 제주 재배 백육·적육·옐로우 용과 품종군" },
+    { "slug": "lychee", "name_ko": "리치", "name_en": "Lychee", "scientific_genus": "Litchi chinensis", "description_ko": "초여름 5~7월 대만·태국·중국에서 항공 수입되는 투명하고 향긋한 열대과일" },
+    { "slug": "rambutan", "name_ko": "람부탄", "name_en": "Rambutan", "scientific_genus": "Nephelium lappaceum", "description_ko": "부드러운 붉은 털 껍질 속에 리치처럼 탱글한 과육이 담긴 동남아 열대과일" },
+    { "slug": "mangosteen", "name_ko": "망고스틴", "name_en": "Mangosteen", "scientific_genus": "Garcinia mangostana", "description_ko": "'열대과일의 여왕'으로 불리며 태국·인도네시아에서 생과·냉동으로 수입되는 과일" },
+    { "slug": "durian", "name_ko": "두리안", "name_en": "Durian", "scientific_genus": "Durio zibethinus", "description_ko": "'열대과일의 왕'으로 불리며 태국 몬통·말레이시아 무상킹으로 국내 수입 유통되는 과일" },
+    { "slug": "passionfruit", "name_ko": "패션프루트 (백향과)", "name_en": "Passion Fruit", "scientific_genus": "Passiflora edulis", "description_ko": "제주·남부 국내 하우스 재배와 베트남 수입으로 유통되는 새콤하고 향기로운 백향과" },
+    { "slug": "guava", "name_ko": "구아바", "name_en": "Guava", "scientific_genus": "Psidium guajava", "description_ko": "경남 의령·제주 국내 재배와 수입으로 만나는 비타민C 풍부 열대과일" },
+    { "slug": "papaya", "name_ko": "파파야", "name_en": "Papaya", "scientific_genus": "Carica papaya", "description_ko": "달콤한 완숙 솔로 파파야와 샐러드(솜땀)용 그린 파파야 품종군" },
+    { "slug": "coconut", "name_ko": "코코넛", "name_en": "Coconut", "scientific_genus": "Cocos nucifera", "description_ko": "태국산 남홈 생 영코코넛으로 국내 마트·온라인몰에 수입 유통되는 열대과일" },
+    { "slug": "starfruit", "name_ko": "스타프루트 (카람볼라)", "name_en": "Starfruit (Carambola)", "scientific_genus": "Averrhoa carambola", "description_ko": "가로로 자르면 별 모양 단면이 나오는 아삭하고 상큼한 열대과일" },
+    { "slug": "jackfruit", "name_ko": "잭프루트", "name_en": "Jackfruit", "scientific_genus": "Artocarpus heterophyllus", "description_ko": "세계 최대급 열대과일로 국내 아시안 마트·온라인몰에서 생과·손질과육으로 유통" }
+  ],
+  "brands": [
+    { "slug": "dole", "name_ko": "돌 (Dole)", "name_en": "Dole", "owner_company": "Dole Food Company", "country": "미국", "official_url": "https://www.dole.co.kr" },
+    { "slug": "del-monte", "name_ko": "델몬트", "name_en": "Fresh Del Monte", "owner_company": "Fresh Del Monte Produce", "country": "미국", "official_url": "https://www.freshdelmonte.com" }
+  ],
+  "varieties": [
+    {
+      "slug": "irwin-apple-mango", "category_slug": "mango", "official_cultivar_name": "Irwin",
+      "name_ko": "애플망고 (어윈)", "name_en": "Irwin Apple Mango",
+      "developer_country": "미국", "breeder_org": "미국 플로리다 F.D. Irwin 선발 (1945) · 제주/대만 주력",
+      "cultivation_countries": ["대한민국", "대만", "일본", "미국"], "developed_year": 1945,
+      "appearance_color": "사과처럼 선명하게 붉게 물드는 과피와 진한 황금 과육", "avg_weight_g": 420, "brix_min": 14.0, "brix_max": 18.0,
+      "acidity_note": "산미가 부드럽고 농후한 고급 단맛", "aroma_note": "매우 진하고 매혹적인 열대 망고 향", "texture_note": "섬유질이 거의 없이 버터처럼 녹는 부드러운 과육",
+      "ripening_required": true, "storage_guide": "실온에서 향이 올라오고 살짝 말랑할 때 냉장 보관(섭씨 10도 이하 장기 냉장 주의)",
+      "diff_from_common": "제주도·전남 등 국내 아열대 하우스 재배의 대표 성공작으로, 대만산·제주산 프리미엄 망고 시장을 이끄는 품종입니다.",
+      "aliases": ["애플망고", "제주 애플망고", "대만 애플망고", "어윈 망고"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 8, "peak_months": [6, 7], "notes": "제주·남부 하우스 재배" },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 9, "peak_months": [5, 6, 7], "notes": "제주산 + 대만산·페루산" }
+      ],
+      "search_keyword": "제주 애플망고",
+      "en_wiki": "Irwin (mango)", "commons_query": "Irwin mango fruit"
+    },
+    {
+      "slug": "nam-dok-mai-mango", "category_slug": "mango", "official_cultivar_name": "Nam Dok Mai",
+      "name_ko": "태국 남독마이 골드망고", "name_en": "Nam Dok Mai Mango",
+      "developer_country": "태국", "breeder_org": "태국 전통 프리미엄 품종",
+      "cultivation_countries": ["태국"],
+      "appearance_color": "끝이 뾰족한 유선형의 맑은 황금빛 노란 껍질", "avg_weight_g": 380, "brix_min": 16.0, "brix_max": 20.0,
+      "acidity_note": "산미가 거의 없는 꿀 같은 진한 단맛", "aroma_note": "꽃꿀('꽃의 물방울')이라는 이름처럼 향긋함", "texture_note": "섬유질이 없고 씨가 납작해 과육 비율이 높고 부드러움",
+      "ripening_required": true, "storage_guide": "실온에서 진노랑빛이 되고 말랑할 때 냉장 후 섭취",
+      "diff_from_common": "국내 마트·코스트코·온라인몰에서 가장 널리 팔리는 노란 태국산 골드망고의 대표 품종입니다.",
+      "aliases": ["남독마이", "태국 골드망고", "태국 망고"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 3, "end_month": 6, "peak_months": [4, 5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [3, 4, 5, 6] }
+      ],
+      "search_keyword": "태국 골드망고",
+      "en_wiki": "Nam Dok Mai"
+    },
+    {
+      "slug": "carabao-mango", "category_slug": "mango", "official_cultivar_name": "Carabao (Manila Super)",
+      "name_ko": "필리핀 카라바오 망고", "name_en": "Carabao (Philippine) Mango",
+      "developer_country": "필리핀", "breeder_org": "필리핀 기마라스·세부 전통 품종",
+      "cultivation_countries": ["필리핀"],
+      "appearance_color": "아담하고 매끄러운 밝은 노란색 과피", "avg_weight_g": 260, "brix_min": 15.0, "brix_max": 19.0,
+      "acidity_note": "달콤함 속에 상큼한 산미가 살짝 감돌아 물리지 않음", "aroma_note": "경쾌하고 달콤한 동남아 망고 향", "texture_note": "부드럽고 과즙이 풍부함",
+      "ripening_required": true, "storage_guide": "실온 후숙 후 냉장 보관",
+      "diff_from_common": "기네스북에 가장 달콤한 망고 중 하나로 등재된 필리핀 대표 품종으로, 국내 수입 생망고 시장을 일찍 연 품종입니다.",
+      "aliases": ["필리핀 망고", "카라바오 망고", "마닐라 망고"],
+      "seasons": [
+        { "country_code": "PH", "season_type": "harvest", "start_month": 3, "end_month": 6, "peak_months": [4, 5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 2, "end_month": 8, "peak_months": [4, 5, 6] }
+      ],
+      "search_keyword": "필리핀 카라바오 망고",
+      "en_wiki": "Carabao (mango)"
+    },
+    {
+      "slug": "kent-mango", "category_slug": "mango", "official_cultivar_name": "Kent",
+      "name_ko": "켄트 애플망고 (페루·브라질)", "name_en": "Kent Mango",
+      "developer_country": "미국", "breeder_org": "미국 플로리다 Leith Kent 선발 (1944)",
+      "cultivation_countries": ["페루", "멕시코", "브라질", "에콰도르"], "developed_year": 1944,
+      "appearance_color": "둥글고 묵직한 초록·붉은빛 대과", "avg_weight_g": 550, "brix_min": 14.0, "brix_max": 17.0,
+      "acidity_note": "진하고 풍부한 단맛과 약간의 산미", "aroma_note": "묵직한 트로피컬 망고 향", "texture_note": "섬유질이 적고 두툼하며 과즙이 넘침",
+      "ripening_required": true, "storage_guide": "실온에서 살짝 눌리고 향이 날 때 섭취",
+      "diff_from_common": "겨울~봄철(12~4월) 국내 대형마트·코스트코에 수입되는 페루산·브라질산 대형 애플망고의 핵심 품종입니다.",
+      "aliases": ["켄트 망고", "페루 애플망고", "브라질 애플망고"],
+      "seasons": [
+        { "country_code": "PE", "season_type": "harvest", "start_month": 12, "end_month": 3, "peak_months": [1, 2] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 12, "end_month": 5, "peak_months": [1, 2, 3] }
+      ],
+      "search_keyword": "페루 애플망고",
+      "en_wiki": "Kent (mango)"
+    },
+    {
+      "slug": "tommy-atkins-mango", "category_slug": "mango", "official_cultivar_name": "Tommy Atkins",
+      "name_ko": "토미 앳킨스 망고", "name_en": "Tommy Atkins Mango",
+      "developer_country": "미국", "breeder_org": "미국 플로리다 Thomas Atkins 선발 (1922)",
+      "cultivation_countries": ["브라질", "멕시코", "에콰도르", "페루"], "developed_year": 1922,
+      "appearance_color": "화려한 진붉은색·보라빛과 초록빛이 섞인 대과", "avg_weight_g": 500, "brix_min": 12.0, "brix_max": 14.5,
+      "acidity_note": "담백하고 가벼운 단맛", "aroma_note": "은은한 망고 향", "texture_note": "과육이 단단하고 섬유질이 다소 있어 저장·수송성이 우수함",
+      "ripening_required": true, "storage_guide": "실온에서 충분히 후숙해 섭취",
+      "diff_from_common": "중남미 수출 물량에서 가장 큰 비중을 차지하는 품종으로 국내 수입 애플망고 초기 시즌(10~12월 브라질산 등)에 유통됩니다.",
+      "aliases": ["토미 앳킨스", "토미망고"],
+      "seasons": [
+        { "country_code": "BR", "season_type": "harvest", "start_month": 9, "end_month": 12, "peak_months": [10, 11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 10, "end_month": 2, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "토미 앳킨스 망고",
+      "en_wiki": "Tommy Atkins (mango)"
+    },
+    {
+      "slug": "ataulfo-honey-mango", "category_slug": "mango", "official_cultivar_name": "Ataulfo",
+      "name_ko": "아타울포 허니망고", "name_en": "Ataulfo (Honey) Mango",
+      "developer_country": "멕시코", "breeder_org": "멕시코 치아파스 Ataulfo Morales Gordillo 선발",
+      "cultivation_countries": ["멕시코", "페루", "에콰도르"], "developed_year": 1963,
+      "appearance_color": "강낭콩처럼 납작하고 곡선진 진황금색 중소과", "avg_weight_g": 280, "brix_min": 16.0, "brix_max": 20.0,
+      "acidity_note": "꿀처럼 진하고 크리미한 단맛과 미세한 산미", "aroma_note": "복숭아·꿀이 섞인 짙은 향", "texture_note": "섬유질이 전무할 정도로 실크처럼 부드러운 버터 식감",
+      "ripening_required": true, "storage_guide": "껍질에 주름이 살짝 질 때 가장 달콤함",
+      "diff_from_common": "멕시코산 원산지 명칭 보호 품종으로, 국내 마켓컬리·코스트코에서 '허니망고'로 인기가 높은 크리미 망고입니다.",
+      "aliases": ["아타울포", "허니망고", "멕시코 망고"],
+      "seasons": [
+        { "country_code": "MX", "season_type": "harvest", "start_month": 3, "end_month": 7, "peak_months": [4, 5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 8, "peak_months": [5, 6] }
+      ],
+      "search_keyword": "아타울포 허니망고",
+      "en_wiki": "Ataulfo (mango)"
+    },
+    {
+      "slug": "mahachanok-rainbow-mango", "category_slug": "mango", "official_cultivar_name": "Mahachanok",
+      "name_ko": "마하차녹 무지개망고", "name_en": "Mahachanok (Rainbow) Mango",
+      "developer_country": "태국", "breeder_org": "태국 치앙마이 교배 육성",
+      "cultivation_countries": ["태국"],
+      "appearance_color": "길쭉하고 날씬한 과형에 노랑·주황·분홍빛 그라데이션", "avg_weight_g": 320, "brix_min": 15.0, "brix_max": 18.0,
+      "acidity_note": "달콤함 속에 상큼한 열대 산미가 살아있음", "aroma_note": "화려하고 개성 있는 꽃·망고 향", "texture_note": "씨가 매우 얇고 과육이 탄력 있으면서 부드러움",
+      "ripening_required": true, "storage_guide": "실온에서 분홍·노랑빛이 진해지고 말랑해질 때 섭취",
+      "diff_from_common": "노랑에서 붉은빛으로 물드는 아름다운 색감 때문에 국내에서 '무지개망고'로 불리며 봄철 인기리에 수입됩니다.",
+      "aliases": ["무지개망고", "마하차녹", "레인보우망고"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 3, "end_month": 5, "peak_months": [4] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 3, "end_month": 6, "peak_months": [4, 5] }
+      ],
+      "search_keyword": "무지개망고",
+      "en_wiki": "Mahachanok", "commons_query": "Mahachanok mango"
+    },
+
+    {
+      "slug": "cavendish-banana", "category_slug": "banana", "brand_slug": "dole", "official_cultivar_name": "Cavendish (AAA Group)",
+      "name_ko": "캐번디시 바나나", "name_en": "Cavendish Banana",
+      "developer_country": "영국", "breeder_org": "채츠워스 하우스 명명 · 필리핀/에콰도르/제주 주력",
+      "cultivation_countries": ["필리핀", "에콰도르", "베트남", "대한민국"],
+      "appearance_color": "매끈한 노란 껍질과 크림색 과육", "avg_weight_g": 140, "brix_min": 18.0, "brix_max": 22.0,
+      "acidity_note": "산미가 적고 부드러운 전분·당분 단맛", "aroma_note": "익숙하고 달콤한 바나나 향", "texture_note": "부드럽고 크리미함(슈가스팟 형성 시 당도 최고)",
+      "ripening_required": true, "storage_guide": "냉장고에 넣으면 껍질이 검게 변하므로 서늘한 실온에 걸어 보관",
+      "diff_from_common": "전 세계 및 국내 수입 바나나의 95% 이상을 차지하는 표준 품종이며 제주도 하우스에서도 소량 국산 재배됩니다.",
+      "aliases": ["바나나", "캐번디시", "돌 바나나", "델몬트 바나나"],
+      "seasons": [
+        { "country_code": "PH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+      ],
+      "search_keyword": "캐번디시 바나나",
+      "en_wiki": "Cavendish banana", "commons_query": "Cavendish banana white background"
+    },
+    {
+      "slug": "sweetio-highland-banana", "category_slug": "banana", "brand_slug": "dole", "official_cultivar_name": "Highland Cavendish (Sweetio)",
+      "name_ko": "스위티오 고산지 바나나", "name_en": "Sweetio Highland Banana",
+      "developer_country": "필리핀", "breeder_org": "Dole 필리핀 해발 700m 이상 고산지 재배",
+      "cultivation_countries": ["필리핀"],
+      "appearance_color": "일반 바나나보다 약간 짧고 통통한 노란 껍질", "avg_weight_g": 130, "brix_min": 21.0, "brix_max": 24.0,
+      "acidity_note": "산미가 미세하게 감돌며 단맛이 훨씬 짙음", "aroma_note": "진하고 풍부한 바나나 향", "texture_note": "일반 저지대 바나나보다 찰지고 쫀득한 식감",
+      "ripening_required": true, "storage_guide": "실온 걸이 보관",
+      "diff_from_common": "일교차가 큰 고산지에서 일반 바나나보다 더 오래(약 12개월 이상) 키워 당도와 찰기를 높인 프리미엄 브랜드 바나나입니다.",
+      "aliases": ["스위티오", "고산지 바나나", "감숙왕"],
+      "seasons": [
+        { "country_code": "PH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+      ],
+      "search_keyword": "스위티오 바나나",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.dole.co.kr", "source_code": "wikipedia_ko_en", "quote": "Dole 필리핀 고산지 프리미엄 브랜드 바나나 스위티오" }]
+    },
+    {
+      "slug": "monkey-ladyfinger-banana", "category_slug": "banana", "official_cultivar_name": "Señorita / Sucrier (AA Group)",
+      "name_ko": "몽키바나나 (세뇨리타)", "name_en": "Lady Finger (Monkey / Señorita) Banana",
+      "developer_country": "필리핀", "breeder_org": "동남아시아 원산 · 필리핀 주산",
+      "cultivation_countries": ["필리핀", "태국", "에콰도르"],
+      "appearance_color": "손가락 크기(8~10cm)의 작고 귀여운 진노랑 미니 바나나", "avg_weight_g": 45, "brix_min": 22.0, "brix_max": 26.0,
+      "acidity_note": "캐번디시보다 꿀처럼 진한 단맛", "aroma_note": "농후한 열대 바나나 향", "texture_note": "껍질이 매우 얇고 과육이 쫀득함",
+      "ripening_required": true, "storage_guide": "숙성이 빠르므로 서늘한 실온에 두고 빠르게 섭취",
+      "diff_from_common": "일반 바나나의 절반 이하 크기이지만 당도가 훨씬 높고 쫀득해 국내 대형마트·어린이 간식으로 꾸준히 인기입니다.",
+      "aliases": ["몽키바나나", "미니바나나", "세뇨리타 바나나", "레이디핑거"],
+      "seasons": [
+        { "country_code": "PH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+      ],
+      "search_keyword": "몽키바나나",
+      "en_wiki": "Lady Finger banana"
+    },
+    {
+      "slug": "red-banana", "category_slug": "banana", "official_cultivar_name": "Red Dacca (AAA Group)",
+      "name_ko": "레드바나나 (모라도)", "name_en": "Red Banana",
+      "developer_country": "에콰도르", "breeder_org": "동남아·중남미 재배 · 에콰도르/필리핀 수입",
+      "cultivation_countries": ["에콰도르", "콜롬비아", "필리핀"],
+      "appearance_color": "익을수록 적갈색·자주빛이 도는 껍질과 옅은 분홍빛 크림 과육", "avg_weight_g": 110, "brix_min": 20.0, "brix_max": 24.0,
+      "acidity_note": "은은한 라즈베리풍 산미와 깊은 단맛", "aroma_note": "베리 뉘앙스가 감도는 달콤한 향", "texture_note": "일반 바나나보다 묵직하고 크리미함",
+      "ripening_required": true, "storage_guide": "껍질이 짙은 적자색으로 부드러워질 때까지 실온 후숙",
+      "diff_from_common": "붉은 껍질과 은은한 베리 향으로 국내 백화점·프리미엄 마트에서 이색 바나나로 유통됩니다.",
+      "aliases": ["레드바나나", "모라도 바나나", "빨간 바나나"],
+      "seasons": [
+        { "country_code": "EC", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 7, 8] }
+      ],
+      "search_keyword": "레드바나나",
+      "en_wiki": "Red banana"
+    },
+
+    {
+      "slug": "md2-gold-pineapple", "category_slug": "pineapple", "brand_slug": "del-monte", "official_cultivar_name": "MD-2 (Del Monte Gold)",
+      "name_ko": "골드 파인애플 (MD-2)", "name_en": "MD-2 Gold Pineapple",
+      "developer_country": "미국", "breeder_org": "하와이 파인애플 연구소(PRI) 육성 · Del Monte 상용화",
+      "cultivation_countries": ["필리핀", "코스타리카", "대한민국"], "developed_year": 1996,
+      "appearance_color": "황금빛 껍질과 선명한 진노랑 과육", "avg_weight_g": 1600, "brix_min": 14.0, "brix_max": 17.5,
+      "acidity_note": "기존 카이엔보다 신맛이 적고 비타민C가 풍부한 달콤새콤함", "aroma_note": "진하고 화사한 열대 파인애플 향", "texture_note": "아삭하고 과즙이 넘치며 심지까지 비교적 연함",
+      "ripening_required": false, "storage_guide": "수확 후 후숙되지 않으므로 잎을 제거해 거꾸로 세워 냉장 보관",
+      "diff_from_common": "국내 대형마트·온라인몰 파인애플의 주력인 '델몬트 골드', '돌 스위티오'의 실제 품종이 MD-2입니다.",
+      "aliases": ["골드파인애플", "MD-2", "스위티오 파인애플", "델몬트 골드"],
+      "seasons": [
+        { "country_code": "PH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [3, 4, 5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [4, 5, 6, 7] }
+      ],
+      "search_keyword": "골드 파인애플",
+      "en_wiki": "Pineapple", "commons_query": "Pineapple sliced white background"
+    },
+    {
+      "slug": "honeyglow-pineapple", "category_slug": "pineapple", "brand_slug": "del-monte", "official_cultivar_name": "MD-2 (Extra-Ripe Honeyglow)",
+      "name_ko": "허니글로우 파인애플", "name_en": "Del Monte Honeyglow Pineapple",
+      "developer_country": "코스타리카", "breeder_org": "Fresh Del Monte Produce (완숙 선별)",
+      "cultivation_countries": ["필리핀", "코스타리카"],
+      "appearance_color": "일반 파인애플보다 짙은 황금·호박빛 완숙 과피", "avg_weight_g": 1700, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "산미가 한층 부드럽고 꿀처럼 진한 단맛", "aroma_note": "농후한 완숙 파인애플 향", "texture_note": "촉촉하고 매우 부드러운 과육",
+      "ripening_required": false, "storage_guide": "완숙 출하 상품이므로 냉장 보관 후 빠른 섭취 권장",
+      "diff_from_common": "밭에서 며칠 더 완전히 익혀 수확·선별해 국내 백화점·마켓컬리에서 프리미엄 라인으로 판매됩니다.",
+      "aliases": ["허니글로우", "델몬트 허니글로우"],
+      "seasons": [
+        { "country_code": "PH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [3, 4, 5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [3, 4, 5, 6] }
+      ],
+      "search_keyword": "허니글로우 파인애플",
+      "use_wiki_image": false,
+      "evidence": [{ "url": "https://www.freshdelmonte.com", "source_code": "wikipedia_ko_en", "quote": "Fresh Del Monte 완숙 프리미엄 파인애플 Honeyglow" }]
+    },
+    {
+      "slug": "queen-mini-pineapple", "category_slug": "pineapple", "official_cultivar_name": "Queen (Phulae / Tainung)",
+      "name_ko": "미니 파인애플 (태국 풀래·스낵파인)", "name_en": "Queen Mini Pineapple",
+      "developer_country": "태국", "breeder_org": "Queen 그룹 · 태국 치앙라이/대만 보급",
+      "cultivation_countries": ["태국", "대만", "남아프리카공화국"],
+      "appearance_color": "성인 주먹 크기의 아담한 진노랑 미니 파인애플", "avg_weight_g": 450, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "신맛이 적고 농축된 단맛", "aroma_note": "진한 열대 파인애플 향", "texture_note": "심지까지 아삭하게 통째로 씹어 먹을 수 있음",
+      "ripening_required": false, "storage_guide": "냉장 보관",
+      "diff_from_common": "심지를 버리지 않고 통째로 아삭하게 먹을 수 있어 '스낵 파인애플·미니 파인애플'로 국내 마트에서 인기입니다.",
+      "aliases": ["미니 파인애플", "스낵파인", "풀래 파인애플"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [4, 5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 7] }
+      ],
+      "search_keyword": "미니 파인애플",
+      "use_wiki_image": false, "commons_query": "Mini pineapple fruit",
+      "evidence": [{ "url": "https://www.freshdelmonte.com", "source_code": "wikipedia_ko_en", "quote": "심지까지 먹는 Queen 계열 소형 스낵·미니 파인애플" }]
+    },
+
+    {
+      "slug": "hass-avocado", "category_slug": "avocado", "official_cultivar_name": "Hass",
+      "name_ko": "하스 아보카도", "name_en": "Hass Avocado",
+      "developer_country": "미국", "breeder_org": "Rudolph Hass (미국 캘리포니아, 1926)",
+      "cultivation_countries": ["멕시코", "페루", "미국", "뉴질랜드", "호주"], "developed_year": 1926,
+      "appearance_color": "오돌토돌한 초록 껍질이 후숙되면 짙은 흑자색으로 변함", "avg_weight_g": 200, "brix_min": null, "brix_max": null,
+      "acidity_note": "단맛·신맛 대신 고소한 불포화지방 풍미", "aroma_note": "은은한 견과류·버터 향", "texture_note": "후숙 시 버터처럼 진하고 크리미한 식감",
+      "ripening_required": true, "storage_guide": "껍질이 짙은 갈색·검은빛으로 살짝 눌릴 때까지 실온 후숙 후 냉장 보관",
+      "diff_from_common": "국내 수입 아보카도의 대부분을 차지하는 세계 표준 품종으로, 껍질 색 변화로 후숙 시점을 직관적으로 알 수 있습니다.",
+      "aliases": ["아보카도", "하스 아보카도", "멕시코 아보카도", "페루 아보카도"],
+      "seasons": [
+        { "country_code": "MX", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [2, 3, 4, 5, 6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [3, 4, 5, 6, 7, 8] }
+      ],
+      "search_keyword": "하스 아보카도",
+      "en_wiki": "Hass avocado", "commons_query": "Hass avocado halved"
+    },
+    {
+      "slug": "reed-avocado", "category_slug": "avocado", "official_cultivar_name": "Reed",
+      "name_ko": "리드 아보카도", "name_en": "Reed Avocado",
+      "developer_country": "미국", "breeder_org": "James S. Reed (미국 캘리포니아, 1948)",
+      "cultivation_countries": ["미국", "뉴질랜드", "호주"], "developed_year": 1948,
+      "appearance_color": "소프트볼처럼 둥글고 굵으며 익어도 초록색을 유지하는 두꺼운 껍질", "avg_weight_g": 380, "brix_min": null, "brix_max": null,
+      "acidity_note": "하스보다 더 깊고 진한 견과류 고소함", "aroma_note": "고소한 버터·마카다미아 뉘앙스", "texture_note": "매우 꾸덕하고 크리미하며 갈변이 느림",
+      "ripening_required": true, "storage_guide": "색이 변하지 않으므로 손으로 살짝 눌러 탄력으로 후숙 판단",
+      "diff_from_common": "하스의 2배 가까이 크고 둥글며 '아보카도의 왕'으로 불려 여름~가을 국내 프리미엄 몰에 소량 수입됩니다.",
+      "aliases": ["리드 아보카도", "자이언트 아보카도"],
+      "seasons": [
+        { "country_code": "US", "season_type": "harvest", "start_month": 6, "end_month": 9, "peak_months": [7, 8] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 7, "end_month": 11, "peak_months": [8, 9] }
+      ],
+      "search_keyword": "리드 아보카도",
+      "en_wiki": "Reed avocado", "commons_query": "Reed avocado"
+    },
+    {
+      "slug": "fuerte-avocado", "category_slug": "avocado", "official_cultivar_name": "Fuerte",
+      "name_ko": "푸에르테 아보카도", "name_en": "Fuerte Avocado",
+      "developer_country": "멕시코", "breeder_org": "멕시코 푸에블라 아틀릭스코 선발 (1911)",
+      "cultivation_countries": ["멕시코", "페루", "칠레", "스페인"], "developed_year": 1911,
+      "appearance_color": "배 모양의 매끈한 짙은 녹색 껍질(후숙 시에도 녹색 유지)", "avg_weight_g": 280, "brix_min": null, "brix_max": null,
+      "acidity_note": "하스보다 산뜻하고 담백한 고소함", "aroma_note": "은은한 헤이즐넛 향", "texture_note": "부드럽고 크리미함",
+      "ripening_required": true, "storage_guide": "실온에서 부드러워질 때까지 후숙",
+      "diff_from_common": "하스 이전 세계 1위였던 클래식 그린스킨 아보카도로, 국내 수입 아보카도 중 겨울·봄철에 간간이 유통됩니다.",
+      "aliases": ["푸에르테 아보카도", "그린 아보카도"],
+      "seasons": [
+        { "country_code": "PE", "season_type": "harvest", "start_month": 3, "end_month": 6, "peak_months": [4, 5] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 7, "peak_months": [5] }
+      ],
+      "search_keyword": "푸에르테 아보카도",
+      "en_wiki": "Fuerte avocado", "commons_query": "Fuerte avocado"
+    },
+
+    {
+      "slug": "white-dragonfruit", "category_slug": "dragonfruit", "official_cultivar_name": "Selenicereus undatus",
+      "name_ko": "백육 용과 (화이트 드래곤프루트)", "name_en": "White-Fleshed Dragon Fruit",
+      "developer_country": "멕시코", "breeder_org": "중남미 원산 · 베트남/제주 주산",
+      "cultivation_countries": ["베트남", "대한민국", "대만"],
+      "appearance_color": "화려한 붉은 껍질 속 검은 씨가 박힌 순백색 과육", "avg_weight_g": 420, "brix_min": 11.0, "brix_max": 14.0,
+      "acidity_note": "산미가 적고 가볍고 시원한 단맛", "aroma_note": "은은하고 깔끔한 열대 향", "texture_note": "키위처럼 아삭·부드럽고 검은 씨가 톡톡 씹힘",
+      "ripening_required": false, "storage_guide": "신문지·비닐에 싸서 냉장 보관 후 차갑게 섭취",
+      "diff_from_common": "국내 마트·제주 농가에서 가장 흔히 볼 수 있는 흰 과육 용과입니다.",
+      "aliases": ["백용과", "화이트 용과", "드래곤프루트"],
+      "seasons": [
+        { "country_code": "VN", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [6, 7, 8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [7, 8, 9, 10], "notes": "연중 베트남산 + 7~11월 제주 국산" }
+      ],
+      "search_keyword": "백육 용과",
+      "en_wiki": "Selenicereus undatus", "commons_query": "White dragon fruit cross section"
+    },
+    {
+      "slug": "red-dragonfruit", "category_slug": "dragonfruit", "official_cultivar_name": "Selenicereus costaricensis",
+      "name_ko": "적육 용과 (레드 드래곤프루트)", "name_en": "Red-Fleshed Dragon Fruit",
+      "developer_country": "코스타리카", "breeder_org": "중남미 원산 · 베트남/제주 재배",
+      "cultivation_countries": ["베트남", "대한민국", "대만"],
+      "appearance_color": "붉은 껍질 속 강렬한 자홍·마젠타색 과육", "avg_weight_g": 400, "brix_min": 13.0, "brix_max": 16.0,
+      "acidity_note": "백육 용과보다 당도와 풍미가 한층 진함", "aroma_note": "은은한 베리 뉘앙스의 달콤한 향", "texture_note": "부드럽고 수분감이 풍부함",
+      "ripening_required": false, "storage_guide": "냉장 보관(과즙 착색 주의)",
+      "diff_from_common": "베타시아닌 색소가 풍부해 속까지 강렬한 붉은빛을 띠며 백용과보다 당도가 높습니다.",
+      "aliases": ["레드용과", "적용과", "빨간 용과"],
+      "seasons": [
+        { "country_code": "VN", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [7, 8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [7, 8, 9, 10] }
+      ],
+      "search_keyword": "레드 용과",
+      "en_wiki": "Selenicereus costaricensis", "commons_query": "Red dragon fruit cross section"
+    },
+    {
+      "slug": "yellow-dragonfruit", "category_slug": "dragonfruit", "official_cultivar_name": "Selenicereus megalanthus",
+      "name_ko": "옐로우 용과 (황금용과)", "name_en": "Yellow Dragon Fruit (Kirin Fruit)",
+      "developer_country": "콜롬비아", "breeder_org": "남미 안데스 원산 · 에콰도르/콜롬비아 주산",
+      "cultivation_countries": ["에콰도르", "콜롬비아"],
+      "appearance_color": "노란색 껍질과 투명한 반투명 백색 과육, 약간 큰 검은 씨", "avg_weight_g": 320, "brix_min": 17.0, "brix_max": 22.0,
+      "acidity_note": "일반 용과의 밍밍함과 차원이 다른 꿀처럼 농축된 단맛", "aroma_note": "화사한 꿀·열대과일 향", "texture_note": "젤리처럼 탱글하고 아삭한 식감",
+      "ripening_required": false, "storage_guide": "냉장 보관 후 차갑게 섭취",
+      "diff_from_common": "'용과계의 에르메스'로 불리며 18~20°Bx를 넘나드는 압도적 당도로 국내 온라인몰·백화점에서 폭발적 인기를 끄는 에콰도르·콜롬비아산 품종입니다.",
+      "aliases": ["옐로우 용과", "황금용과", "에콰도르 용과", "기린과일"],
+      "seasons": [
+        { "country_code": "EC", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [2, 3, 4, 11, 12] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [2, 3, 4, 11, 12] }
+      ],
+      "search_keyword": "옐로우 용과",
+      "en_wiki": "Selenicereus megalanthus", "commons_query": "Yellow pitaya dragon fruit"
+    },
+
+    {
+      "slug": "fresh-lychee", "category_slug": "lychee", "official_cultivar_name": "Litchi chinensis (옥하포·비자소)",
+      "name_ko": "생 리치 (비자소·옥하포)", "name_en": "Fresh Lychee",
+      "developer_country": "중국", "breeder_org": "중국 남부 원산 · 대만/태국/중국 주산",
+      "cultivation_countries": ["대만", "태국", "중국", "베트남"],
+      "appearance_color": "울퉁불퉁한 붉은 껍질 속 반투명한 유백색 탱글한 과육", "avg_weight_g": 22, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "산미가 깔끔하고 장미향이 감도는 달콤함", "aroma_note": "우아한 장미·머스캣 꽃향기", "texture_note": "포도처럼 탱글탱글하고 즙이 터짐",
+      "ripening_required": false, "storage_guide": "껍질이 마르기 쉬우므로 젖은 키친타월과 밀폐 냉장 보관",
+      "diff_from_common": "뷔페 냉동 리치와 차원이 다른 향과 과즙을 지닌 생리치로, 5~7월 대만·태국·중국산이 국내에 한정 항공 수입됩니다.",
+      "aliases": ["생리치", "옥하포 리치", "대만 생리치"],
+      "seasons": [
+        { "country_code": "TW", "season_type": "harvest", "start_month": 5, "end_month": 7, "peak_months": [6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 7, "peak_months": [6] }
+      ],
+      "search_keyword": "생리치",
+      "en_wiki": "Lychee", "ko_wiki": "리치 (식물)"
+    },
+    {
+      "slug": "rongrien-rambutan", "category_slug": "rambutan", "official_cultivar_name": "Rongrien (롱리엔)",
+      "name_ko": "롱리엔 람부탄", "name_en": "Rongrien Rambutan",
+      "developer_country": "태국", "breeder_org": "태국 수랏타니 대표 프리미엄 품종",
+      "cultivation_countries": ["태국", "베트남", "말레이시아"],
+      "appearance_color": "끝이 초록빛인 부드러운 붉은 털 껍질과 뽀얀 반투명 과육", "avg_weight_g": 35, "brix_min": 17.0, "brix_max": 20.0,
+      "acidity_note": "리치보다 산뜻하고 깔끔한 달콤함", "aroma_note": "은은하고 청량한 열대 과일 향", "texture_note": "아삭하고 탱글하며 씨와 과육 분리가 잘됨",
+      "ripening_required": false, "storage_guide": "밀폐 용기에 냉장 보관 후 빠른 섭취",
+      "diff_from_common": "국내 마트·온라인몰에서 생과·냉동으로 수입되는 태국 최고급 람부탄 품종(롱리엔)입니다.",
+      "aliases": ["람부탄", "생람부탄", "롱리엔 람부탄"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 5, "end_month": 9, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 5, "end_month": 9, "peak_months": [6, 7] }
+      ],
+      "search_keyword": "생 람부탄",
+      "en_wiki": "Rambutan", "ko_wiki": "람부탄"
+    },
+    {
+      "slug": "purple-mangosteen", "category_slug": "mangosteen", "official_cultivar_name": "Garcinia mangostana",
+      "name_ko": "생 망고스틴", "name_en": "Purple Mangosteen",
+      "developer_country": "말레이시아", "breeder_org": "동남아시아 순다 열도 원산 · 태국/인도네시아 주산",
+      "cultivation_countries": ["태국", "인도네시아", "베트남"],
+      "appearance_color": "짙은 검보라색 두꺼운 껍질 속 마늘쪽 모양의 순백색 과육", "avg_weight_g": 85, "brix_min": 16.0, "brix_max": 19.0,
+      "acidity_note": "달콤함과 청량한 산미의 완벽한 밸런스", "aroma_note": "복숭아·리치·시트러스가 어우러진 매혹적인 향", "texture_note": "입안에서 사르르 녹는 부드럽고 촉촉한 과육",
+      "ripening_required": false, "storage_guide": "껍질이 딱딱해지기 전에 냉장 보관 후 신속히 섭취",
+      "diff_from_common": "'과일의 여왕'으로 불리며 봄~여름(4~8월) 태국산 생과가 국내 대형마트·마켓컬리에 대량 수입됩니다.",
+      "aliases": ["망고스틴", "생망고스틴"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 4, "end_month": 8, "peak_months": [5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 4, "end_month": 9, "peak_months": [5, 6, 7] }
+      ],
+      "search_keyword": "생 망고스틴",
+      "en_wiki": "Mangosteen", "ko_wiki": "망고스틴"
+    },
+    {
+      "slug": "monthong-durian", "category_slug": "durian", "official_cultivar_name": "Monthong (D159)",
+      "name_ko": "몬통 두리안 (태국)", "name_en": "Monthong Durian",
+      "developer_country": "태국", "breeder_org": "태국 대표 상업 품종 ('황금 베개')",
+      "cultivation_countries": ["태국", "베트남"],
+      "appearance_color": "뾰족한 가시 껍질 속 크고 두툼한 연노랑 크림 과육", "avg_weight_g": 3000, "brix_min": 25.0, "brix_max": 32.0,
+      "acidity_note": "산미 없이 커스터드처럼 달콤하고 진함", "aroma_note": "타 품종 대비 향이 비교적 온화해 입문자 친화적", "texture_note": "겉은 살짝 탄력 있고 속은 크리미한 치즈·커스터드 식감",
+      "ripening_required": true, "storage_guide": "손질 과육은 밀폐 용기 냉장(2~3일) 또는 냉동 보관",
+      "diff_from_common": "국내 마트·온라인몰에 수입되는 생·냉동 두리안의 대부분을 차지하는 태국 대표 품종입니다.",
+      "aliases": ["몬통", "태국 두리안", "생두리안"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 4, "end_month": 8, "peak_months": [5, 6] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 7] }
+      ],
+      "search_keyword": "몬통 두리안",
+      "en_wiki": "Durian", "ko_wiki": "두리안"
+    },
+    {
+      "slug": "musang-king-durian", "category_slug": "durian", "official_cultivar_name": "Musang King (D197)",
+      "name_ko": "무상킹 두리안 (말레이시아)", "name_en": "Musang King (D197) Durian",
+      "developer_country": "말레이시아", "breeder_org": "말레이시아 클란탄주 구아 무상 기원 (등록번호 D197)",
+      "cultivation_countries": ["말레이시아"], "developed_year": 1993,
+      "appearance_color": "밑면 별 모양 무늬와 강렬한 샛노란 황금빛 과육", "avg_weight_g": 2200, "brix_min": 30.0, "brix_max": 38.0,
+      "acidity_note": "극강의 단맛 끝에 고급스러운 쌉싸름한 여운(달콤쌉쌀)", "aroma_note": "매우 짙고 농후한 최고급 두리안 향", "texture_note": "버터·아이스크림처럼 쫀득하고 진하며 씨가 납작함",
+      "ripening_required": false, "storage_guide": "자연 낙과 완숙 수확 특성상 냉동·냉장 밀폐 보관",
+      "diff_from_common": "두리안계의 최상위 프리미엄 품종으로 국내 전문 온라인몰·백화점 팝업에서 고가에 유통됩니다.",
+      "aliases": ["무상킹", "D197", "묘산왕", "말레이시아 두리안"],
+      "seasons": [
+        { "country_code": "MY", "season_type": "harvest", "start_month": 6, "end_month": 8, "peak_months": [6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [6, 7, 8] }
+      ],
+      "search_keyword": "무상킹 두리안",
+      "en_wiki": "Musang King", "commons_query": "Musang King durian"
+    },
+    {
+      "slug": "purple-passionfruit", "category_slug": "passionfruit", "official_cultivar_name": "Passiflora edulis f. edulis",
+      "name_ko": "퍼플 패션프루트 (백향과)", "name_en": "Purple Passion Fruit",
+      "developer_country": "브라질", "breeder_org": "남미 원산 · 대한민국 제주/전남/경남 재배 + 베트남 수입",
+      "cultivation_countries": ["대한민국", "베트남", "대만", "호주"],
+      "appearance_color": "자주빛 매끈한 껍질(후숙 시 쭈글쭈글해짐)과 주황빛 젤리 씨 과육", "avg_weight_g": 75, "brix_min": 15.0, "brix_max": 18.0,
+      "acidity_note": "강렬하고 짜릿한 새콤달콤함", "aroma_note": "'백 가지 향기(백향과)'라는 별명처럼 폭발적인 열대 꽃·과실 향", "texture_note": "말캉한 과즙 젤리와 오독오독 씹히는 검은 씨",
+      "ripening_required": true, "storage_guide": "실온에서 껍질이 약간 쭈글쭈글해질 때까지 후숙하면 신맛이 줄고 단맛이 극대화됨",
+      "diff_from_common": "제주·담양·밀양 등 국내 하우스 재배가 크게 늘어 7~10월 국산 생과로도 쉽게 구할 수 있는 백향과입니다.",
+      "aliases": ["백향과", "패션프루트", "패션후르츠", "제주 백향과"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 7, "end_month": 11, "peak_months": [8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [8, 9, 10] }
+      ],
+      "search_keyword": "생 백향과",
+      "en_wiki": "Passiflora edulis", "ko_wiki": "패션프루트", "commons_query": "Passion fruit halved white background"
+    },
+    {
+      "slug": "pink-guava", "category_slug": "guava", "official_cultivar_name": "Psidium guajava (Pink)",
+      "name_ko": "핑크 구아바", "name_en": "Pink Guava",
+      "developer_country": "멕시코", "breeder_org": "중남미 원산 · 국내(경남 의령·제주) 소량 재배 및 수입",
+      "cultivation_countries": ["대한민국", "대만", "태국", "멕시코"],
+      "appearance_color": "연두·노란 껍질 속 선명한 연어·분홍빛 과육", "avg_weight_g": 180, "brix_min": 10.0, "brix_max": 13.0,
+      "acidity_note": "부드러운 단맛과 은은한 열대 산미", "aroma_note": "딸기·배·열대꽃이 섞인 매우 진한 구아바 향", "texture_note": "후숙 시 부드럽고 안쪽의 단단한 씨를 함께 먹거나 걸러 섭취",
+      "ripening_required": true, "storage_guide": "실온에서 노란빛이 돌고 향이 강해질 때 냉장 보관",
+      "diff_from_common": "경남 의령·제주 등에서 국산 생구아바가 가을~겨울 출하되며 비타민C와 리코펜이 매우 풍부합니다.",
+      "aliases": ["핑크 구아바", "생구아바", "의령 구아바"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 9, "end_month": 12, "peak_months": [10, 11] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 12, "peak_months": [10, 11] }
+      ],
+      "search_keyword": "생 구아바",
+      "en_wiki": "Guava", "ko_wiki": "구아바", "commons_query": "Pink guava halved"
+    },
+    {
+      "slug": "red-lady-solo-papaya", "category_slug": "papaya", "official_cultivar_name": "Red Lady / Solo Papaya",
+      "name_ko": "레드레이디 완숙 파파야", "name_en": "Red Lady (Solo) Papaya",
+      "developer_country": "대만", "breeder_org": "대만 Known-You Seed 육성 · 국내(제주·안성·포천) 재배 + 수입",
+      "cultivation_countries": ["대만", "태국", "필리핀", "대한민국"],
+      "appearance_color": "노란·주황빛 과피와 선명한 다홍·주황색 과육, 중앙의 검은 씨", "avg_weight_g": 1000, "brix_min": 11.0, "brix_max": 14.0,
+      "acidity_note": "산미 없이 부드럽고 은은한 열대 멜론풍 단맛", "aroma_note": "부드러운 열대 파파야 향(라임즙과 궁합 탁월)", "texture_note": "버터·홍시처럼 부드럽고 촉촉함",
+      "ripening_required": true, "storage_guide": "껍질이 70% 이상 노랗게 물들 때까지 실온 후숙 후 냉장",
+      "diff_from_common": "국내에서도 다문화 수요와 아열대 하우스 확대로 국산 완숙·그린 파파야가 사계절 유통됩니다.",
+      "aliases": ["완숙 파파야", "레드레이디 파파야", "솔로 파파야"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 6, "end_month": 11, "peak_months": [8, 9, 10] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [7, 8, 9, 10] }
+      ],
+      "search_keyword": "완숙 파파야",
+      "en_wiki": "Papaya", "ko_wiki": "파파야", "commons_query": "Papaya halved white background"
+    },
+    {
+      "slug": "green-papaya", "category_slug": "papaya", "official_cultivar_name": "Carica papaya (Unripe Green)",
+      "name_ko": "그린 파파야 (청파파야)", "name_en": "Green Papaya",
+      "developer_country": "태국", "breeder_org": "열대 아메리카 원산 · 태국/국내 하우스 재배",
+      "cultivation_countries": ["대한민국", "태국", "베트남"],
+      "appearance_color": "선명한 초록 껍질과 아삭한 순백색 미숙 과육", "avg_weight_g": 900, "brix_min": null, "brix_max": null,
+      "acidity_note": "단맛이 거의 없고 무·콜라비처럼 깔끔하고 담백함", "aroma_note": "은은한 풋과일 향", "texture_note": "매우 아삭아삭해 태국 솜땀·샐러드용으로 인기",
+      "ripening_required": false, "storage_guide": "신문지에 싸서 냉장 보관",
+      "diff_from_common": "국내 마켓컬리·산지 직송에서 태국 솜땀 샐러드용 국산 생 청파파야로 활발히 거래됩니다.",
+      "aliases": ["그린파파야", "청파파야", "솜땀 파파야"],
+      "seasons": [
+        { "country_code": "KR", "season_type": "harvest", "start_month": 5, "end_month": 11, "peak_months": [7, 8, 9] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [7, 8, 9] }
+      ],
+      "search_keyword": "그린 파파야",
+      "use_wiki_image": false, "commons_query": "Green papaya fruit",
+      "evidence": [{ "url": "https://www.nongsaro.go.kr", "source_code": "nihhs_rda", "quote": "국내 아열대 하우스 재배 및 솜땀용 유통 청파파야" }]
+    },
+    {
+      "slug": "nam-hom-young-coconut", "category_slug": "coconut", "official_cultivar_name": "Nam Hom (Aromatic Green Coconut)",
+      "name_ko": "남홈 영코코넛 (태국 생코코넛)", "name_en": "Nam Hom Young Coconut",
+      "developer_country": "태국", "breeder_org": "태국 담넌사두억·반패오 특산 향기 코코넛",
+      "cultivation_countries": ["태국", "베트남"],
+      "appearance_color": "다이아몬드 모양으로 깎인 흰 섬유질 속 맑은 과즙과 젤리 같은 흰 과육", "avg_weight_g": 950, "brix_min": 6.5, "brix_max": 8.5,
+      "acidity_note": "갈증을 해소하는 깔끔하고 순한 천연 단맛", "aroma_note": "판단 잎처럼 고소하고 향긋한 천연 코코넛 향", "texture_note": "시원한 천연 코코넛워터와 숟가락으로 떠먹는 부드러운 젤리 과육",
+      "ripening_required": false, "storage_guide": "반드시 2~4°C 냉장 보관 후 차갑게 개봉해 섭취",
+      "diff_from_common": "국내 대형마트·코스트코·온라인몰에서 이지오픈(고리형) 생코코넛으로 인기리에 수입되는 태국 최고급 품종입니다.",
+      "aliases": ["영코코넛", "생코코넛", "태국 코코넛", "남홈 코코넛"],
+      "seasons": [
+        { "country_code": "TH", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [4, 5, 6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [6, 7, 8] }
+      ],
+      "search_keyword": "생 영코코넛",
+      "en_wiki": "Coconut", "commons_query": "Young coconut drink"
+    },
+    {
+      "slug": "starfruit-carambola", "category_slug": "starfruit", "official_cultivar_name": "Averrhoa carambola",
+      "name_ko": "스타프루트 (카람볼라)", "name_en": "Starfruit (Carambola)",
+      "developer_country": "말레이시아", "breeder_org": "동남아시아 원산 · 대만/말레이시아 주산",
+      "cultivation_countries": ["대만", "말레이시아", "태국", "대한민국"],
+      "appearance_color": "다섯 모서리가 돋보이는 황금빛 반투명 열매(가로 단면 별 모양)", "avg_weight_g": 150, "brix_min": 8.0, "brix_max": 11.0,
+      "acidity_note": "풋사과와 청포도를 섞어 놓은 듯한 가볍고 상큼한 맛", "aroma_note": "산뜻하고 가벼운 열대 과실 향", "texture_note": "껍질째 얇게 썰어 먹는 매우 아삭하고 수분감 많은 식감",
+      "ripening_required": true, "storage_guide": "초록빛이면 실온에서 노랗게 후숙 후 냉장 보관(신장 질환자 섭취 주의)",
+      "diff_from_common": "가로로 자르면 완벽한 별 모양이 나와 디저트·파인다이닝·이색 과일 전문몰에서 국내 유통되는 열대과일입니다.",
+      "aliases": ["스타프루트", "카람볼라", "별과일"],
+      "seasons": [
+        { "country_code": "TW", "season_type": "harvest", "start_month": 9, "end_month": 3, "peak_months": [10, 11, 12] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 9, "end_month": 4, "peak_months": [11, 12] }
+      ],
+      "search_keyword": "스타프루트",
+      "en_wiki": "Carambola", "ko_wiki": "카람볼라"
+    },
+    {
+      "slug": "fresh-jackfruit", "category_slug": "jackfruit", "official_cultivar_name": "Artocarpus heterophyllus",
+      "name_ko": "잭프루트 (바라밀)", "name_en": "Jackfruit",
+      "developer_country": "인도", "breeder_org": "남인도 원산 · 태국/베트남/말레이시아 주산",
+      "cultivation_countries": ["태국", "베트남", "말레이시아", "인도"],
+      "appearance_color": "거대한 초록빛 돌기 껍질 속 선명한 황금색 쫄깃한 과육(벌브)", "avg_weight_g": 8000, "brix_min": 20.0, "brix_max": 26.0,
+      "acidity_note": "파인애플·바나나·망고를 합쳐 놓은 듯한 진한 열대 단맛", "aroma_note": "두리안과 달리 달콤한 껌·열대과일 향", "texture_note": "쫄깃하고 결이 살아있는 탄력 있는 과육",
+      "ripening_required": false, "storage_guide": "손질된 노란 과육은 밀폐 용기에 냉장 3~5일 보관",
+      "diff_from_common": "나무에서 열리는 세계 최대 열매로 국내 아시안 마트와 온라인몰에서 손질 생과육·냉동 과육으로 유통됩니다.",
+      "aliases": ["잭프루트", "바라밀"],
+      "seasons": [
+        { "country_code": "VN", "season_type": "harvest", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 7] },
+        { "country_code": "KR", "season_type": "korea_retail_sale", "start_month": 1, "end_month": 12, "peak_months": [5, 6, 7, 8] }
+      ],
+      "search_keyword": "생 잭프루트",
+      "en_wiki": "Jackfruit", "ko_wiki": "잭프루트"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "curated_count": 9,
+  "cleared_count": 15,
+  "cleared": [
+    "banane-green-fig",
+    "cantaloupe-melon",
+    "cheongdo-bansi-persimmon",
+    "cheonhong-nectarine",
+    "earls-musk-melon",
+    "eureka-lemon",
+    "green-papaya",
+    "nam-hom-young-coconut",
+    "namgo-maesil",
+    "persian-lime",
+    "queen-mini-pineapple",
+    "sambok-honey-watermelon",
+    "shine-muscat",
+    "tsugaru-apple",
+    "wonderful-pomegranate"
+  ],
+  "curated": {
+    "cheongil-mulberry": {
+      "public_path": "/images/varieties/cheongil-mulberry.jpg",
+      "file": "File:Morus alba (white mulberry), fruit (SaatPilot).jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Morus_alba_(white_mulberry),_fruit_(SaatPilot).jpg",
+      "author": "Steffen Bauer (www.saatpilot.de)",
+      "license": "CC BY 4.0",
+      "score": 118.5,
+      "candidates_evaluated": 6
+    },
+    "pomelo-citrus": {
+      "public_path": "/images/varieties/pomelo-citrus.jpg",
+      "file": "File:Pomelo fruit.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "score": 118.5,
+      "candidates_evaluated": 6
+    },
+    "md2-gold-pineapple": {
+      "public_path": "/images/varieties/md2-gold-pineapple.jpg",
+      "file": "File:Owoce Ananas.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Owoce_Ananas.jpg",
+      "author": "Agnieszka Kwiecień, Nova",
+      "license": "GFDL",
+      "score": 88.0,
+      "candidates_evaluated": 1
+    },
+    "white-dragonfruit": {
+      "public_path": "/images/varieties/white-dragonfruit.jpg",
+      "file": "File:Hylocereus undatus red pitahaya.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Hylocereus_undatus_red_pitahaya.jpg",
+      "author": "T.Voekler",
+      "license": "CC BY-SA 3.0",
+      "score": 102.5,
+      "candidates_evaluated": 1
+    },
+    "red-dragonfruit": {
+      "public_path": "/images/varieties/red-dragonfruit.jpg",
+      "file": "File:A half cut Pitaya (Red dragon fruit) in West Bengal, India.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:A_half_cut_Pitaya_(Red_dragon_fruit)_in_West_Bengal,_India.jpg",
+      "author": "Billjones94",
+      "license": "CC BY-SA 4.0",
+      "score": 92.5,
+      "candidates_evaluated": 1
+    },
+    "red-lady-solo-papaya": {
+      "public_path": "/images/varieties/red-lady-solo-papaya.jpg",
+      "file": "File:Papaya - longitudinal section.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Papaya_-_longitudinal_section.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "score": 130.5,
+      "candidates_evaluated": 6
+    },
+    "irwin-apple-mango": {
+      "public_path": "/images/varieties/irwin-apple-mango.jpg",
+      "file": "File:Liat Portal for Foodie Disorder - Fresh mango halves scored and plated.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fresh_mango_halves_scored_and_plated.jpg",
+      "author": "HaJunkiyada",
+      "license": "CC BY-SA 4.0",
+      "score": 84.5,
+      "candidates_evaluated": 1
+    },
+    "bokjo-jujube": {
+      "public_path": "/images/varieties/bokjo-jujube.jpg",
+      "file": "File:Jujubes Taiyuan.JPG",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Jujubes_Taiyuan.JPG",
+      "author": "IceUnshattered",
+      "license": "CC BY-SA 4.0",
+      "score": 101.0,
+      "candidates_evaluated": 2
+    },
+    "rainier-cherry": {
+      "public_path": "/images/varieties/rainier-cherry.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Gee_Whiz_Rainier_Cherry_(19613791175).jpg",
+      "author": "Willis Lam",
+      "license": "CC BY-SA 2.0",
+      "file": "File:Gee Whiz Rainier Cherry (19613791175).jpg",
+      "score": 112.0,
+      "candidates_evaluated": 5
+    }
+  }
+}

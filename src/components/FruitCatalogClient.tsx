@@ -20,10 +20,12 @@ interface Props {
   initialCategory?: string;
 }
 
+const PAGE_SIZE = 36;
+
 const SORT_LABELS: Record<SortKey, { label: string; note: string }> = {
   popular: {
     label: "인기순 (외부 월간 검색량)",
-    note: "네이버 검색광고 API PC+모바일 월간 검색수 합산 기준이며, 검색량 미확인 품종은 하단에 정렬됩니다.",
+    note: "네이버 검색광고 API PC+모바일 월간 검색수 합산 기준이며, 검색량 미확인 품종은 실물 사진·제철 우선으로 정렬됩니다.",
   },
   surging: {
     label: "검색 관심도 급상승순",
@@ -62,8 +64,11 @@ export function FruitCatalogClient({
 }: Props) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [seasonFilter, setSeasonFilter] = useState<"all" | "in_season">("all");
+  const [onlyPhoto, setOnlyPhoto] = useState(false);
+  const [onlyPriced, setOnlyPriced] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("popular");
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const hasAnySearchVolume = useMemo(
     () =>
@@ -85,6 +90,12 @@ export function FruitCatalogClient({
       if (seasonFilter === "in_season" && !v.is_in_korea_season_now) {
         return false;
       }
+      if (onlyPhoto && !v.hero_image_path) {
+        return false;
+      }
+      if (onlyPriced && v.active_offer_count === 0) {
+        return false;
+      }
       if (!q) return true;
       const haystack = [
         v.name_ko,
@@ -92,6 +103,7 @@ export function FruitCatalogClient({
         v.official_cultivar_name ?? "",
         v.breeder_org ?? "",
         v.developer_country ?? "",
+        v.category?.name_ko ?? "",
         ...v.aliases.map((a) => a.alias_name),
         ...v.search_keywords.map((k) => k.keyword),
       ]
@@ -113,6 +125,12 @@ export function FruitCatalogClient({
               ? (b.latest_search_volume.total_monthly_volume ?? -1)
               : -1;
           if (bv !== av) return bv - av;
+          if ((a.active_offer_count > 0) !== (b.active_offer_count > 0)) {
+            return a.active_offer_count > 0 ? -1 : 1;
+          }
+          if (Boolean(a.hero_image_path) !== Boolean(b.hero_image_path)) {
+            return a.hero_image_path ? -1 : 1;
+          }
           if (a.is_in_korea_season_now !== b.is_in_korea_season_now) {
             return a.is_in_korea_season_now ? -1 : 1;
           }
@@ -155,7 +173,10 @@ export function FruitCatalogClient({
       }
     });
     return list;
-  }, [varieties, selectedCategory, seasonFilter, sortKey, query]);
+  }, [varieties, selectedCategory, seasonFilter, onlyPhoto, onlyPriced, sortKey, query]);
+
+  const displayed = filteredAndSorted.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredAndSorted.length;
 
   return (
     <div>
@@ -163,28 +184,40 @@ export function FruitCatalogClient({
         <input
           type="search"
           className="input-field"
-          placeholder="품종명, 영문명, 공식 코드(ZES008, Scilate, 감평), 별칭 검색..."
+          placeholder="과일 종류, 품종명, 영문명, 공식 코드, 별칭 검색..."
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setVisibleCount(PAGE_SIZE);
+          }}
         />
         <select
           className="select-field"
           aria-label="과일 종류 선택"
           value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
+          onChange={(e) => {
+            setSelectedCategory(e.target.value);
+            setVisibleCount(PAGE_SIZE);
+          }}
         >
-          <option value="all">모든 과일 종류</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.slug}>
-              {c.name_ko}
-            </option>
-          ))}
+          <option value="all">모든 과일 종류 ({categories.length}종)</option>
+          {categories.map((c) => {
+            const cnt = varieties.filter((v) => v.category_id === c.id).length;
+            return (
+              <option key={c.id} value={c.slug}>
+                {c.name_ko} ({cnt})
+              </option>
+            );
+          })}
         </select>
         <select
           className="select-field"
           aria-label="판매 시즌 필터"
           value={seasonFilter}
-          onChange={(e) => setSeasonFilter(e.target.value as "all" | "in_season")}
+          onChange={(e) => {
+            setSeasonFilter(e.target.value as "all" | "in_season");
+            setVisibleCount(PAGE_SIZE);
+          }}
         >
           <option value="all">전체 시즌</option>
           <option value="in_season">이번 달 국내 판매 시즌만</option>
@@ -210,30 +243,76 @@ export function FruitCatalogClient({
           alignItems: "center",
           gap: 12,
           flexWrap: "wrap",
-          margin: "0 0 18px",
+          margin: "0 0 16px",
           fontSize: 13,
           color: "var(--ink-muted)",
         }}
       >
-        <span>
-          총 <strong style={{ color: "var(--ink-primary)" }}>{filteredAndSorted.length}개</strong> 품종 표시 중
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <span>
+            총 <strong style={{ color: "var(--ink-primary)" }}>{filteredAndSorted.length}개</strong> 품종
+            {filteredAndSorted.length > displayed.length ? ` 중 ${displayed.length}개 표시` : " 표시 중"}
+          </span>
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 5, cursor: "pointer" }}>
+            <input
+              type="checkbox"
+              checked={onlyPhoto}
+              onChange={(e) => {
+                setOnlyPhoto(e.target.checked);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            />
+            실물 사진 확보 품종만
+          </label>
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 5, cursor: "pointer" }}>
+            <input
+              type="checkbox"
+              checked={onlyPriced}
+              onChange={(e) => {
+                setOnlyPriced(e.target.checked);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            />
+            현재 판매가 확인 품종만
+          </label>
+        </div>
         <span>
           {SORT_LABELS[sortKey].note}
           {(sortKey === "popular" || sortKey === "surging") && !hasAnySearchVolume
-            ? " (현재 네이버 검색광고 API 키 연동 전으로 제철·등록순 보조 표시 중)"
+            ? " (현재 네이버 검색광고 API 키 연동 전)"
             : ""}
         </span>
       </div>
 
-      {filteredAndSorted.length === 0 ? (
+      {displayed.length === 0 ? (
         <div className="empty-box">조건에 맞는 품종이 없습니다. 검색어나 필터를 조정해 보세요.</div>
       ) : (
-        <div className="card-grid">
-          {filteredAndSorted.map((v) => (
-            <VarietyCard key={v.id} variety={v} />
-          ))}
-        </div>
+        <>
+          <div className="card-grid">
+            {displayed.map((v) => (
+              <VarietyCard key={v.id} variety={v} />
+            ))}
+          </div>
+
+          {hasMore && (
+            <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 28 }}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+              >
+                품종 더 보기 ({filteredAndSorted.length - displayed.length}개 남음)
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setVisibleCount(filteredAndSorted.length)}
+              >
+                전체 {filteredAndSorted.length}개 모두 보기
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

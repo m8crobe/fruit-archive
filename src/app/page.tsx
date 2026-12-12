@@ -98,6 +98,7 @@ export default async function HomePage() {
               <FruitVisual
                 slug={heroSpotlight.slug}
                 nameKo={heroSpotlight.name_ko}
+                categorySlug={heroSpotlight.category?.slug}
                 heroImagePath={heroSpotlight.hero_image_path}
                 isAiGenerated={heroSpotlight.hero_image_is_ai_generated}
                 height={240}

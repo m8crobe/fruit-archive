@@ -1,0 +1,196 @@
+{
+  "wave": "20261212050100_wave1_pome_stone",
+  "categories_count": 7,
+  "brands_count": 2,
+  "varieties_count": 48,
+  "en_wiki_verified": 15,
+  "ko_wiki_verified": 8,
+  "verified_images_count": 20,
+  "verified_images_ratio_pct": 41.7,
+  "avg_candidates_per_photo": 5.0,
+  "image_failures": [],
+  "missing_sources": [],
+  "migration_file": "migrations\\20261212050100_wave1_pome_stone.sql",
+  "verified_images": {
+    "fuji-apple": {
+      "public_path": "/images/varieties/fuji-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fuji_apple.jpg",
+      "author": "Scott Bauer, USDA ARS",
+      "license": "Public domain",
+      "file": "File:Fuji apple.jpg",
+      "score": 106.5,
+      "candidates_evaluated": 4
+    },
+    "sinano-gold-apple": {
+      "public_path": "/images/varieties/sinano-gold-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Shinano_Gold.JPG",
+      "author": "Sakurai Midori",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Shinano Gold.JPG",
+      "score": 112.0,
+      "candidates_evaluated": 4
+    },
+    "tsugaru-apple": {
+      "public_path": "/images/varieties/tsugaru-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Tsugaru_Mountains.jpg",
+      "author": "おにく",
+      "license": "CC0",
+      "file": "File:Tsugaru Mountains.jpg",
+      "score": 102.0,
+      "candidates_evaluated": 4
+    },
+    "jonathan-hongok-apple": {
+      "public_path": "/images/varieties/jonathan-hongok-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "author": "Abhijit Tembhekar from Mumbai, India",
+      "license": "CC BY 2.0",
+      "file": "File:Red Apple.jpg",
+      "score": 120.5,
+      "candidates_evaluated": 4
+    },
+    "cripps-pink-apple": {
+      "public_path": "/images/varieties/cripps-pink-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg",
+      "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
+      "license": "GFDL 1.2",
+      "file": "File:Pink lady and cross section.jpg",
+      "score": 161.0,
+      "candidates_evaluated": 7
+    },
+    "jazz-scifresh-apple": {
+      "public_path": "/images/varieties/jazz-scifresh-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Scifresh_(Apple).jpg",
+      "author": "Augustus Binu : flickr",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Scifresh (Apple).jpg",
+      "score": 116.5,
+      "candidates_evaluated": 7
+    },
+    "honeycrisp-apple": {
+      "public_path": "/images/varieties/honeycrisp-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Honeycrisp_apples.jpg",
+      "author": "MikeyMoose",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Honeycrisp apples.jpg",
+      "score": 116.5,
+      "candidates_evaluated": 5
+    },
+    "granny-smith-apple": {
+      "public_path": "/images/varieties/granny-smith-apple.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Granny_Smith_Apples.jpg",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Granny Smith Apples.jpg",
+      "score": 199.0,
+      "candidates_evaluated": 6
+    },
+    "singo-pear": {
+      "public_path": "/images/varieties/singo-pear.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Pears_shinko_niitaka_lafrance.jpg",
+      "author": "Iceheron",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Pears shinko niitaka lafrance.jpg",
+      "score": 102.5,
+      "candidates_evaluated": 2
+    },
+    "bartlett-pear": {
+      "public_path": "/images/varieties/bartlett-pear.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Poires_williams_Vertes_et_Rouges_Savoie.jpg",
+      "author": "Mleprince",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Poires williams Vertes et Rouges Savoie.jpg",
+      "score": 108.5,
+      "candidates_evaluated": 5
+    },
+    "flat-saturn-peach": {
+      "public_path": "/images/varieties/flat-saturn-peach.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Prunus_Persica_var._Platycarpa.JPG",
+      "author": "Daum",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Prunus Persica var. Platycarpa.JPG",
+      "score": 122.0,
+      "candidates_evaluated": 5
+    },
+    "cheonhong-nectarine": {
+      "public_path": "/images/varieties/cheonhong-nectarine.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Nectarine_Fruit_Development.jpg",
+      "author": "jjron",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Nectarine Fruit Development.jpg",
+      "score": 100.5,
+      "candidates_evaluated": 1
+    },
+    "formosa-plum": {
+      "public_path": "/images/varieties/formosa-plum.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Plums.jpg",
+      "author": "Fir0002",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Plums.jpg",
+      "score": 102.5,
+      "candidates_evaluated": 4
+    },
+    "harmony-plumcot": {
+      "public_path": "/images/varieties/harmony-plumcot.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Pluots_and_nectarine_-_Massachusetts.jpg",
+      "author": "Daderot",
+      "license": "CC0",
+      "file": "File:Pluots and nectarine - Massachusetts.jpg",
+      "score": 88.5,
+      "candidates_evaluated": 7
+    },
+    "harcot-apricot": {
+      "public_path": "/images/varieties/harcot-apricot.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Apricot_and_cross_section.jpg",
+      "author": "Fir0002",
+      "license": "GFDL 1.2",
+      "file": "File:Apricot and cross section.jpg",
+      "score": 144.5,
+      "candidates_evaluated": 6
+    },
+    "bokjo-jujube": {
+      "public_path": "/images/varieties/bokjo-jujube.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ziziphus_zizyphus_MHNT.BOT.2012.10.26.jpg",
+      "author": "Roger Culos",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Ziziphus zizyphus MHNT.BOT.2012.10.26.jpg",
+      "score": 98.5,
+      "candidates_evaluated": 7
+    },
+    "fuyu-persimmon": {
+      "public_path": "/images/varieties/fuyu-persimmon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Fuyu_Persimmon_(Diospyros_Kaki).jpg",
+      "author": "Joe Ravi",
+      "license": "CC BY-SA 3.0",
+      "file": "File:Fuyu Persimmon (Diospyros Kaki).jpg",
+      "score": 154.0,
+      "candidates_evaluated": 6
+    },
+    "daebong-hachiya-persimmon": {
+      "public_path": "/images/varieties/daebong-hachiya-persimmon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Hanging_Hachiya_Persimmons_to_become_Hoshigaki.jpg",
+      "author": "Tachikoma805",
+      "license": "CC BY 3.0",
+      "file": "File:Hanging Hachiya Persimmons to become Hoshigaki.jpg",
+      "score": 112.0,
+      "candidates_evaluated": 3
+    },
+    "cheongdo-bansi-persimmon": {
+      "public_path": "/images/varieties/cheongdo-bansi-persimmon.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Persimmons_and_soybeans.jpg",
+      "author": "Choe YongWoo",
+      "license": "CC0",
+      "file": "File:Persimmons and soybeans.jpg",
+      "score": 96.5,
+      "candidates_evaluated": 6
+    },
+    "korean-quince": {
+      "public_path": "/images/varieties/korean-quince.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Pseudocydonia.jpg",
+      "author": "Tusbra",
+      "license": "Public domain",
+      "file": "File:Pseudocydonia.jpg",
+      "score": 96.5,
+      "candidates_evaluated": 6
+    }
+  }
+}
