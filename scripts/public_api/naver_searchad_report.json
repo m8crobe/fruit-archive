@@ -1,0 +1,173 @@
+{
+  "collected_at": "2026-12-12T18:17:22+09:00",
+  "total_varieties_queried": 175,
+  "stats": {
+    "success": 117,
+    "below_threshold": 33,
+    "partial_mobile_only": 25,
+    "unverified": 0
+  },
+  "errors_count": 0,
+  "top_20": [
+    {
+      "rank": 1,
+      "slug": "daebong-hachiya-persimmon",
+      "keyword": "대봉감",
+      "total": 54730,
+      "pc": 7430,
+      "mobile": 47300
+    },
+    {
+      "rank": 2,
+      "slug": "hwanggeumhyang-benimadonna",
+      "keyword": "황금향",
+      "total": 50120,
+      "pc": 8020,
+      "mobile": 42100
+    },
+    {
+      "rank": 3,
+      "slug": "gamhong-apple",
+      "keyword": "감홍사과",
+      "total": 48440,
+      "pc": 5540,
+      "mobile": 42900
+    },
+    {
+      "rank": 4,
+      "slug": "envy-apple",
+      "keyword": "엔비사과",
+      "total": 30260,
+      "pc": 3860,
+      "mobile": 26400
+    },
+    {
+      "rank": 5,
+      "slug": "fuji-apple",
+      "keyword": "부사사과",
+      "total": 18710,
+      "pc": 3610,
+      "mobile": 15100
+    },
+    {
+      "rank": 6,
+      "slug": "cheonhyehyang-setoka",
+      "keyword": "천혜향",
+      "total": 18650,
+      "pc": 5350,
+      "mobile": 13300
+    },
+    {
+      "rank": 7,
+      "slug": "redhyang-kanpei",
+      "keyword": "레드향",
+      "total": 17680,
+      "pc": 6080,
+      "mobile": 11600
+    },
+    {
+      "rank": 8,
+      "slug": "irwin-apple-mango",
+      "keyword": "애플망고",
+      "total": 15670,
+      "pc": 4470,
+      "mobile": 11200
+    },
+    {
+      "rank": 9,
+      "slug": "seolhyang-strawberry",
+      "keyword": "설향딸기",
+      "total": 14360,
+      "pc": 3060,
+      "mobile": 11300
+    },
+    {
+      "rank": 10,
+      "slug": "hallabong-dekopon",
+      "keyword": "한라봉",
+      "total": 14240,
+      "pc": 5190,
+      "mobile": 9050
+    },
+    {
+      "rank": 11,
+      "slug": "geumsil-strawberry",
+      "keyword": "금실딸기",
+      "total": 11960,
+      "pc": 1960,
+      "mobile": 10000
+    },
+    {
+      "rank": 12,
+      "slug": "taechu-persimmon",
+      "keyword": "태추단감",
+      "total": 11120,
+      "pc": 1240,
+      "mobile": 9880
+    },
+    {
+      "rank": 13,
+      "slug": "sinano-gold-apple",
+      "keyword": "시나노골드",
+      "total": 10600,
+      "pc": 2350,
+      "mobile": 8250
+    },
+    {
+      "rank": 14,
+      "slug": "flat-saturn-peach",
+      "keyword": "납작복숭아",
+      "total": 8450,
+      "pc": 3750,
+      "mobile": 4700
+    },
+    {
+      "rank": 15,
+      "slug": "kingsberry-strawberry",
+      "keyword": "킹스베리",
+      "total": 7180,
+      "pc": 1500,
+      "mobile": 5680
+    },
+    {
+      "rank": 16,
+      "slug": "cheongdo-bansi-persimmon",
+      "keyword": "청도반시",
+      "total": 7080,
+      "pc": 1210,
+      "mobile": 5870
+    },
+    {
+      "rank": 17,
+      "slug": "shine-muscat",
+      "keyword": "샤인머스캣",
+      "total": 6390,
+      "pc": 3620,
+      "mobile": 2770
+    },
+    {
+      "rank": 18,
+      "slug": "greensis-pear",
+      "keyword": "그린시스배",
+      "total": 6150,
+      "pc": 390,
+      "mobile": 5760
+    },
+    {
+      "rank": 19,
+      "slug": "fresh-jackfruit",
+      "keyword": "잭프루트",
+      "total": 5750,
+      "pc": 380,
+      "mobile": 5370
+    },
+    {
+      "rank": 20,
+      "slug": "hayward-green-kiwi",
+      "keyword": "그린키위",
+      "total": 3960,
+      "pc": 550,
+      "mobile": 3410
+    }
+  ]
+}

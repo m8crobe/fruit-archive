@@ -21,9 +21,10 @@
    - 공개 화면(`/`, `/fruits/[slug]`, `/data-lab`)에서 판매 채널 구분, 개별 쇼핑몰/마트/백화점명, 외부 구매 링크를 **전면 제거**하여 도감 본연의 에디토리얼 톤을 확보했습니다.
    - 공공데이터포털(`DATA_GO_KR_API_KEY`) aT/KAMIS 일별·최근일자 소매 가격 API를 연동(`scripts/public_api/collect_at_kamis_prices.py`)해 **20개 과일 품종의 최근 90일 공공 평균 소매가 649건**을 멱등성 적재했습니다(`가격 확보 품종 28종`, `누적 상품 54건`, `누적 가격 기록 682건`, `공공 API 수집 649건`, 국립종자원 품종코드 55,493건 API 정상 확인).
    - 내부 PostgreSQL(`retailers`, `products`, `price_history`, `product_url`)에는 소비자 실측 33개 상품 + aT/KAMIS 21개 공공 시계열을 분리 관리하며, 공개 화면에는 비광고성 익명 시세 및 90일 변동 그래프만 노출합니다.
-4. **고도화된 웹 UI 및 라이브 브라우저 검증 완료 (`https://preview-qrnl--fruit-archive.amplify.app`):**
-   - 홈(`/`), 도감(`/fruits`), 다채널 상세 5곳(`/fruits/shine-muscat`, `/fruits/singo-pear`, `/fruits/fuji-apple`, `/fruits/hwanggeumhyang-benimadonna`, `/fruits/musang-king-durian`), Data Lab(`/data-lab`) 모두 HTTP 200 및 깨진 이미지 0건 확인.
-   - 황금향 선물용 분리, 신고배 3채널(무료배송·배송비 포함·배송비 미확인) 비교, Data Lab 실측 KPI(50종·175품종·실물 사진 98종 56%·가격 확보 17종·상품 33개·뉴스 14건) 반영 확인.
+4. **네이버 검색광고 API 연동 완료 — 전체 175종 실제 월간 검색량 및 인기순 TOP 10 활성화:**
+   - `scripts/public_api/collect_naver_searchad_all.py`로 전체 175종(142종 실수치 + 33종 `<10` 정직 표기, 일반 과일명·동명이의어 5종 오염 차단)을 수집·멱등성 적재 완료.
+   - 메인 `지금 인기 있는 과일 TOP 10`·`12월 관심도 높은 제철 과일`, 도감 기본 `인기순` 정렬·순위 배지, 품종 상세 PC/모바일 검색량·전체/과일별 순위, Data Lab `175/175종 (100%)` 지표가 모두 라이브 반영되었습니다.
+   - *(참고: 네이버 데이터랩은 네이버 클라우드 플랫폼 `NAVER API HUB` 이관 정책으로 신규 발급 시 별도 클라우드 계정이 필요해 무료 원칙에 따라 선택 확장 항목으로 유지합니다.)*
 
 ---
 

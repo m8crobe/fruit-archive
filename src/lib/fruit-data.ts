@@ -984,6 +984,13 @@ export async function getVarietyDetail(slug: string): Promise<{
     news = (newsRes.data as NewsArticleRecord[]) ?? [];
   }
 
+  const volHist = ((volHistRes.data as SearchVolumeSnapshotRecord[]) ?? []).map((row) => ({ ...row }));
+  if (volHist.length > 0 && variety.latest_search_volume) {
+    const last = volHist[volHist.length - 1];
+    if (last.overall_rank === null) last.overall_rank = variety.latest_search_volume.overall_rank;
+    if (last.category_rank === null) last.category_rank = variety.latest_search_volume.category_rank;
+  }
+
   return {
     variety,
     relationships: (relRes.data as VarietyRelationship[]) ?? [],
@@ -991,7 +998,7 @@ export async function getVarietyDetail(slug: string): Promise<{
     specHistory: (specHistRes.data as SpecHistoryRecord[]) ?? [],
     offers,
     priceSeries,
-    searchVolumeHistory: (volHistRes.data as SearchVolumeSnapshotRecord[]) ?? [],
+    searchVolumeHistory: volHist,
     searchTrendSeries: (trendRes.data as SearchTrendPointRecord[]) ?? [],
     news,
   };

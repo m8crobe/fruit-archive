@@ -259,7 +259,7 @@ export default async function HomePage() {
                         </strong>
                         <strong>{v.name_ko}</strong>
                       </span>
-                      <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                      <span style={{ fontSize: 12, color: "var(--ink-muted)", whiteSpace: "nowrap", flexShrink: 0, marginLeft: 8 }}>
                         월 {v.latest_search_volume?.total_monthly_volume?.toLocaleString("ko-KR")}
                       </span>
                     </Link>

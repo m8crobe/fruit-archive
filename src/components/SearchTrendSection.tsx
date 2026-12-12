@@ -42,7 +42,9 @@ export function SearchTrendSection({
   period,
   onPeriodChange,
 }: Props) {
-  const [graphTab, setGraphTab] = useState<"trend_index" | "monthly_volume">("trend_index");
+  const [graphTab, setGraphTab] = useState<"trend_index" | "monthly_volume">(
+    trendSeries.length > 0 ? "trend_index" : "monthly_volume",
+  );
 
   const latestVolume = volumeHistory.length > 0 ? volumeHistory[volumeHistory.length - 1] : null;
   const activeKeywords = keywords.filter((k) => k.is_active_for_volume);
