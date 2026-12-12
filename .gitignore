@@ -3,6 +3,7 @@ node_modules/
 .next/
 out/
 .amplify/
+*.tsbuildinfo
 
 # Environment variables and secrets (never commit)
 .env
