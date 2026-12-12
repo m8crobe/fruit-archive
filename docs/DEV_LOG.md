@@ -66,4 +66,9 @@
   - 배포 URL: `https://preview-qrnl--fruit-archive.amplify.app` (마이그레이션 1건 적용 성공, Backend READY)
   - `INGEST_API_TOKEN` 시크릿 등록(`.secrets/preview_ingest_token.txt` 로컬 보관, 커밋 차단) 및 재배포
   - `scripts/verify/test_e2e_preview.py` 5개 테스트 전부 통과: `/api/health` 200, 무인증 `/api/ingest` 401 차단, 인증 `/api/ingest` 200 DB 쓰기(`run_id=1`), 동일 `run_key` 재전송 멱등성(`same_run_id=True`), `/api/public/summary` RLS 공개 읽기 200 확인.
-- **다음 작업 (Phase 2):** Antigravity Web Remote Project에 `m8crobe/fruit-archive` 및 Network Secrets 연결 → 초기 10개+ 품종 실제 데이터 시드 → Remote Agent 수동 드라이런 및 할당량·무인 브라우저 실측 → Phase 3 웹 도감·Data Lab UI 구현.
+- **Phase 2~3 로컬 MVP 구현 및 빌드 검증 완료 (2026-12-12 추가 진행, 권한 팝업 0회):**
+  - `migrations/20261212030000_seed_verified_varieties.sql` 작성: 초기 10개 검증 품종 공식 마스터·별칭·교배·시즌(수확/판매 분리)·출처 근거(`source_evidence`) 시드 (가상 가격/뉴스 0건, 미확인 수치 `NULL`).
+  - `GET /api/public/context` 및 `scripts/ingest/fetch_context.py` 추가, `POST /api/ingest`에 `product_variety_matches` 및 `news_variety_relations` 자동 연결 로직 확장.
+  - 밝은 아이보리/크림 매거진·보태니컬 도감 디자인 시스템(`globals.css`, `FruitVisual.tsx`) 및 전체 7개 화면 구현 완료: 메인(`/`), 과일 도감(`/fruits`), 품종 상세(`/fruits/[slug]`, SVG 시계열 가격 차트 포함), 품종 비교(`/compare`), 신상 과일(`/new`), 과일 캘린더(`/calendar`), Data Lab(`/data-lab`).
+  - 로컬 TypeScript 타입체크, Next.js 16.5.1 프로덕션 빌드, Python 파서·출력 검증 테스트 통과 및 로컬 Git 커밋 완료.
+- **다음 작업:** 사용자 승인 후 AWS `preview` 재배포(10개 품종 시드 + 7개 화면 반영) 및 `git push` → Antigravity Remote Project + Network Secrets 연결 및 1회 수동 드라이런 실측.

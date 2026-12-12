@@ -9,53 +9,43 @@
 
 ## 1. 현재 단계 및 완료된 산출물
 
-**현재 상태:** **Phase 0 (조사·기술 검증·문서화) + Phase 1 (AWS Amplify Gen 3 인프라 구축 및 E2E 연동 검증) 완료!**  
-*(아직 `production` 배포, 프론트엔드 상세 도감 UI 구현, 실제 Cloud Automation 스케줄 활성화는 진행하지 않았음)*
+**현재 상태:** **Phase 0 + Phase 1 + Phase 2(초기 10개 검증 품종 마스터 마이그레이션 & 수집 API 고도화) + Phase 3(전체 7개 감성 과일 도감 & Data Lab 웹 MVP 구현·빌드 검증)** 로컬 코드 완성 및 커밋 완료!
 
-### Phase 1 완료 검증 결과 (2026-12-12 실측)
-- **AWS Amplify Gen 3 (`eu-north-1`, Basic \$0 무료 플랜):**
-  - `fruit-archive` 앱 생성 및 `preview` 환경 배포 완료 (`https://preview-qrnl--fruit-archive.amplify.app`)
-  - 관리형 **PostgreSQL 17** 백엔드 생성 및 초기 마이그레이션(`migrations/20261212020000_init_fruit_archive.sql`) 적용 완료 (21개 테이블, 전 테이블 RLS 활성화, `anon` 읽기 전용 정책, 과일 분류 6종·브랜드 2종·판매처 12종 정적 마스터 시드 — 가상 가격/뉴스 0건)
-  - 시크릿 환경변수 `INGEST_API_TOKEN` 등록 완료 (로컬 백업: `.secrets/preview_ingest_token.txt`, `.gitignore`로 커밋 원천 차단)
-- **라이브 E2E 검증 (`scripts/verify/test_e2e_preview.py` — 5/5 통과):**
-  1. `GET /api/health` → `200 OK` (`backend_connected: true`, `ingest_token_configured: true`, `fruit_categories_count: 6`)
-  2. `POST /api/ingest` (무인증) → `401 UNAUTHORIZED` (비인증 쓰기 차단 확인)
-  3. `POST /api/ingest` (유효 Bearer, 순수 연결 테스트 레코드 1건) → `200 OK` (`run_id: 1`, AWS IAM SigV4 `service_role` DB 쓰기 성공)
-  4. `POST /api/ingest` (동일 `run_key` 재전송) → `200 OK`, `same_run_id: true` (멱등성 확인)
-  5. `GET /api/public/summary` → `200 OK` (RLS `anon` 공개 읽기 및 방금 적재된 실행 기록 1건 조회 확인)
+### 구현 완료된 화면 (7개 전체)
+1. **메인 화면 (`/`):** 밝은 아이보리/크림 에디토리얼 히어로, 이번 달 국내 판매 시즌 과일, 생소한 품종 큐레이션, 과일 종류별 탐색, 국내 출시 기록, 최신 뉴스
+2. **과일 도감 (`/fruits`):** 종류별 필터, 이번 달 시즌 필터, 품종명·공식 코드·영문명·별칭 실시간 검색
+3. **품종 상세 (`/fruits/[slug]`):** 과일 단면 보태니컬 비주얼(실물 사진 연결 시 자동 전환 + AI 이미지 명시 배지 지원), 일반 품종과의 차이점, 맛·당도·산미·향·식감, 교배 계보, 후숙·보관법, 수확 vs 국내 판매 시즌 분리, 판매처별 가격 테이블, 과거 가격 SVG 시계열 차트, 관련 뉴스, 출처 근거(`source_evidence`)
+4. **품종 비교 (`/compare`):** 동일 과일 종류 내 복수 품종 비교표 (키위 3종, 딸기 3종 등)
+5. **신상 과일 (`/new`):** 실제 국내 최초 출시일과 서비스 최초 발견일 엄격 분리 타임라인
+6. **과일 캘린더 (`/calendar`):** 1~12월 월별 탭, 산지 수확 시기 vs 국내 소매 판매 시즌 분리 탐색
+7. **Data Lab (`/data-lab`):** 실제 PostgreSQL 17 기반 실시간 DB 수치, 최근 에이전트 실행 이력(소요시간·검증 성공/실패·출처·검색어), 부분 실패 기록, AI 평가 현황, 파이프라인/클라우드 아키텍처, 준법·보안 가드레일
 
-### 핵심 파일 구조
-- **Next.js (React + TypeScript) 최소 앱 (`src/`):**
-  - `src/lib/amplify-backend.ts` (공개 `anon` / 서버 SigV4 `service_role` 클라이언트 + 상수 시간 Bearer 검증)
-  - `src/app/api/health/route.ts` (백엔드 헬스체크)
-  - `src/app/api/public/summary/route.ts` (공개 읽기 전용 요약 API)
-  - `src/app/api/ingest/route.ts` (권한 제한 쓰기 전용 API — DELETE/DDL 원천 불가, 가공품 2차 차단, 중량 미확인 시 100g 환산 `null` 강제, 신규 품종 후보 검토 대기열 강제)
-  - `src/app/page.tsx` (Phase 1 최소 연동 상태 확인 화면)
-- **DB 마이그레이션 (`migrations/`):** `migrations/20261212020000_init_fruit_archive.sql`
-- **Amplify 설정:** `amplify.jsonc`
-- **Antigravity 운영 지침 및 스키마 (`agents/`):** `DAILY_RESEARCH.md`, `PRICE_RESEARCH.md`, `DISCOVERY.md`, `VALIDATION.md`, `OUTPUT_SCHEMA.json`
-- **Python 제출·검증 모듈 (`scripts/`):** `scripts/ingest/submit_output.py`, `scripts/verify/*`
-- **설계·조사 문서 (`docs/` 10종):** `PROJECT.md`, `DATA_SOURCES.md`, `DATA_FEASIBILITY.md`, `AI_DESIGN.md`, `DATA_PIPELINE.md`, `CLOUD_FEASIBILITY.md`, `DATABASE_DESIGN.md`, `DEVELOPMENT_PLAN.md`, `HANDOFF.md`, `DEV_LOG.md`
+### 구현 완료된 DB 마이그레이션 및 API
+- `migrations/20261212020000_init_fruit_archive.sql`: 21개 테이블, 전 테이블 RLS 활성화, `anon` SELECT 전용 정책, 기준 마스터 (AWS `preview` 적용 완료)
+- `migrations/20261212030000_seed_verified_varieties.sql`: 초기 10개 검증 품종(루비레드·엔비·금실·만년설·킹스베리·신비복숭아·해금·감황·레드향·샤인머스캣) 공식 마스터·별칭·교배·시즌·출처 근거 시드 *(가상 가격/뉴스 0건, 다음 `amplifygen3 deploy` 시 자동 적용)*
+- `GET /api/health`, `GET /api/public/summary`, `GET /api/public/context` (에이전트 컨텍스트 복구용)
+- `POST /api/ingest` (Bearer 인증 + SigV4 `service_role` + 품종 매칭·뉴스 연결·가공품 차단·중량 미확인 시 100g 환산 `null` 강제·신규 후보 자동 공개 차단·멱등성 UPSERT)
 
 ---
 
-## 2. 다음 단계(Phase 2) 착수 전 사용자 준비 항목
+## 2. 돌아오신 후 바로 실행할 2가지 (외부 배포 및 GitHub 푸시)
 
-1. **Antigravity Remote Project 연결 (`https://antigravity.google.com`):**
-   - Remote Project 생성 → GitHub 저장소 `m8crobe/fruit-archive` 연결
-   - **Project Settings → Environment → Network Secrets** 등록:
-     - 호스트(Allowed Host): `preview-qrnl--fruit-archive.amplify.app`
-     - 인증 방식: `Bearer Token` (값은 로컬 PC의 `.secrets/preview_ingest_token.txt` 파일 내용 복사 — 채팅/Git 절대 노출 금지)
-   - Settings에서 `AI Credit Overages = Never` 확인
-2. **무료 공공데이터 API 키 발급 (초기 10개+ 품종 실제 데이터 시드용):**
-   - 공공데이터포털(`data.go.kr`): 국립종자원 품종보호권/품종목록, KAMIS 도·소매가격, 농축수산물 표준코드
-   - 농사로(`nongsaro.go.kr`): 과수 품종 정보 Open API
+1. **AWS Amplify Gen 3 `preview` 배포** (초기 10개 품종 마이그레이션 + 7개 전체 도감/Data Lab 화면 즉시 반영):
+   ```powershell
+   Set-Location C:\Users\82103\.gemini\antigravity\scratch\fruit-archive
+   $env:PYTHONUTF8="1"; $env:AWS_REGION="eu-north-1"
+   aws amplifygen3 deploy --env preview --region eu-north-1
+   ```
+2. **GitHub 푸시 (`m8crobe/fruit-archive`):**
+   ```powershell
+   git -C C:\Users\82103\.gemini\antigravity\scratch\fruit-archive push -u origin main
+   ```
 
 ---
 
-## 3. Phase 2 권장 작업 순서
+## 3. 그다음 단계 (Antigravity Remote Automation 연결)
 
-1. Remote Agent에서 **Network Secrets**를 통한 `scripts/ingest/submit_output.py` 원격 1건 E2E 쓰기 검증
-2. 초기 10개 검증 품종(+10~20개 확장) 실제 공식 마스터·시즌·출처·합법 이미지 데이터 구축 및 `preview` DB 적재
-3. Antigravity Cloud Automation 수동 드라이런 1회로 실제 탐색·할당량 소모·무인 브라우저 동작 실측 후 일일 오전 6시(`CRON_TZ=Asia/Seoul 0 6 * * *`) 스케줄 활성화 검토
-4. Phase 3: 감성 매거진형 과일 도감 6개 화면 + Data Lab 공개 페이지 구현 및 `production` 배포 승인 진행
+1. `https://antigravity.google.com`에서 Remote Project 생성 → `m8crobe/fruit-archive` 연결
+2. **Network Secrets**에 `preview-qrnl--fruit-archive.amplify.app` 허용 호스트 + `.secrets/preview_ingest_token.txt` Bearer 토큰 등록 (`AI Credit Overages = Never` 확인)
+3. Remote Agent에서 `python scripts/ingest/fetch_context.py` 및 `agents/DAILY_RESEARCH.md` 기반 1회 수동 드라이런 실행 → 실제 가격·뉴스 적재 및 할당량 실측
+4. 검증 완료 후 사용자 승인 하에 `production` 배포 및 일일 오전 6시(`CRON_TZ=Asia/Seoul 0 6 * * *`) Cloud Automation 활성화

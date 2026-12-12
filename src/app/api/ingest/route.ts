@@ -239,13 +239,18 @@ export async function POST(request: Request) {
   let newCandidatesCount = 0;
   let validationPassed = 0;
 
-  // 판매처 코드 -> ID 캐시
-  const { data: retailerRows } = await admin
-    .from("retailers")
-    .select("id, retailer_code");
+  // 판매처 코드 및 품종 슬러그 -> ID 캐시
+  const [{ data: retailerRows }, { data: varietyRows }] = await Promise.all([
+    admin.from("retailers").select("id, retailer_code"),
+    admin.from("fruit_varieties").select("id, slug"),
+  ]);
   const retailerMap = new Map<string, number>();
   for (const r of retailerRows ?? []) {
     retailerMap.set(r.retailer_code as string, r.id as number);
+  }
+  const varietyMap = new Map<string, number>();
+  for (const v of varietyRows ?? []) {
+    varietyMap.set(v.slug as string, v.id as number);
   }
 
   // 2. 가격 및 판매 상태 관측치 멱등성 적재
@@ -372,6 +377,34 @@ export async function POST(request: Request) {
 
     newPricesCount += 1;
     validationPassed += 1;
+
+    // 상품-품종 매칭 연결 (유효한 slug 존재 시)
+    const matchedSlug = obs.match_decision?.matched_variety_slug;
+    const matchState = obs.match_decision?.validation_state;
+    if (
+      matchedSlug &&
+      varietyMap.has(matchedSlug) &&
+      (matchState === "auto_ready" || matchState === "needs_review" || matchState === "conflict")
+    ) {
+      const varietyId = varietyMap.get(matchedSlug)!;
+      const { data: existingMatch } = await admin
+        .from("product_variety_matches")
+        .select("id")
+        .eq("product_id", productId)
+        .eq("variety_id", varietyId)
+        .eq("is_active", true)
+        .limit(1);
+      if (!existingMatch || existingMatch.length === 0) {
+        await admin.from("product_variety_matches").insert({
+          product_id: productId,
+          variety_id: varietyId,
+          match_method: "ai_agent",
+          validation_state: matchState,
+          match_basis: (obs.match_decision?.basis ?? "에이전트 품종 매칭").slice(0, 300),
+          is_active: true,
+        });
+      }
+    }
   }
 
   // 3. 뉴스 메타데이터 및 400자 이내 요약 UPSERT (기사 전문 저장 금지)
@@ -385,25 +418,41 @@ export async function POST(request: Request) {
       continue;
     }
 
-    const { error: newsErr } = await admin.from("news_articles").upsert(
-      {
-        title: item.title,
-        publisher: item.publisher,
-        source_url: item.source_url,
-        published_at: item.published_at,
-        article_type: item.article_type,
-        summary_ko: item.summary_ko,
-        contains_new_variety: Boolean(item.contains_new_variety),
-      },
-      { onConflict: "source_url" },
-    );
+    const { data: newsRow, error: newsErr } = await admin
+      .from("news_articles")
+      .upsert(
+        {
+          title: item.title,
+          publisher: item.publisher,
+          source_url: item.source_url,
+          published_at: item.published_at,
+          article_type: item.article_type,
+          summary_ko: item.summary_ko,
+          contains_new_variety: Boolean(item.contains_new_variety),
+        },
+        { onConflict: "source_url" },
+      )
+      .select("id")
+      .single();
 
-    if (newsErr) {
+    if (newsErr || !newsRow) {
       rejected.push({ type: "news", reason: "NEWS_UPSERT_FAILED", target: item.source_url });
       continue;
     }
     newNewsCount += 1;
     validationPassed += 1;
+
+    // 뉴스-품종 다대다 연결 (멱등성 UPSERT)
+    const articleId = newsRow.id as number;
+    for (const slug of item.related_variety_slugs ?? []) {
+      const varietyId = varietyMap.get(slug);
+      if (varietyId) {
+        await admin.from("news_variety_relations").upsert(
+          { article_id: articleId, variety_id: varietyId },
+          { onConflict: "article_id,variety_id" },
+        );
+      }
+    }
   }
 
   // 4. 신규 품종 후보 (검토 대기열 전용 — 자동 공개 차단)

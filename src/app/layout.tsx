@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fruit Archive — 과일 아카이브 (Phase 1 연동 검증)",
-  description: "세상에는 아직 맛보지 못한 과일이 많다. 데이터 기반 과일 아카이브.",
+  title: "Fruit Archive — 과일 아카이브",
+  description:
+    "세상에는 아직 맛보지 못한 과일이 많다. 국내 유통 과일 품종, 특징, 유통 이력과 자동 수집 데이터를 기록하는 과일 아카이브.",
 };
 
 export default function RootLayout({
@@ -12,16 +16,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body
-        style={{
-          margin: 0,
-          backgroundColor: "#FAF7F2",
-          color: "#1F2421",
-          fontFamily:
-            'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-        }}
-      >
+      <body>
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
