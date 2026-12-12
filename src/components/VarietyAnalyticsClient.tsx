@@ -46,9 +46,9 @@ export function VarietyAnalyticsClient({
       <section className="section-block">
         <div className="section-head">
           <div>
-            <h2 className="section-title serif">소비자 판매 가격 및 변동 아카이브</h2>
+            <h2 className="section-title serif">시장 시세 및 가격 변동 아카이브</h2>
             <p className="section-subtitle">
-              백화점·대형마트·온라인 전문몰·산지 직송 등 판매 채널별 실제 포장 규격 가격과 배송비 포함 총액을 구분 표시합니다.
+              국내 실제 유통 시장에서 확인된 대표 포장 규격 기준 시세와 가격 변동 추이입니다. 개별 판매처 및 사이트 정보는 정합성 검증을 위해 내부 DB에만 보관합니다.
             </p>
           </div>
         </div>

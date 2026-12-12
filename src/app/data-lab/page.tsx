@@ -308,9 +308,9 @@ export default async function DataLabPage() {
                   <td>3일 / 7일 / 30일</td>
                 </tr>
                 <tr>
-                  <td><strong>Antigravity AI Agent (Flash)</strong></td>
-                  <td>소비자 실제 판매가·포장 규격·배송비 확인, 신규 유통 품종 발견, 보도자료 요약, 모호 품종 매칭</td>
-                  <td>이마트·SSG·마켓컬리·홈플러스·생산자 공식몰·언론 보도자료</td>
+                  <td><strong>Antigravity AI Agent (Flash · Hydrogen)</strong></td>
+                  <td>대표 실물 사진 선별(Hydrogen), 소비자 실제 시세·포장 규격 검증, 신규 유통 품종 발견, 보도자료 요약</td>
+                  <td>공식 보도자료·농촌진흥청·위키미디어 오픈 라이선스·국내 유통 표본(내부 DB 전용)</td>
                   <td>3일 / 7일</td>
                 </tr>
                 <tr>
@@ -324,34 +324,50 @@ export default async function DataLabPage() {
           </div>
         </section>
 
-        {/* 4. 판매 채널별 수집 현황 & 검색 인기도 운영 지표 */}
+        {/* 4. 익명 시세 집계 원칙 & 검색 인기도 운영 지표 */}
         <section className="section-block">
           <div className="card-grid-2">
             <div>
               <h2 className="section-title serif" style={{ marginBottom: 14 }}>
-                판매 채널별 수집 현황
+                가격 수집 · 내부 보관 원칙
               </h2>
-              <div className="data-table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>판매 채널 분류</th>
-                      <th style={{ textAlign: "right" }}>누적 상품</th>
-                      <th style={{ textAlign: "right" }}>판매 중</th>
-                      <th style={{ textAlign: "right" }}>가격 기록</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {snap.channelBreakdown.map((row) => (
-                      <tr key={row.retailer_group}>
-                        <td><strong>{row.label}</strong></td>
-                        <td style={{ textAlign: "right" }}>{row.product_count}</td>
-                        <td style={{ textAlign: "right" }}>{row.in_stock_count}</td>
-                        <td style={{ textAlign: "right" }}>{row.price_record_count}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="surface-card" style={{ padding: 20 }}>
+                <dl style={{ margin: 0, fontSize: 13, display: "grid", gap: 10 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <dt style={{ color: "var(--ink-muted)" }}>가격 확보 품종 수</dt>
+                    <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.pricedVarieties}종</dd>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <dt style={{ color: "var(--ink-muted)" }}>대표 규격 확정 품종 수</dt>
+                    <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.specsConfirmedVarieties}종</dd>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <dt style={{ color: "var(--ink-muted)" }}>내부 검증 누적 표본 상품</dt>
+                    <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.products}건</dd>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <dt style={{ color: "var(--ink-muted)" }}>누적 가격 시계열 기록</dt>
+                    <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.prices}건</dd>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <dt style={{ color: "var(--ink-muted)" }}>공개 화면 판매처·링크 노출</dt>
+                    <dd style={{ margin: 0, fontWeight: 700, color: "var(--accent-botanical)" }}>
+                      비노출 (내부 DB 전용 보관)
+                    </dd>
+                  </div>
+                </dl>
+                <div
+                  style={{
+                    marginTop: 14,
+                    paddingTop: 12,
+                    borderTop: "1px solid #F1EBDF",
+                    fontSize: 12,
+                    color: "var(--ink-secondary)",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <strong>비광고성 도감 정책:</strong> 판매처·사이트 식별자와 원본 상품 URL은 가격 정합성 검증 및 중복 방지를 위해 PostgreSQL 내부 테이블에만 보관하며, 공개 웹사이트에서는 특정 쇼핑몰 홍보나 구매 유도를 배제하고 포장 규격별 익명 시세와 변동 추이만 제공합니다.
+                </div>
               </div>
             </div>
 
@@ -611,48 +627,55 @@ export default async function DataLabPage() {
           </div>
         </section>
 
-        {/* 8. 등록된 데이터 출처 */}
+        {/* 8. 등록된 공식·공공·학술 데이터 출처 (개별 쇼핑몰 출처는 내부 DB 전용 보관) */}
         <section className="section-block">
-          <h2 className="section-title serif" style={{ marginBottom: 16 }}>
-            데이터 수집 출처 및 준법 정책 ({snap.sources.length}개)
-          </h2>
-          {snap.sources.length > 0 ? (
-            <div className="data-table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>출처명</th>
-                    <th>유형</th>
-                    <th>라이선스 / 정책</th>
-                    <th>비고</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {snap.sources.map((s) => (
-                    <tr key={s.id}>
-                      <td>
-                        <a
-                          href={s.base_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          style={{ fontWeight: 600, textDecoration: "underline" }}
-                        >
-                          {s.name}
-                        </a>
-                      </td>
-                      <td>{s.source_type}</td>
-                      <td>{s.license_type ?? "공식 정책 준수"}</td>
-                      <td style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
-                        {s.robots_policy_note ?? "-"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="empty-box">등록된 데이터 출처 정보를 불러오는 중입니다.</div>
-          )}
+          {(() => {
+            const publicSources = snap.sources.filter((s) => s.source_type !== "retailer");
+            return (
+              <>
+                <h2 className="section-title serif" style={{ marginBottom: 16 }}>
+                  공공·학술·공식 데이터 출처 및 준법 정책 ({publicSources.length}개)
+                </h2>
+                {publicSources.length > 0 ? (
+                  <div className="data-table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>출처명</th>
+                          <th>유형</th>
+                          <th>라이선스 / 정책</th>
+                          <th>비고</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {publicSources.map((s) => (
+                          <tr key={s.id}>
+                            <td>
+                              <a
+                                href={s.base_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                style={{ fontWeight: 600, textDecoration: "underline" }}
+                              >
+                                {s.name}
+                              </a>
+                            </td>
+                            <td>{s.source_type}</td>
+                            <td>{s.license_type ?? "공식 정책 준수"}</td>
+                            <td style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
+                              {s.robots_policy_note ?? "-"}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div className="empty-box">등록된 데이터 출처 정보를 불러오는 중입니다.</div>
+                )}
+              </>
+            );
+          })()}
         </section>
       </div>
     </main>

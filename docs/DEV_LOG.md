@@ -188,3 +188,28 @@
 
 ### 3. 모델 이원화 정책 반영 (사용자 지시사항)
 - **결정 사항:** 일상적인 3일/7일 반복 수집(`Fruit Price Tracker`, 텍스트 탐색·뉴스 분류)은 `Flash` 모델을 유지하되, **신규 품종의 최초 대표 사진 탐색·후보 4~5장 시각 비교 선별은 `Hydrogen` (`Pro` 티어)**, **원본 실사(변형 허용 라이선스 한정)의 배경 정리·스튜디오 톤 편집은 편집 성능이 우수한 이미지 편집 모델**을 사용하도록 `config/collection_schedule.json`, `agents/FRUIT_DISCOVERY.md`, `agents/DISCOVERY.md`, `docs/AI_DESIGN.md`에 공식 반영함.
+
+---
+
+## 2026-12-12 (과일 사진 18종 전면 리뉴얼 — 골드 스탠다드 적용·인물 사진 전면 제거 & 공개 화면 판매채널·사이트명 비노출)
+
+### 1. 주요 작업 내용
+- **사용자 피드백 기반 사진 18종 전면 교체 (`migrations/20261212050800_upgrade_studio_photos_and_cleanup.sql`, 캐시 버스터 `?v=2` 적용):**
+  - **확정 사진 기준 (`agents/DISCOVERY.md` 반영):** 단일 과일이 예쁘게 보이거나 절단면이 탐스러운 사진 최우선 / **사람·손·장갑, 플라스틱 트레이·발포망·스티커, 거친 망고 씨 노출, 지저분한 절단면, 꽃·먼 나무 사진 원천 배제**.
+  - **사용자 지적 8종 교체:** `금실딸기`, `킹스베리`, `설향딸기`, `신고배`, `남독마이골드망고`(씨 제거·과육 단면), `레드향`(깔끔한 단면) → 오픈 라이선스 실사 기반 스튜디오 보정 완료; `황금향`(`File:Beni madonna.jpg`, CC BY-SA 4.0) 및 `천혜향`(`File:Setoka_image.jpg`, CC BY-SA 4.0) → 무보정 단일 과일 스튜디오 실사 교체.
+  - **전수 육안 감사(123장 콘택트시트) 기반 인물·손·오매칭 10종 전면 교체:**
+    - 무보정 오픈 라이선스 실사 교체 5종: `크랜베리`(`File:Cranberries20101210.jpg`), `캔탈로프 멜론`(USDA Public Domain), `델라웨어 포도`(`File:Delaware (grape).JPG`), `블랙망고 수박`(`File:Watermelon yellow 2024 G1.jpg`, CC BY 4.0), `발렌시아 오렌지`(`File:Orange-Whole-&-Split.jpg`, CC BY-SA 3.0) — 와이드/세로 원본은 4:3 스튜디오 여백 정렬해 카드 잘림 방지.
+    - 오픈 라이선스 실사 기반 스튜디오 보정 4종: `레드 용과`(백육 오매칭·손 제거 → 적육 단면 반영), `켄트 망고`(원거리 나무·종이라벨 제거 → 무씨 과육 단면), `복조 대추`(노점 인물 제거), `얼스 머스크멜론`(인물·발포망·가격표 제거).
+    - `남고 매실`: 기존 매화꽃 오매칭을 열매 스튜디오 참고 이미지로 교체(`hero_image_is_ai_generated = true` 정직 표기).
+- **공개 UI 비광고성 전환 — 판매채널·판매처명·구매 링크 완전 제거 (내부 DB 전용 보관 유지):**
+  - `src/components/InteractivePriceSection.tsx`: 판매 채널별 가격 범위 5카드, 채널 필터 버튼, 개별 판매처·구매 URL 테이블(`상품 페이지 →`), 그래프 채널·개별 판매처 토글을 전부 제거하고 **대표 판매 규격 시장 시세 히어로 + 포장 규격별 익명 시세 요약표 + 단일 시장 중앙값 시세 변동 그래프(기간·단위·배송비 기준 전환 유지)** 로 재구성.
+  - `src/components/VarietyAnalyticsClient.tsx`, `src/app/page.tsx`, `src/app/data-lab/page.tsx`: 개별 마트·백화점·쇼핑몰명과 `판매 채널별 수집 현황` 표를 공개 화면에서 제거하고 `가격 수집 · 내부 보관 원칙` 안내 및 비광고성 출처 표(공공·학술·공식 출처만 공개)로 정돈.
+  - PostgreSQL 내부 스키마(`retailers`, `products`, `price_history`, `product_url`, `/api/ingest`)는 가격 정합성 검증·중복 방지를 위해 그대로 유지.
+
+### 2. 검증한 사항 (AWS `preview` 배포 `8groc9q96m` 및 라이브 브라우저 확인)
+- 11번째 마이그레이션(`20261212050800_upgrade_studio_photos_and_cleanup`) 적용 성공(`1 applied, 10 skipped`), TypeScript 오류 0건, HTTP 200.
+- 라이브 브라우저 실측(`https://preview-qrnl--fruit-archive.amplify.app`):
+  - `/`: 13/13 이미지 HTTP 200/304, 깨진 이미지 0건, 쇼핑 UI·판매채널 노출 0건.
+  - `/fruits`: 전체 175종 중 123/123 사진 HTTP 200/304(실패 0건), 교체 `?v=2` 19종(신규 18 + 기존 엔비사과) 정상 로드 확인.
+  - `/fruits/singo-pear`: 신규 신고 배 스튜디오 사진(`/images/varieties/singo-pear.jpg?v=2`) 및 익명 `시장 시세 및 가격 변동 아카이브`·`포장 규격별 확인 시세`·`시세 변동 추이` 정상 표시, 판매처명·판매채널·쇼핑 구매 링크 **0건** 확인.
+  - `/data-lab`: `가격 수집 · 내부 보관 원칙` 섹션 정상 표시, `판매 채널별 수집 현황` 표 완전 제거 확인.

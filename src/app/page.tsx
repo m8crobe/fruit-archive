@@ -136,7 +136,7 @@ export default async function HomePage() {
               과일이 많다.
             </h1>
             <p className="hero-desc">
-              국내에서 유통되는 희귀·신품종 과일의 실제 품종명, 육종 계보, 판매 채널별 실제 포장 가격과
+              국내에서 유통되는 희귀·신품종 과일의 실제 품종명, 육종 계보, 대표 포장 규격 기준 시장 시세와
               외부 검색 트렌드를 공공 API와 Antigravity AI Research Agent로 축적하는 과일 아카이브입니다.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -194,9 +194,9 @@ export default async function HomePage() {
           <section className="section-block">
             <div className="section-head">
               <div>
-                <h2 className="section-title serif">최근 실제 판매 가격이 확인된 과일</h2>
+                <h2 className="section-title serif">최근 실제 시세가 확인된 과일</h2>
                 <p className="section-subtitle">
-                  이마트·SSG.COM·마켓컬리 등 판매처 상품 페이지에서 직접 확인한 소비자 실제 포장 규격 가격입니다.
+                  국내 실제 유통 시장에서 확인한 대표 포장 규격 기준 시세입니다. (개별 판매처·구매 링크 미노출)
                 </p>
               </div>
               <Link href="/fruits" className="section-more">
