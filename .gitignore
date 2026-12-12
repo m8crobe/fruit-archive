@@ -1,0 +1,23 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+.amplify/
+
+# Environment variables and secrets (never commit)
+.env
+.env.*
+.secrets/
+amplify.local.json
+
+# Python cache and temporary docs cache
+__pycache__/
+*.pyc
+.venv/
+scripts/verify/agy_docs_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+/amplify.local.json

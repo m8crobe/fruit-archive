@@ -1,0 +1,398 @@
+{
+  "checked_at_utc": "2026-12-12T00:55:30.510339+00:00",
+  "retailers": [
+    {
+      "name": "SSG.COM (이마트·신세계·트레이더스 통합)",
+      "url": "https://www.ssg.com/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.ssg.com/robots.txt",
+      "content_type": "text/plain; charset=UTF-8",
+      "elapsed_ms": 480.0,
+      "size_bytes": 1604,
+      "robots_summary": {
+        "user_agent_count": 18,
+        "disallow_count": 17,
+        "allow_count": 12,
+        "has_disallow_root": false,
+        "sitemaps": [],
+        "sample_rules": [
+          "User-agent: Googlebot",
+          "User-agent: Googlebot-Image",
+          "User-agent: GoogleOther",
+          "User-agent: GoogleOther-Image",
+          "User-agent: Google-InspectionTool",
+          "User-agent: Yeti",
+          "User-agent: Bingbot",
+          "User-agent: Daum",
+          "User-agent: Slurp",
+          "User-agent: Baiduspider",
+          "User-agent: ZumBot",
+          "Allow: /item/itemView.ssg",
+          "Allow: /item/dealItemView.ssg",
+          "Allow: /plan/planShop.ssg",
+          "Allow: /planshop/detail.ssg",
+          "Allow: /disp/brandShop.ssg",
+          "Allow: /disp/category.ssg",
+          "Disallow: /*&ckwhere=",
+          "Disallow: /*?ckwhere=",
+          "Disallow: /item/itemView.ssg?*&*"
+        ]
+      }
+    },
+    {
+      "name": "이마트몰 (SSG)",
+      "url": "https://emart.ssg.com/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://emart.ssg.com/robots.txt",
+      "content_type": "text/plain; charset=UTF-8",
+      "elapsed_ms": 112.9,
+      "size_bytes": 1569,
+      "robots_summary": {
+        "user_agent_count": 18,
+        "disallow_count": 16,
+        "allow_count": 13,
+        "has_disallow_root": false,
+        "sitemaps": [],
+        "sample_rules": [
+          "User-agent: Googlebot",
+          "User-agent: Googlebot-Image",
+          "User-agent: GoogleOther",
+          "User-agent: GoogleOther-Image",
+          "User-agent: Google-InspectionTool",
+          "User-agent: Yeti",
+          "User-agent: Bingbot",
+          "User-agent: Daum",
+          "User-agent: Slurp",
+          "User-agent: Baiduspider",
+          "User-agent: ZumBot",
+          "Allow: /item/itemView.ssg",
+          "Allow: /item/dealItemView.ssg",
+          "Allow: /plan/planShop.ssg",
+          "Allow: /planshop/detail.ssg",
+          "Allow: /disp/brandShop.ssg",
+          "Allow: /disp/category.ssg",
+          "Allow: /obanjang/main.ssg",
+          "Disallow: /*&ckwhere=",
+          "Disallow: /*?ckwhere="
+        ]
+      }
+    },
+    {
+      "name": "트레이더스 (SSG)",
+      "url": "https://traders.ssg.com/robots.txt",
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403: Forbidden",
+      "elapsed_ms": 128.9
+    },
+    {
+      "name": "신세계백화점 (SSG)",
+      "url": "https://shinsegaemall.ssg.com/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://shinsegaemall.ssg.com/robots.txt",
+      "content_type": "text/plain; charset=UTF-8",
+      "elapsed_ms": 131.9,
+      "size_bytes": 1484,
+      "robots_summary": {
+        "user_agent_count": 18,
+        "disallow_count": 14,
+        "allow_count": 14,
+        "has_disallow_root": false,
+        "sitemaps": [],
+        "sample_rules": [
+          "User-agent: Googlebot",
+          "User-agent: Googlebot-Image",
+          "User-agent: GoogleOther",
+          "User-agent: GoogleOther-Image",
+          "User-agent: Google-InspectionTool",
+          "User-agent: Yeti",
+          "User-agent: Bingbot",
+          "User-agent: Daum",
+          "User-agent: Slurp",
+          "User-agent: Baiduspider",
+          "User-agent: ZumBot",
+          "Allow: /item/itemView.ssg",
+          "Allow: /item/dealItemView.ssg",
+          "Allow: /plan/planShop.ssg",
+          "Allow: /planshop/detail.ssg",
+          "Allow: /disp/brandShop.ssg",
+          "Allow: /disp/category.ssg",
+          "Allow: /best/bestShop.ssg",
+          "Allow: /service/newarrival.ssg",
+          "Disallow: /*&ckwhere="
+        ]
+      }
+    },
+    {
+      "name": "롯데온 (롯데마트·롯데백화점)",
+      "url": "https://www.lotteon.com/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.lotteon.com/robots.txt",
+      "content_type": "text/plain",
+      "elapsed_ms": 83.4,
+      "size_bytes": 4262,
+      "robots_summary": {
+        "user_agent_count": 24,
+        "disallow_count": 2,
+        "allow_count": 32,
+        "has_disallow_root": true,
+        "sitemaps": [],
+        "sample_rules": [
+          "User-agent: Googlebot",
+          "User-agent: Googlebot-Image",
+          "User-agent: Googlebot-Mobile",
+          "User-agent: GoogleOther",
+          "User-agent: GoogleOther-Image",
+          "User-agent: Google-InspectionTool",
+          "User-agent: Storebot-Google",
+          "User-agent: Bingbot",
+          "User-agent: BingPreview",
+          "User-agent: Yeti",
+          "User-agent: NaverBot",
+          "User-agent: Daumoa",
+          "User-agent: DaumWebMasterTool",
+          "User-agent: ZumBot",
+          "User-agent: DuckDuckBot",
+          "Allow: /$",
+          "Allow: /sitemap*.xml",
+          "Allow: /p/display/",
+          "Allow: /m/display/",
+          "Allow: /display/"
+        ]
+      }
+    },
+    {
+      "name": "홈플러스 온라인",
+      "url": "https://mfront.homeplus.co.kr/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://mfront.homeplus.co.kr/robots.txt",
+      "content_type": "text/plain;charset=UTF-8",
+      "elapsed_ms": 74.0,
+      "size_bytes": 158,
+      "robots_summary": {
+        "user_agent_count": 1,
+        "disallow_count": 2,
+        "allow_count": 0,
+        "has_disallow_root": false,
+        "sitemaps": [
+          "Sitemap: https://mfront.homeplus.co.kr/sitemap.xml"
+        ],
+        "sample_rules": [
+          "User-agent: *",
+          "Disallow: /favorite",
+          "Disallow: /mypage",
+          "Content-Signal: ai-train=yes, search=yes, ai-input=yes",
+          "Sitemap: https://mfront.homeplus.co.kr/sitemap.xml"
+        ]
+      }
+    },
+    {
+      "name": "현대식품관 투홈",
+      "url": "https://tohome.thehyundai.com/robots.txt",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404: Not Found",
+      "elapsed_ms": 89.7
+    },
+    {
+      "name": "더현대닷컴",
+      "url": "https://www.thehyundai.com/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://hi.thehyundai.com/robots.txt",
+      "content_type": "text/plain",
+      "elapsed_ms": 242.6,
+      "size_bytes": 4230,
+      "robots_summary": {
+        "user_agent_count": 32,
+        "disallow_count": 0,
+        "allow_count": 24,
+        "has_disallow_root": false,
+        "sitemaps": [],
+        "sample_rules": [
+          "User-Agent: Googlebot",
+          "User-Agent: Googlebot-image",
+          "User-Agent: Google-GeminiNotebook",
+          "User-Agent: Google-Agent",
+          "User-Agent: Google-CloudVertexBot",
+          "User-Agent: Google-Extended",
+          "User-Agent: GoogleOther",
+          "User-Agent: Perplexity-User",
+          "User-Agent: PerplexityBot",
+          "User-Agent: Claude-SearchBot",
+          "User-Agent: Claude-User",
+          "User-Agent: ClaudeBot",
+          "User-Agent: anthropic-ai",
+          "User-Agent: GPTBot",
+          "User-Agent: OAI-SearchBot",
+          "User-Agent: ChatGPT-User",
+          "User-Agent: OAI-AdsBot",
+          "User-Agent: GrokBot",
+          "User-Agent: WrtnBot",
+          "User-Agent: Naverbot"
+        ]
+      }
+    },
+    {
+      "name": "코스트코 코리아",
+      "url": "https://www.costco.co.kr/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.costco.co.kr/robots.txt",
+      "content_type": "text/html; charset=utf-8",
+      "elapsed_ms": 243.0,
+      "size_bytes": 32768,
+      "robots_summary": {
+        "user_agent_count": 0,
+        "disallow_count": 0,
+        "allow_count": 0,
+        "has_disallow_root": false,
+        "sitemaps": [],
+        "sample_rules": [
+          "<!doctype html>",
+          "<html lang=\"en\" data-critters-container>",
+          "<head>",
+          "<meta charset=\"utf-8\">",
+          "<title>Costco</title>",
+          "<base href=\"/spartacus/assets/\">",
+          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+          "<meta http-equiv=\"Content-Type\" content=\"text/xml; charset=utf-8\">",
+          "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+          "<meta http-equiv=\"Content-Security-Policy\" content=\"upgrade-insecure-requests\">",
+          "<link rel=\"shortcut icon\" type=\"image/x-icon\" media=\"all\" href=\"/_ui/responsive/common/images/favicon.ico\">",
+          "<link rel=\"icon\" type=\"image/png\" href=\"/_ui/responsive/common/images/favicon.png\" sizes=\"32x32\">",
+          "<link rel=\"apple-touch-icon\" type=\"image/png\" href=\"/_ui/responsive/common/images/touch-icon-iphone.png\" sizes=\"72x72\">",
+          "<link rel=\"apple-touch-icon\" type=\"image/png\" href=\"/_ui/responsive/common/images/touch-icon-iphone-retina.png\" sizes=\"180x180\">",
+          "<link rel=\"apple-touch-icon\" type=\"image/png\" href=\"/_ui/responsive/common/images/touch-icon-ipad.png\" sizes=\"76x76\">",
+          "<link rel=\"apple-touch-icon\" type=\"image/png\" href=\"/_ui/responsive/common/images/touch-icon-ipad-retina.png\" sizes=\"152x152\">",
+          "<link rel=\"icon\" type=\"image/p"
+        ]
+      }
+    },
+    {
+      "name": "마켓컬리 (컬리)",
+      "url": "https://www.kurly.com/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.kurly.com/robots.txt",
+      "content_type": "text/plain; charset=UTF-8",
+      "elapsed_ms": 116.4,
+      "size_bytes": 1268,
+      "robots_summary": {
+        "user_agent_count": 8,
+        "disallow_count": 40,
+        "allow_count": 8,
+        "has_disallow_root": false,
+        "sitemaps": [],
+        "sample_rules": [
+          "User-agent: Googlebot",
+          "Allow: /",
+          "Disallow: /mypage/",
+          "Disallow: /order/",
+          "Disallow: /popup/",
+          "Disallow: /games/",
+          "Disallow: /shop/goods/goods_qna.php",
+          "User-agent: Googlebot-Mobile",
+          "Allow: /",
+          "Disallow: /mypage/",
+          "Disallow: /order/",
+          "Disallow: /popup/",
+          "Disallow: /games/",
+          "Disallow: /shop/goods/goods_qna.php",
+          "User-agent: Googlebot-image",
+          "Allow: /",
+          "Disallow: /mypage/",
+          "Disallow: /order/",
+          "Disallow: /popup/",
+          "Disallow: /games/"
+        ]
+      }
+    }
+  ],
+  "public_feeds": [
+    {
+      "name": "농림축산식품부 보도자료 RSS",
+      "url": "https://www.mafra.go.kr/bbs/mafra/68/rssList.do?row=10",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.mafra.go.kr/bbs/mafra/68/rssList.do?row=10",
+      "content_type": "text/xml;charset=UTF-8",
+      "elapsed_ms": 266.9,
+      "size_bytes": 3862,
+      "rss_summary": {
+        "valid_xml": false,
+        "parse_error": "no element found: line 52, column 39"
+      }
+    },
+    {
+      "name": "정책브리핑 농림축산식품부 RSS",
+      "url": "https://www.korea.kr/rss/dept_mafra.xml",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404: Not Found",
+      "elapsed_ms": 132.9
+    },
+    {
+      "name": "FreshPlaza 글로벌 RSS",
+      "url": "https://www.freshplaza.com/rss/",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404: Not Found",
+      "elapsed_ms": 3504.6
+    },
+    {
+      "name": "국립종자원 메인 (접속 확인)",
+      "url": "https://www.seed.go.kr/robots.txt",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1077)>",
+      "elapsed_ms": 65.9
+    },
+    {
+      "name": "농사로 robots.txt",
+      "url": "https://www.nongsaro.go.kr/robots.txt",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.nongsaro.go.kr/robots.txt",
+      "content_type": "text/plain",
+      "elapsed_ms": 120.6,
+      "size_bytes": 900,
+      "robots_summary": {
+        "user_agent_count": 2,
+        "disallow_count": 17,
+        "allow_count": 1,
+        "has_disallow_root": false,
+        "sitemaps": [
+          "Sitemap: http://www.nongsaro.go.kr/sitemap/sitemapindex.xml"
+        ],
+        "sample_rules": [
+          "User-agent: Daum",
+          "Disallow: /portal2020/",
+          "Disallow: /portal/contentsFileDownload.do",
+          "Disallow: /portal/ps/psn/psne",
+          "Disallow: /portal/ps/psn/psnh",
+          "Disallow: /portal/ps/psn/psnf",
+          "Disallow: /portal/ps/searchScrap",
+          "Disallow: /portal/search",
+          "Disallow: /portal/bsFileDownload.do",
+          "Disallow: /portal/ps/psb/psbk/kidoContentsFileDownload.ps",
+          "Disallow: /portal/svrFileDownload.do",
+          "User-agent: *",
+          "Disallow: /portal2020/",
+          "Disallow: /portal/contentsFileDownload.do",
+          "Disallow: /portal/ps/psn/psne",
+          "Disallow: /portal/ps/psn/psnh",
+          "Disallow: /portal/ps/psn/psnf",
+          "Disallow: /portal/ps/searchScrap",
+          "Disallow: /portal/search",
+          "Allow: /"
+        ]
+      }
+    }
+  ]
+}
