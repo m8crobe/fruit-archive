@@ -30,7 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 ENV_PATH = REPO_ROOT / ".secrets" / "api_keys.env"
 OUT_PAYLOAD = REPO_ROOT / "scripts" / "public_api" / "naver_searchad_ingest_payload.json"
 OUT_REPORT = REPO_ROOT / "scripts" / "public_api" / "naver_searchad_report.json"
-API_BASE = "https://preview-qrnl--fruit-archive.amplify.app"
+API_BASE = os.environ.get("FRUIT_ARCHIVE_BASE_URL", "https://fruit-archive.amplify.app")
 SEARCHAD_ENDPOINT = "https://api.searchad.naver.com/keywordstool"
 KST = timezone(timedelta(hours=9))
 

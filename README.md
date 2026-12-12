@@ -4,8 +4,9 @@
 
 국내에서 유통되는 희귀·신품종 과일의 실제 품종명, 육종 계보, 판매 채널별 실제 포장 가격 추이, 외부 검색 인기도·트렌드, 관련 뉴스를 **공공 API + Google Antigravity AI Research Agent + 결정론적 검증 파이프라인**으로 자동 축적하는 데이터 기반 과일 아카이브입니다.
 
-- **Preview 배포 URL:** https://preview-qrnl--fruit-archive.amplify.app *(AWS Amplify Gen 3 Basic \$0 무료 플랜, `eu-north-1`)*
-- **Data Lab (실시간 운영 현황):** https://preview-qrnl--fruit-archive.amplify.app/data-lab
+- **Production 배포 URL (기본 무료 도메인):** https://fruit-archive.amplify.app *(AWS Amplify Gen 3 Basic \$0 무료 플랜, `eu-north-1`)*
+- **Data Lab (실시간 운영 현황):** https://fruit-archive.amplify.app/data-lab
+- **Preview 스테이징 URL (검증·보존 환경):** https://preview-qrnl--fruit-archive.amplify.app
 
 ---
 
@@ -23,8 +24,8 @@
 ## 주요 디렉토리
 
 - `src/`: Next.js 앱 (메인 `/`, 과일 도감 `/fruits` 50종·175품종·8종 정렬·실물 사진/판매가 필터·페이지네이션, 품종 상세 `/fruits/[slug]` 대표 규격·채널 비교·가격 변동 그래프·검색 트렌드, 비교 `/compare`, 신상 `/new`, 캘린더 `/calendar`, Data Lab `/data-lab`)
-- `migrations/`: PostgreSQL 17 스키마·RLS·시드·5단계 대량 품종·검증 실물 사진 마이그레이션 10종
-- `public/images/varieties/`: Wikimedia Commons 오픈 라이선스 + 농촌진흥청 공공누리 제1유형 검증 실물 사진 123종 (16.58 MB, AI 이미지 0건)
+- `migrations/`: PostgreSQL 17 스키마·RLS·시드·5단계 대량 품종·검증 사진 마이그레이션 12종
+- `public/images/varieties/`: Wikimedia Commons·Openverse 오픈 라이선스 + 농촌진흥청 공공누리 제1유형 검증 사진 137종 (실물 135종 + 투명 표기 AI 스튜디오 참고 2종)
 - `agents/`: 개발 프롬프트와 분리된 독립 운영 지침(`FRUIT_PRICE_TRACKER.md`, `FRUIT_DISCOVERY.md`, `PRICE_RESEARCH.md`, `DISCOVERY.md`, `VALIDATION.md`, `OUTPUT_SCHEMA.json`)
 - `config/collection_schedule.json`: 3일/7일/30일 수집 주기 및 채널별 예산 설정
 - `scripts/`: 대량 카탈로그·사진 선별(`catalog/`), 사전 주기 판정(`ingest/check_due.py`), 공공·네이버 검색량 API 수집(`public_api/`), 로컬 검증·제출(`verify/`, `ingest/submit_output.py`)

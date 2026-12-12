@@ -8,7 +8,7 @@
 ## 0. 실행 전 사전 주기 확인 (AI 이용량 절약 필수 단계)
 
 ```bash
-python scripts/ingest/check_due.py --job fruit_discovery --base-url https://preview-qrnl--fruit-archive.amplify.app
+python scripts/ingest/check_due.py --job fruit_discovery --base-url https://fruit-archive.amplify.app
 ```
 
 - `"is_due": false` 이면 **AI 검색 없이 즉시 정상 종료**합니다.
@@ -60,5 +60,5 @@ AI 검색을 시작하기 전에, 일반 Python 코드로 처리 가능한 외�
 2. 일반 코드로 수집한 `search_volume_snapshots[]` 및 `search_trend_series[]`가 있다면 동일 payload에 병합합니다.
 3. 로컬 검증 및 `/api/ingest` 제출:
    ```bash
-   python scripts/ingest/submit_output.py --input <output.json> --url https://preview-qrnl--fruit-archive.amplify.app/api/ingest
+   python scripts/ingest/submit_output.py --input <output.json> --url https://fruit-archive.amplify.app/api/ingest
    ```

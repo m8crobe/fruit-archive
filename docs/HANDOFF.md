@@ -3,7 +3,8 @@
 > 최종 업데이트: 2026-12-12  
 > 프로젝트 경로: `C:\Users\82103\.gemini\antigravity\scratch\fruit-archive`  
 > 원격 저장소: `https://github.com/m8crobe/fruit-archive`  
-> 라이브 Preview URL: `https://preview-qrnl--fruit-archive.amplify.app` (`eu-north-1`, AWS Amplify Gen 3 Basic \$0 무료 플랜)
+> 라이브 Production URL: `https://fruit-archive.amplify.app` (`eu-north-1`, AWS Amplify Gen 3 Basic \$0 무료 플랜 기본 도메인)  
+> 보존 Preview URL: `https://preview-qrnl--fruit-archive.amplify.app` (기존 스테이징 데이터 100% 보존)
 
 ---
 
@@ -41,11 +42,11 @@
 ### B. Antigravity Cloud Automations (PC 종료 상태 자동 실행) 활성화 절차
 1. GitHub 저장소(`https://github.com/m8crobe/fruit-archive`)에 현재 로컬 `main` 브랜치 커밋을 푸시합니다.
 2. `https://antigravity.google.com` (개인 Google AI Pro/Ultra 계정)에서 Remote Project로 `m8crobe/fruit-archive` 연결 및 **Settings → AI Credit Overages = Never** 확인.
-3. **Network Secrets**에 허용 호스트 `preview-qrnl--fruit-archive.amplify.app`, 헤더 `Authorization: Bearer <로컬 .secrets/preview_ingest_token.txt 값>` 등록 (+ 발급한 공공/네이버 API 키 등록).
+3. **Network Secrets**에 허용 호스트 `fruit-archive.amplify.app`, 헤더 `Authorization: Bearer <로컬 .secrets/preview_ingest_token.txt 값>` 등록 (+ 발급한 공공/네이버 API 키 등록). *(Preview 테스트가 필요하면 `preview-qrnl--fruit-archive.amplify.app`도 동일 토큰으로 병행 허용 가능)*
 4. 아래 2개 독립 Cloud Automation 등록 (기본 모델: **Flash**, 시간대: `Asia/Seoul`):
    - **Automation 1 (`Fruit Discovery`, 7일 주기):** `CRON_TZ=Asia/Seoul 0 6 * * 1`, 프롬프트 `agents/FRUIT_DISCOVERY.md`
    - **Automation 2 (`Fruit Price Tracker`, 3일 주기):** `CRON_TZ=Asia/Seoul 0 6 */3 * *` (3일 간격 미지원 시 매일 `0 6 * * *`로 두고 `check_due.py` 사전 판정으로 3일마다만 실행), 프롬프트 `agents/FRUIT_PRICE_TRACKER.md`
-5. 초기 1회 수동 Remote 실행으로 할당량·적재 정상 동작 확인 후 정식 `production` 배포 여부를 결정합니다.
+5. 초기 1회 수동 Remote 실행으로 `https://fruit-archive.amplify.app/api/ingest` 적재 및 할당량 정상 동작을 확인하면 일일 자동 운영이 완료됩니다.
 
 ### C. IDE 권장 설정
 - 현재 활성 워크스페이스가 미지정 상태입니다. `C:\Users\82103\.gemini\antigravity\scratch\fruit-archive` 폴더를 활성 워크스페이스로 열어 두시면 이후 작업이 편리합니다.

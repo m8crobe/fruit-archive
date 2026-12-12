@@ -283,3 +283,26 @@
   - `/fruits`: 전체 175종 중 **137/137장 사진 HTTP 200/304 정상 로드**(오류 0건, 보태니컬 일러스트 38종), 신규 14종 전원 가시 영역 정상 표시 확인.
   - `/fruits/gamhong-apple`: 농진청 공공누리 1유형 감홍 사과 실사(`538×320`), 전체 3위·사과 1위·월 48,440회·검증 출처 정상 확인.
   - `/fruits/jukhyang-strawberry`: 죽향 딸기 스튜디오 참고 이미지 및 반투명 `AI 스튜디오 참고` 배지 정상 확인.
+
+---
+
+## 2026-12-12 (AWS Amplify Gen 3 Production 무료 배포 — `https://fruit-archive.amplify.app` 오픈 및 데이터 100% 무손실 이관)
+
+### 1. 무료 운영 및 과금 정책 검증
+- **AWS Amplify Gen 3 Basic 무료 플랜 (`$0/월`) 공식 사양 재확인:** 앱당 **2개 환경(`preview` + `production`)** 및 백엔드 2개·브랜치 10개·백엔드당 월 100 BCU-시간·DB 1 GB·트래픽 100 GB 기본 포함, 초과 시 자동 과금(pay-as-you-go overages) 없이 백엔드 자동 일시 중지 동작 확인.
+- **무료 기본 도메인 할당:** 유료 도메인 구매나 Route 53 유료 호스팅 영역 생성 없이 `production` 기본 도메인 **`https://fruit-archive.amplify.app`** 즉시 할당·HTTPS 활성화 확인.
+- **기존 Preview 보존:** `https://preview-qrnl--fruit-archive.amplify.app` (`source-upload` 브랜치) 및 기존 데이터 전혀 삭제·훼손 없이 병행 유지, 월 누적 BCU 사용량 `2.90 / 100 BCU-hours` 확인.
+
+### 2. 배포·시크릿·데이터 무손실 이관 및 자동화 연동 갱신
+- **시크릿 등록:** `aws amplifygen3 var set INGEST_API_TOKEN --secret --env production --region eu-north-1`로 stdin 경유 안전 등록(`INGEST_API_TOKEN=******`).
+- **Production 최초 배포 (`DeploymentID 1sw4xrezhi`):** 12개 SQL 마이그레이션(`20261212020000`~`20261212050900`) 전량 적용 성공(`25s`), Next.js 빌드·배포 완료(`58s`), `https://fruit-archive.amplify.app` HTTP 200 응답 확인.
+- **실측 동적 데이터 100% 무손실 이관 & 멱등성 검증:**
+  - 무인증 `POST /api/ingest` HTTP 401 차단 확인 후, 검증 완료된 4종 실측 데이터(소비자 5종·대량 21종+뉴스·aT/KAMIS 90일 소매가 649건 8배치·네이버 검색광고 175종 3배치, 총 13배치) 전부 HTTP 200·거부 0건으로 이관 완료.
+  - 재실행 멱등성 검증(`same_run_id=True`, 거부 0건) 및 `Production` vs `Preview` `/api/public/summary` **1:1 완전 일치** 확인(`fruit_categories=50`, `published_varieties=175`, `retailers=20`, `products=54`, `price_history=682`, `news_articles=14`).
+- **Antigravity 자동화 연동 기본 타깃 갱신:** `agents/FRUIT_DISCOVERY.md`, `agents/FRUIT_PRICE_TRACKER.md`, `scripts/ingest/check_due.py`, `scripts/ingest/fetch_context.py`, `scripts/public_api/collect_naver_searchad_all.py`, `README.md`, `docs/HANDOFF.md`의 기본 URL을 `https://fruit-archive.amplify.app`으로 갱신하고 `check_due.py`·`fetch_context.py` 실동작 검증 완료(`is_due=false`, `next_due_at=2026-12-15T09:04:22Z`).
+
+### 3. 라이브 브라우저 검증 (`https://fruit-archive.amplify.app`)
+- `/` 메인: HTTPS 정상, 13/13 이미지 로드(오류 0건), `지금 인기 있는 과일 TOP 10` 실측 검색량 정상 표시.
+- `/fruits` 도감: 기본 `인기순` 정렬, 상위 4개 카드(`대봉감`·`황금향`·`감홍 사과`·`엔비 사과`) 실사 정상 표시.
+- `/fruits/hongro-apple`: aT/KAMIS 공공 평균 소매가 `22,458원` 및 90일 SVG 시세 변동 그래프 정상 표시, 판매처·구매 링크 0건 확인.
+- `/data-lab`: `과일 종류 50종`, `등록 품종 175종`, `가격 확보 품종 28종`, `누적 상품 54건`, `누적 가격 기록 682건`, `누적 뉴스 14건`, `검색량 확보 175/175종`, `공공 API 수집 824건` 실측 반영 확인.

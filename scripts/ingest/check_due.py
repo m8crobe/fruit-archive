@@ -28,7 +28,7 @@ def main() -> int:
         "--base-url",
         default=os.environ.get(
             "FRUIT_ARCHIVE_BASE_URL",
-            "https://preview-qrnl--fruit-archive.amplify.app",
+            "https://fruit-archive.amplify.app",
         ),
     )
     args = parser.parse_args()

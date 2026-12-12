@@ -10,7 +10,7 @@ GitHub Actions나 별도의 유료 Gemini API는 사용하지 않습니다.
 웹 검색이나 브라우저를 열기 **전에** 반드시 아래 일반 코드를 먼저 실행하여 실행 대상 여부를 확인합니다.
 
 ```bash
-python scripts/ingest/check_due.py --job fruit_price_tracker --base-url https://preview-qrnl--fruit-archive.amplify.app
+python scripts/ingest/check_due.py --job fruit_price_tracker --base-url https://fruit-archive.amplify.app
 ```
 
 - 출력 JSON에서 `"is_due": false` 이면 **AI 검색을 전혀 수행하지 않고 즉시 정상 종료**합니다.
@@ -58,6 +58,6 @@ python scripts/ingest/check_due.py --job fruit_price_tracker --base-url https://
 2. 환산가(100g/1kg/개당), 배송비 포함 총구매가, 대표 판매 규격 선정은 AI가 계산하지 말고 일반 코드에 위임합니다.
 3. 검증 및 전송 모듈 실행 (Network Secrets가 허용 호스트에만 Bearer 헤더 주입):
    ```bash
-   python scripts/ingest/submit_output.py --input <output.json> --url https://preview-qrnl--fruit-archive.amplify.app/api/ingest
+   python scripts/ingest/submit_output.py --input <output.json> --url https://fruit-archive.amplify.app/api/ingest
    ```
 4. DB 삭제, 스키마 변경, 임의 SQL 실행은 금지됩니다.
