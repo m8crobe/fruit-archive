@@ -74,7 +74,7 @@ export function standardizePackageUnit(
   if (/트레이/.test(source)) return "트레이";
   if (/박스|상자|box/i.test(source)) return "박스";
   if (/송이/.test(source)) return "송이";
-  if (/봉지|\(봉\)|\d+봉|봉(?![가-힣])/.test(source)) return "봉";
+  if (/봉지|\(봉\)|\d+봉|(?<![가-힣])봉(?![가-힣])/.test(source)) return "봉";
   if (/팩|pack/i.test(source)) return "팩";
   if (/통(?![가-힣])/.test(source)) return "통";
   if (/\d+\s*개(?![가-힣])/.test(source)) return "개";
@@ -112,7 +112,7 @@ export function normalizePackageSpec(input: {
     input.raw_package_unit,
   );
   const isGift =
-    typeof input.is_gift_set === "boolean" ? input.is_gift_set : qualityTier === "gift";
+    Boolean(input.is_gift_set) || qualityTier === "gift";
 
   const stdUnit =
     (STANDARD_PACKAGE_UNITS.includes(input.standard_package_unit as StandardPackageUnit)
@@ -162,7 +162,7 @@ export function normalizePackageSpec(input: {
     specLabel = `${countPrefix} · ${formatWeightHuman(totalW)}`;
   } else if (fruitCnt !== null) {
     specKey = `${unitKey}_${fruitCnt}ea`;
-    specLabel = `${countPrefix} · ${fruitCnt}입`;
+    specLabel = stdUnit === "개" ? `${fruitCnt}개` : `${countPrefix} · ${fruitCnt}입`;
   } else if (countRangeLabel) {
     specKey = `${unitKey}_${countRangeLabel.replace(/[^0-9]/g, "_")}`;
     specLabel = `${countPrefix} · ${countRangeLabel}`;
@@ -216,8 +216,7 @@ export function computeUnitPrices(params: {
   const reg = cleanPrice(params.regular_price_krw);
   const sale = cleanPrice(params.sale_price_krw);
 
-  const isPriceUsable =
-    params.availability_status === "in_stock" || params.availability_status === "sold_out";
+  const isPriceUsable = params.availability_status === "in_stock";
 
   const effective = !isPriceUsable
     ? null

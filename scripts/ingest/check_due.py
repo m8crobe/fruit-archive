@@ -35,13 +35,17 @@ def main() -> int:
 
     url = f"{args.base_url.rstrip('/')}/api/public/job-status?job_code={args.job}"
     req = urllib.request.Request(url, headers={"User-Agent": "FruitArchiveDueChecker/0.1"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8", errors="replace"))
-
-    jobs = data.get("jobs", [])
-    if not jobs:
-        print(json.dumps({"is_due": True, "reason": "no_prior_state_record"}, ensure_ascii=False))
-        return 0
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.load(resp)
+    except (OSError, ValueError):
+        print("공개 API 응답을 확인할 수 없어 실행을 중단합니다.", file=sys.stderr)
+        return 2
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    if (not isinstance(jobs, list) or len(jobs) != 1 or not isinstance(jobs[0], dict)
+            or jobs[0].get("job_code") != args.job or type(jobs[0].get("is_due")) is not bool):
+        print("실행 상태가 없거나 불완전하여 수집을 중단합니다.", file=sys.stderr)
+        return 2
 
     job = jobs[0]
     print(json.dumps(job, ensure_ascii=False, indent=2))

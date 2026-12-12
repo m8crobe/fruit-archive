@@ -1,5 +1,7 @@
 # DATA_FEASIBILITY — 5개 과일 품종 실데이터 E2E 검증 결과
 
+> 이 문서는 초기 Preview에서 수행한 단계별 실험 기록이다. 현재 기준은 [Production 검증 보고서](AUDIT.md)에서 확인한다.
+
 > 최종 검증 일시: 2026-12-12 (KST)  
 > 배포 검증 환경: `https://preview-qrnl--fruit-archive.amplify.app` (AWS Amplify Gen 3 Basic, `eu-north-1`)  
 > 검증 증적 파일: `scripts/verify/e2e_5fruits_live_proof.json`, `scripts/verify/resolved_real_news.json`, `scripts/verify/verified_news_and_commons.json`

@@ -1,3 +1,4 @@
+import { readPages } from "@/lib/read-pages";
 import { NextResponse } from "next/server";
 import { createPublicBackendClient } from "@/lib/amplify-backend";
 
@@ -22,38 +23,49 @@ export async function GET() {
     const currentMonthKst = kstNow.getUTCMonth() + 1;
     const todayKst = kstNow.toISOString().slice(0, 10);
 
-    const [varietiesRes, aliasesRes, seasonsRes, productsRes, runsRes] =
-      await Promise.all([
+    const [varietiesRes, aliasesRes, seasonsRes, productsRes, runsRes] = await Promise.all([
+      readPages((from, to) =>
         client
           .from("fruit_varieties")
-          .select("id, slug, name_ko, official_cultivar_name, korea_launch_status, korea_first_release_date")
-          .order("id", { ascending: true }),
+          .select(
+            "id, slug, name_ko, official_cultivar_name, korea_launch_status, korea_first_release_date",
+          )
+          .order("id")
+          .range(from, to),
+      ),
+      readPages((from, to) =>
         client
           .from("variety_aliases")
-          .select("variety_id, alias_name, is_ambiguous"),
+          .select("variety_id, alias_name, is_ambiguous")
+          .order("id")
+          .range(from, to),
+      ),
+      readPages((from, to) =>
         client
           .from("seasonality")
           .select("variety_id, season_type, start_month, end_month, peak_months")
-          .eq("season_type", "korea_retail_sale"),
-        client
-          .from("products")
-          .select("id, retailer_id, external_product_id, product_name, product_url, current_status, last_checked_at")
-          .order("last_checked_at", { ascending: true })
-          .limit(30),
-        client
-          .from("collection_runs")
-          .select("run_key, started_at, status")
-          .order("started_at", { ascending: false })
-          .limit(3),
-      ]);
+          .eq("season_type", "korea_retail_sale")
+          .order("id")
+          .range(from, to),
+      ),
+      client
+        .from("products")
+        .select("id, current_status, last_checked_at")
+        .order("last_checked_at", { ascending: true })
+        .limit(30),
+      client
+        .from("collection_runs")
+        .select("run_key, started_at, status")
+        .order("started_at", { ascending: false })
+        .limit(3),
+    ]);
 
+    if ([varietiesRes, aliasesRes, seasonsRes, productsRes, runsRes].some((r) => r.error)) {
+      return NextResponse.json({ error: "CONTEXT_FETCH_FAILED" }, { status: 503 });
+    }
     const seasonMap = new Map<number, boolean>();
     for (const s of seasonsRes.data ?? []) {
-      const inSeason = isMonthInRange(
-        currentMonthKst,
-        Number(s.start_month),
-        Number(s.end_month),
-      );
+      const inSeason = isMonthInRange(currentMonthKst, Number(s.start_month), Number(s.end_month));
       if (inSeason) {
         seasonMap.set(Number(s.variety_id), true);
       }
@@ -84,9 +96,7 @@ export async function GET() {
     return NextResponse.json({
       today_kst: todayKst,
       current_month_kst: currentMonthKst,
-      in_season_variety_slugs: varieties
-        .filter((v) => v.is_in_korea_season_now)
-        .map((v) => v.slug),
+      in_season_variety_slugs: varieties.filter((v) => v.is_in_korea_season_now).map((v) => v.slug),
       registered_varieties: varieties,
       stale_products: productsRes.data ?? [],
       recent_runs: runsRes.data ?? [],

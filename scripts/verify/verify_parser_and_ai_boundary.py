@@ -127,7 +127,10 @@ def normalize_text(text: str) -> str:
 
 def is_processed_food(title: str) -> bool:
     """과일 가공품 여부를 규칙 기반으로 판별한다."""
-    masked = title
+    compact = re.sub(r"[\s\u200b-\u200d\ufeff]+", "", title)
+    if re.search(r"(사과|배|포도|귤|복숭아|딸기|레드향)즙|레드향청|농축액|분말|통조림|냉동|착즙|과일청|과일칩", compact):
+        return True
+    masked = compact
     for protected in VARIETY_PROTECTED_TERMS:
         masked = masked.replace(protected, "")
     if any(kw in masked for kw in PROCESSED_KEYWORDS):

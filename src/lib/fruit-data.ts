@@ -1,3 +1,13 @@
+import { readPages } from "./read-pages";
+import { normalizeVolume, rankVolumes } from "./observations";
+import {
+  observedSpecKey,
+  publicNote,
+  publicSpecLabel,
+  visibleImage,
+  mentionsSeller,
+  isReferenceUrl,
+} from "./public-display";
 import { createPublicBackendClient } from "@/lib/amplify-backend";
 
 export interface FruitCategory {
@@ -187,14 +197,7 @@ export interface NewsArticleRecord {
 
 export interface PriceOfferView {
   product_id: number;
-  retailer_name: string;
-  retailer_code: string;
-  retailer_group: string;
-  platform_name: string | null;
-  seller_name: string | null;
-  product_name: string;
-  product_url: string;
-  channel_type: string;
+  is_public: boolean;
   raw_package_unit: string | null;
   standard_package_unit: string | null;
   package_spec_key: string | null;
@@ -212,29 +215,20 @@ export interface PriceOfferView {
   price_per_100g_krw: number | null;
   price_per_1kg_krw: number | null;
   price_per_unit_krw: number | null;
-  discount_condition: string | null;
   is_member_only_price: boolean;
   has_card_or_coupon_discount: boolean;
   shipping_fee_included: boolean | null;
   base_shipping_fee_krw: number | null;
   free_shipping_threshold_krw: number | null;
-  extra_shipping_note: string | null;
   min_order_quantity: number;
   shipping_known: boolean;
   total_price_with_shipping_krw: number | null;
-  price_type: string;
-  collection_method: string;
 }
 
 export interface PriceHistoryPoint {
   observed_date_kst: string;
   product_id: number;
-  retailer_code: string;
-  retailer_name: string;
-  retailer_group: string;
-  platform_name: string | null;
-  seller_name: string | null;
-  price_type: string;
+  is_public: boolean;
   package_spec_key: string | null;
   package_spec_label: string | null;
   quality_tier: string;
@@ -305,9 +299,7 @@ export interface CollectionErrorRecord {
   id: number;
   run_id: number;
   stage: string;
-  target: string;
   error_code: string;
-  safe_message: string;
   occurred_at: string;
 }
 
@@ -322,12 +314,13 @@ export interface DataSourceRecord {
   is_active: boolean;
 }
 
-export interface ChannelBreakdownRow {
-  retailer_group: string;
-  label: string;
-  product_count: number;
-  in_stock_count: number;
-  price_record_count: number;
+function publicNews(news: NewsArticleRecord[]) {
+  return news
+    .filter((n) => isReferenceUrl(n.source_url) && !mentionsSeller(n.title + " " + n.publisher))
+    .map((n) => ({
+      ...n,
+      summary_ko: publicNote(n.summary_ko) ?? "기사 원문에서 자세한 내용을 확인할 수 있습니다.",
+    }));
 }
 
 export function getCurrentKstMonth(): number {
@@ -390,31 +383,6 @@ export function availabilityLabel(status: string): string {
   }
 }
 
-export function retailerGroupLabel(group: string): string {
-  switch (group) {
-    case "department_store":
-      return "백화점";
-    case "hypermarket":
-      return "대형마트";
-    case "warehouse_club":
-      return "창고형 마트";
-    case "online_specialty":
-      return "온라인 전문몰";
-    case "online_marketplace":
-      return "온라인 오픈마켓";
-    case "farm_direct":
-      return "산지 직송";
-    case "producer_official":
-      return "생산자 직영몰";
-    case "public_retail_avg":
-      return "공공기관 평균 소매가";
-    case "wholesale_market":
-      return "도매시장 시세";
-    default:
-      return "유통처";
-  }
-}
-
 export function qualityTierLabel(tier: string): string {
   switch (tier) {
     case "home_ugly":
@@ -455,27 +423,8 @@ export async function getCatalogData(): Promise<{
   try {
     const client = createPublicBackendClient();
 
-    // PostgREST 기본 1,000건 상한을 안전하게 넘기기 위한 페이지네이션 조회 헬퍼
-    const fetchAll = async <T,>(
-      table: string,
-      selectCols = "*",
-      orderCol?: string,
-      ascending = true,
-      maxPages = 5,
-    ): Promise<{ data: T[]; error: unknown }> => {
-      const all: T[] = [];
-      const pageSize = 1000;
-      for (let page = 0; page < maxPages; page++) {
-        let q = client.from(table).select(selectCols).range(page * pageSize, (page + 1) * pageSize - 1);
-        if (orderCol) q = q.order(orderCol, { ascending });
-        const res = await q;
-        if (res.error) return { data: all, error: res.error };
-        const rows = (res.data as T[]) ?? [];
-        all.push(...rows);
-        if (rows.length < pageSize) break;
-      }
-      return { data: all, error: null };
-    };
+    const fetchAll = <T>(table: string) =>
+      readPages<T>((from, to) => client.from(table).select("*").order("id").range(from, to));
 
     const [
       catRes,
@@ -492,52 +441,54 @@ export async function getCatalogData(): Promise<{
       priceRes,
       newsRes,
     ] = await Promise.all([
-      fetchAll<FruitCategory>("fruit_categories", "*", "id", true, 2),
-      fetchAll<BrandRecord>("brands", "*", "id", true, 2),
-      fetchAll<FruitVariety>("fruit_varieties", "*", "id", true, 3),
-      fetchAll<SeasonalityRecord>("seasonality", "*", "id", true, 4),
-      fetchAll<VarietyAlias>("variety_aliases", "*", "id", true, 4),
-      fetchAll<RepresentativeSpecRecord>("variety_representative_specs", "*", "id", true, 3),
-      fetchAll<SearchKeywordRecord>("variety_search_keywords", "*", "id", true, 4),
-      client
-        .from("search_volume_snapshots")
-        .select("*")
-        .order("collected_date_kst", { ascending: false })
-        .limit(500),
-      client
-        .from("product_variety_matches")
-        .select("product_id, variety_id")
-        .eq("is_active", true)
-        .eq("validation_state", "auto_ready")
-        .limit(1000),
-      client
-        .from("products")
-        .select("id, retailer_id, current_status, is_gift_set, quality_tier, package_spec_key, package_spec_label")
-        .limit(1000),
-      client
-        .from("retailers")
-        .select("id, retailer_group")
-        .limit(100),
-      fetchAll<{
-        product_id: number;
-        observed_date_kst: string;
-        effective_public_price_krw: number | null;
-        price_per_100g_krw: number | null;
-      }>(
-        "price_history",
-        "product_id, observed_date_kst, effective_public_price_krw, price_per_100g_krw",
-        "observed_date_kst",
-        false,
-        5,
+      fetchAll<FruitCategory>("fruit_categories"),
+      fetchAll<BrandRecord>("brands"),
+      fetchAll<FruitVariety>("fruit_varieties"),
+      fetchAll<SeasonalityRecord>("seasonality"),
+      fetchAll<VarietyAlias>("variety_aliases"),
+      fetchAll<RepresentativeSpecRecord>("variety_representative_specs"),
+      fetchAll<SearchKeywordRecord>("variety_search_keywords"),
+      readPages((from, to) =>
+        client
+          .from("search_volume_snapshots")
+          .select("*")
+          .order("collected_date_kst", { ascending: false })
+          .order("id", { ascending: false })
+          .range(from, to),
       ),
-      client
-        .from("news_articles")
-        .select("*")
-        .order("published_at", { ascending: false })
-        .limit(8),
+      readPages((from, to) =>
+        client
+          .from("product_variety_matches")
+          .select("product_id, variety_id")
+          .eq("is_active", true)
+          .eq("validation_state", "auto_ready")
+          .order("id")
+          .range(from, to),
+      ),
+      readPages((from, to) =>
+        client
+          .from("products")
+          .select(
+            "id, retailer_id, current_status, is_gift_set, quality_tier, package_spec_key, package_spec_label",
+          )
+          .order("id")
+          .range(from, to),
+      ),
+      client.from("retailers").select("id, retailer_group"),
+      readPages((from, to) =>
+        client
+          .from("price_history")
+          .select(
+            "product_id, observed_date_kst, effective_public_price_krw, price_per_100g_krw, price_type",
+          )
+          .order("observed_date_kst", { ascending: false })
+          .order("id")
+          .range(from, to),
+      ),
+      client.from("news_articles").select("*").order("published_at", { ascending: false }).limit(8),
     ]);
 
-    if (catRes.error || varRes.error) {
+    if (catRes.error || varRes.error || retailerRes.error || newsRes.error) {
       return {
         connected: false,
         categories: [],
@@ -550,47 +501,33 @@ export async function getCatalogData(): Promise<{
 
     const categories = (catRes.data as FruitCategory[]) ?? [];
     const brands = (brandRes.data as BrandRecord[]) ?? [];
-    const seasons = (seasonRes.data as SeasonalityRecord[]) ?? [];
+    const seasons = seasonRes.data.map((row) => ({ ...row, notes: publicNote(row.notes) }));
     const aliases = (aliasRes.data as VarietyAlias[]) ?? [];
-    const repSpecs = (repSpecRes.data as RepresentativeSpecRecord[]) ?? [];
+    const repSpecs = repSpecRes.data.map((spec) => ({
+      ...spec,
+      package_spec_label: publicSpecLabel(spec.package_spec_label) ?? "규격 미확인",
+    }));
     const keywords = (kwRes.data as SearchKeywordRecord[]) ?? [];
     const volumeRows = (volRes.data as SearchVolumeSnapshotRecord[]) ?? [];
-    const rawVarieties = (varRes.data as FruitVariety[]) ?? [];
+    const rawVarieties = varRes.data.map((v) => ({
+      ...v,
+      diff_from_common: publicNote(v.diff_from_common),
+      hero_image_path: visibleImage(v.slug, v.hero_image_path),
+    }));
 
     const catMap = new Map(categories.map((c) => [c.id, c]));
     const brandMap = new Map(brands.map((b) => [b.id, b]));
     const specMap = new Map(repSpecs.map((s) => [s.variety_id, s]));
 
-    // 품종별 최신 검색량 스냅샷 1건 추출
-    const latestVolByVariety = new Map<number, SearchVolumeSnapshotRecord>();
-    for (const row of volumeRows) {
-      if (!latestVolByVariety.has(row.variety_id)) {
-        latestVolByVariety.set(row.variety_id, row);
-      }
-    }
-
-    // 순위가 DB에 아직 비어 있다면 최신 스냅샷 기준으로 전체/카테고리 순위 동적 계산
-    const rankedSnaps = Array.from(latestVolByVariety.values())
-      .filter((s) => s.total_monthly_volume !== null && !s.is_below_threshold)
-      .sort((a, b) => (b.total_monthly_volume ?? 0) - (a.total_monthly_volume ?? 0));
-    const varietyCatMap = new Map(rawVarieties.map((v) => [v.id, v.category_id]));
-    const catRankCounter = new Map<number, number>();
-    rankedSnaps.forEach((snap, idx) => {
-      if (snap.overall_rank === null) {
-        snap.overall_rank = idx + 1;
-      }
-      const cid = varietyCatMap.get(snap.variety_id) ?? 0;
-      const nextCatRank = (catRankCounter.get(cid) ?? 0) + 1;
-      catRankCounter.set(cid, nextCatRank);
-      if (snap.category_rank === null) {
-        snap.category_rank = nextCatRank;
-      }
-    });
+    const latestVolByVariety = rankVolumes(
+      volumeRows,
+      new Map(rawVarieties.map((v) => [v.id, v.category_id])),
+    );
 
     // 품종별 최신 판매 중 상품가(소비자 유통 표본 vs 공공기관 평균 소매가 엄격 분리)
     const retailerGroupMap = new Map<number, string>();
     for (const r of retailerRes.data ?? []) {
-      retailerGroupMap.set(Number(r.id), String(r.retailer_group ?? "hypermarket"));
+      retailerGroupMap.set(Number(r.id), String(r.retailer_group ?? "unknown"));
     }
 
     const prodMap = new Map<
@@ -605,13 +542,15 @@ export async function getCatalogData(): Promise<{
       }
     >();
     for (const p of prodRes.data ?? []) {
+      const group = retailerGroupMap.get(Number(p.retailer_id)) ?? "unknown";
+      const isPublic = group === "public_retail_avg";
       prodMap.set(Number(p.id), {
-        retailer_group: retailerGroupMap.get(Number(p.retailer_id)) ?? "hypermarket",
+        retailer_group: group,
         current_status: String(p.current_status),
         is_gift_set: Boolean(p.is_gift_set),
         quality_tier: String(p.quality_tier ?? "standard"),
-        package_spec_key: p.package_spec_key ? String(p.package_spec_key) : null,
-        package_spec_label: p.package_spec_label ? String(p.package_spec_label) : null,
+        package_spec_key: observedSpecKey(p.package_spec_key ?? null, isPublic),
+        package_spec_label: publicSpecLabel(p.package_spec_label, isPublic),
       });
     }
 
@@ -625,6 +564,8 @@ export async function getCatalogData(): Promise<{
     >();
     for (const h of priceRes.data ?? []) {
       const pid = Number(h.product_id);
+      const group = prodMap.get(pid)?.retailer_group;
+      if (!group || group === "unknown" || group !== h.price_type) continue;
       if (!latestPriceByProd.has(pid)) {
         latestPriceByProd.set(pid, {
           observed_date_kst: String(h.observed_date_kst),
@@ -653,7 +594,7 @@ export async function getCatalogData(): Promise<{
           isMonthInRange(currentMonthKst, s.start_month, s.end_month),
       );
       const repSpec = specMap.get(v.id) ?? null;
-      const pids = prodIdsByVariety.get(v.id) ?? [];
+      const pids = (prodIdsByVariety.get(v.id) ?? []).sort((a, b) => a - b);
 
       const activePrices: number[] = [];
       const activePer100gStandard: number[] = [];
@@ -673,7 +614,8 @@ export async function getCatalogData(): Promise<{
           continue;
         }
         // 공공기관 조사 평균 소매가(aT/KAMIS)는 소비자 유통 표본과 엄격 분리
-        if (p.retailer_group === "public_retail_avg" || p.retailer_group === "wholesale_market") {
+        if (p.retailer_group === "wholesale_market" || p.current_status !== "in_stock") continue;
+        if (p.retailer_group === "public_retail_avg") {
           if (!publicAvg || lp.observed_date_kst > publicAvg.date) {
             publicAvg = {
               price: lp.effective_public_price_krw,
@@ -682,9 +624,6 @@ export async function getCatalogData(): Promise<{
               date: lp.observed_date_kst,
             };
           }
-          continue;
-        }
-        if (p.current_status !== "in_stock") {
           continue;
         }
         activeOfferCount += 1;
@@ -733,7 +672,7 @@ export async function getCatalogData(): Promise<{
       connected: true,
       categories,
       varieties,
-      recentNews: (newsRes.data as NewsArticleRecord[]) ?? [],
+      recentNews: publicNews((newsRes.data as NewsArticleRecord[]) ?? []),
       latestSearchCollectedDate,
       currentMonthKst,
     };
@@ -761,6 +700,7 @@ export async function getVarietyDetail(slug: string): Promise<{
   news: NewsArticleRecord[];
 }> {
   const catalog = await getCatalogData();
+  if (!catalog.connected) throw new Error("도감 조회 실패");
   const variety = catalog.varieties.find((v) => v.slug === slug) ?? null;
   if (!variety) {
     return {
@@ -777,56 +717,54 @@ export async function getVarietyDetail(slug: string): Promise<{
   }
 
   const client = createPublicBackendClient();
-  const [
-    relRes,
-    evRes,
-    specHistRes,
-    matchRes,
-    newsRelRes,
-    retailersRes,
-    volHistRes,
-    trendRes,
-  ] = await Promise.all([
-    client.from("variety_relationships").select("*").eq("variety_id", variety.id),
-    client
-      .from("source_evidence")
-      .select("*")
-      .eq("entity_type", "fruit_variety")
-      .eq("entity_id", variety.id),
-    client
-      .from("variety_spec_history")
-      .select("id, previous_spec_label, new_spec_label, reason, changed_at")
-      .eq("variety_id", variety.id)
-      .order("changed_at", { ascending: false })
-      .limit(5),
-    client
-      .from("product_variety_matches")
-      .select("product_id")
-      .eq("variety_id", variety.id)
-      .eq("is_active", true)
-      .eq("validation_state", "auto_ready"),
-    client.from("news_variety_relations").select("article_id").eq("variety_id", variety.id),
-    client.from("retailers").select("id, retailer_code, name_ko, retailer_group"),
-    client
-      .from("search_volume_snapshots")
-      .select("*")
-      .eq("variety_id", variety.id)
-      .order("collected_date_kst", { ascending: true }),
-    client
-      .from("search_trend_series")
-      .select("*")
-      .eq("variety_id", variety.id)
-      .order("period_date", { ascending: true }),
-  ]);
+  const [relRes, evRes, specHistRes, matchRes, newsRelRes, retailersRes, volHistRes, trendRes] =
+    await Promise.all([
+      client.from("variety_relationships").select("*").eq("variety_id", variety.id),
+      client
+        .from("source_evidence")
+        .select("*")
+        .in("entity_type", ["fruit_variety", "variety"])
+        .eq("entity_id", variety.id),
+      client
+        .from("variety_spec_history")
+        .select("id, previous_spec_label, new_spec_label, reason, changed_at")
+        .eq("variety_id", variety.id)
+        .order("changed_at", { ascending: false })
+        .limit(5),
+      client
+        .from("product_variety_matches")
+        .select("product_id")
+        .eq("variety_id", variety.id)
+        .eq("is_active", true)
+        .eq("validation_state", "auto_ready"),
+      client.from("news_variety_relations").select("article_id").eq("variety_id", variety.id),
+      client.from("retailers").select("id, retailer_group"),
+      readPages((from, to) =>
+        client
+          .from("search_volume_snapshots")
+          .select("*")
+          .eq("variety_id", variety.id)
+          .order("collected_date_kst")
+          .order("id")
+          .range(from, to),
+      ),
+      readPages((from, to) =>
+        client
+          .from("search_trend_series")
+          .select("*")
+          .eq("variety_id", variety.id)
+          .order("period_date")
+          .order("id")
+          .range(from, to),
+      ),
+    ]);
 
-  const retailerMap = new Map<number, { code: string; name: string; group: string }>();
-  for (const r of retailersRes.data ?? []) {
-    retailerMap.set(Number(r.id), {
-      code: String(r.retailer_code),
-      name: String(r.name_ko),
-      group: String(r.retailer_group ?? "hypermarket"),
-    });
+  if ([relRes, evRes, specHistRes, matchRes, newsRelRes, retailersRes].some((r) => r.error)) {
+    throw new Error("품종 상세 조회 실패");
   }
+  const retailerMap = new Map(
+    (retailersRes.data ?? []).map((r) => [Number(r.id), String(r.retailer_group)]),
+  );
 
   const productIds = (matchRes.data ?? []).map((m) => Number(m.product_id));
   const offers: PriceOfferView[] = [];
@@ -834,41 +772,56 @@ export async function getVarietyDetail(slug: string): Promise<{
 
   if (productIds.length > 0) {
     const [prodRes, histRes] = await Promise.all([
-      client.from("products").select("*").in("id", productIds),
       client
-        .from("price_history")
-        .select("*")
-        .in("product_id", productIds)
-        .order("observed_date_kst", { ascending: true }),
+        .from("products")
+        .select(
+          "id, retailer_id, raw_package_unit, standard_package_unit, package_spec_key, package_spec_label, size_grade, quality_tier, is_gift_set, total_weight_grams, weight_grams, fruit_count, quantity_count, current_status",
+        )
+        .in("id", productIds),
+      readPages((from, to) =>
+        client
+          .from("price_history")
+          .select(
+            "id, product_id, observed_date_kst, regular_price_krw, sale_price_krw, effective_public_price_krw, price_per_100g_krw, price_per_1kg_krw, price_per_unit_krw, is_member_only_price, has_card_or_coupon_discount, shipping_fee_included, base_shipping_fee_krw, free_shipping_threshold_krw, min_order_quantity, shipping_known, total_price_with_shipping_krw, price_type, package_spec_key, package_spec_label, quality_tier",
+          )
+          .in("product_id", productIds)
+          .order("observed_date_kst")
+          .order("id")
+          .range(from, to),
+      ),
     ]);
+    if (prodRes.error) throw new Error("가격 조회 실패");
 
     const products = prodRes.data ?? [];
     const history = histRes.data ?? [];
 
     for (const p of products) {
       const pid = Number(p.id);
-      const ret = retailerMap.get(Number(p.retailer_id)) ?? {
-        code: "unknown",
-        name: "판매처",
-        group: "hypermarket",
-      };
-      const pHist = history.filter((h) => Number(h.product_id) === pid);
+      const group = retailerMap.get(Number(p.retailer_id));
+      if (!group || group === "wholesale_market") continue;
+      const isPublic = group === "public_retail_avg";
+      const pHist = history.filter((h) => Number(h.product_id) === pid && h.price_type === group);
+      if (p.current_status !== "in_stock" && pHist.length) {
+        // 이전 수집기의 품절일 가격도 공개 통계에서 제외한다.
+        const row = pHist.at(-1)!;
+        pHist[pHist.length - 1] = {
+          ...row,
+          effective_public_price_krw: null,
+          price_per_100g_krw: null,
+          price_per_1kg_krw: null,
+          price_per_unit_krw: null,
+          total_price_with_shipping_krw: null,
+        };
+      }
       const latest = pHist.length > 0 ? pHist[pHist.length - 1] : null;
 
       offers.push({
         product_id: pid,
-        retailer_name: ret.name,
-        retailer_code: ret.code,
-        retailer_group: ret.group,
-        platform_name: p.platform_name ? String(p.platform_name) : null,
-        seller_name: p.seller_name ? String(p.seller_name) : null,
-        product_name: String(p.product_name),
-        product_url: String(p.product_url),
-        channel_type: String(p.channel_type),
-        raw_package_unit: p.raw_package_unit ? String(p.raw_package_unit) : null,
+        is_public: isPublic,
+        raw_package_unit: publicNote(p.raw_package_unit),
         standard_package_unit: p.standard_package_unit ? String(p.standard_package_unit) : null,
-        package_spec_key: p.package_spec_key ? String(p.package_spec_key) : null,
-        package_spec_label: p.package_spec_label ? String(p.package_spec_label) : null,
+        package_spec_key: observedSpecKey(p.package_spec_key ?? null, isPublic),
+        package_spec_label: publicSpecLabel(p.package_spec_label, isPublic),
         size_grade: p.size_grade ? String(p.size_grade) : null,
         quality_tier: p.quality_tier ? String(p.quality_tier) : p.is_gift_set ? "gift" : "standard",
         is_gift_set: Boolean(p.is_gift_set),
@@ -892,7 +845,6 @@ export async function getVarietyDetail(slug: string): Promise<{
         price_per_100g_krw: latest?.price_per_100g_krw ? Number(latest.price_per_100g_krw) : null,
         price_per_1kg_krw: latest?.price_per_1kg_krw ? Number(latest.price_per_1kg_krw) : null,
         price_per_unit_krw: latest?.price_per_unit_krw ? Number(latest.price_per_unit_krw) : null,
-        discount_condition: latest?.discount_condition ? String(latest.discount_condition) : null,
         is_member_only_price: Boolean(latest?.is_member_only_price),
         has_card_or_coupon_discount: Boolean(latest?.has_card_or_coupon_discount),
         shipping_fee_included:
@@ -910,14 +862,11 @@ export async function getVarietyDetail(slug: string): Promise<{
           latest?.free_shipping_threshold_krw !== undefined
             ? Number(latest.free_shipping_threshold_krw)
             : null,
-        extra_shipping_note: latest?.extra_shipping_note ? String(latest.extra_shipping_note) : null,
         min_order_quantity: latest?.min_order_quantity ? Number(latest.min_order_quantity) : 1,
         shipping_known: Boolean(latest?.shipping_known),
         total_price_with_shipping_krw: latest?.total_price_with_shipping_krw
           ? Number(latest.total_price_with_shipping_krw)
           : null,
-        price_type: latest?.price_type ? String(latest.price_type) : ret.group,
-        collection_method: p.collection_method ? String(p.collection_method) : "ai_web_research",
       });
 
       for (const h of pHist) {
@@ -925,22 +874,9 @@ export async function getVarietyDetail(slug: string): Promise<{
           priceSeries.push({
             observed_date_kst: String(h.observed_date_kst),
             product_id: pid,
-            retailer_code: ret.code,
-            retailer_name: ret.name,
-            retailer_group: ret.group,
-            platform_name: p.platform_name ? String(p.platform_name) : null,
-            seller_name: p.seller_name ? String(p.seller_name) : null,
-            price_type: h.price_type ? String(h.price_type) : ret.group,
-            package_spec_key: h.package_spec_key
-              ? String(h.package_spec_key)
-              : p.package_spec_key
-                ? String(p.package_spec_key)
-                : null,
-            package_spec_label: h.package_spec_label
-              ? String(h.package_spec_label)
-              : p.package_spec_label
-                ? String(p.package_spec_label)
-                : null,
+            is_public: isPublic,
+            package_spec_key: observedSpecKey(h.package_spec_key ?? p.package_spec_key ?? null, isPublic),
+            package_spec_label: publicSpecLabel(h.package_spec_label ?? p.package_spec_label, isPublic),
             quality_tier: h.quality_tier
               ? String(h.quality_tier)
               : p.quality_tier
@@ -964,8 +900,8 @@ export async function getVarietyDetail(slug: string): Promise<{
             has_discount:
               Boolean(
                 h.sale_price_krw &&
-                  h.regular_price_krw &&
-                  Number(h.sale_price_krw) < Number(h.regular_price_krw),
+                h.regular_price_krw &&
+                Number(h.sale_price_krw) < Number(h.regular_price_krw),
               ) || Boolean(h.has_card_or_coupon_discount),
           });
         }
@@ -981,21 +917,31 @@ export async function getVarietyDetail(slug: string): Promise<{
       .select("*")
       .in("id", articleIds)
       .order("published_at", { ascending: false });
-    news = (newsRes.data as NewsArticleRecord[]) ?? [];
+    if (newsRes.error) throw new Error("뉴스 조회 실패");
+    news = publicNews((newsRes.data as NewsArticleRecord[]) ?? []);
   }
 
-  const volHist = ((volHistRes.data as SearchVolumeSnapshotRecord[]) ?? []).map((row) => ({ ...row }));
-  if (volHist.length > 0 && variety.latest_search_volume) {
-    const last = volHist[volHist.length - 1];
-    if (last.overall_rank === null) last.overall_rank = variety.latest_search_volume.overall_rank;
-    if (last.category_rank === null) last.category_rank = variety.latest_search_volume.category_rank;
-  }
+  const volHist = (volHistRes.data as SearchVolumeSnapshotRecord[]).map(normalizeVolume);
+  const latest = variety.latest_search_volume;
+  if (latest && latest.id === volHist.at(-1)?.id) volHist[volHist.length - 1] = latest;
 
+  // 사진 교체 마이그레이션은 두 종류의 엔터티 표기를 사용한다. 현재 사진의 마지막 근거만 노출한다.
+  const evidence = ((evRes.data ?? []) as SourceEvidenceRecord[]).sort((a, b) => a.id - b.id);
+  const photo = evidence.findLast((e) => e.field_name === "hero_image_path");
   return {
     variety,
     relationships: (relRes.data as VarietyRelationship[]) ?? [],
-    evidences: (evRes.data as SourceEvidenceRecord[]) ?? [],
-    specHistory: (specHistRes.data as SpecHistoryRecord[]) ?? [],
+    evidences: evidence.filter(
+      (e) =>
+        (e.field_name !== "hero_image_path" || (variety.hero_image_path && e === photo)) &&
+        (isReferenceUrl(e.evidence_url) || (e === photo && variety.hero_image_is_ai_generated)),
+    ),
+    specHistory: ((specHistRes.data as SpecHistoryRecord[]) ?? []).map((item) => ({
+      ...item,
+      previous_spec_label: publicSpecLabel(item.previous_spec_label),
+      new_spec_label: publicSpecLabel(item.new_spec_label) ?? "규격 미확인",
+      reason: item.previous_spec_label ? "규격 변경" : "초기 선정",
+    })),
     offers,
     priceSeries,
     searchVolumeHistory: volHist,
@@ -1017,8 +963,6 @@ export async function getDataLabSnapshot() {
     kwCountRes,
     volRowsRes,
     trendCountRes,
-    retailersRes,
-    prodsListRes,
     pricesListRes,
     matchesListRes,
     sourcesRes,
@@ -1029,61 +973,90 @@ export async function getDataLabSnapshot() {
   ] = await Promise.all([
     client.from("fruit_categories").select("*", { count: "exact", head: true }),
     client.from("fruit_varieties").select("*", { count: "exact", head: true }),
-    client
-      .from("fruit_varieties")
-      .select("*", { count: "exact", head: true })
-      .not("hero_image_path", "is", null)
-      .eq("hero_image_is_ai_generated", false),
+    readPages((from, to) =>
+      client
+        .from("fruit_varieties")
+        .select("slug, hero_image_path, hero_image_is_ai_generated")
+        .not("hero_image_path", "is", null)
+        .order("id")
+        .range(from, to),
+    ),
     client.from("products").select("*", { count: "exact", head: true }),
     client.from("price_history").select("*", { count: "exact", head: true }),
     client.from("news_articles").select("*", { count: "exact", head: true }),
     client.from("variety_representative_specs").select("*", { count: "exact", head: true }),
     client.from("variety_search_keywords").select("*", { count: "exact", head: true }),
-    client
-      .from("search_volume_snapshots")
-      .select("variety_id, collected_date_kst, collection_status, total_monthly_volume")
-      .order("collected_date_kst", { ascending: false })
-      .limit(500),
+    readPages((from, to) =>
+      client
+        .from("search_volume_snapshots")
+        .select(
+          "variety_id, collected_date_kst, collection_status, total_monthly_volume, target_period_label, pc_monthly_volume, mobile_monthly_volume, is_below_threshold",
+        )
+        .order("collected_date_kst", { ascending: false })
+        .order("id", { ascending: false })
+        .range(from, to),
+    ),
     client.from("search_trend_series").select("*", { count: "exact", head: true }),
-    client.from("retailers").select("id, retailer_group"),
-    client.from("products").select("id, retailer_id, current_status").limit(1000),
-    client.from("price_history").select("product_id, price_type").limit(2000),
-    client
-      .from("product_variety_matches")
-      .select("variety_id, product_id")
-      .eq("is_active", true)
-      .eq("validation_state", "auto_ready")
-      .limit(1000),
+    readPages((from, to) =>
+      client
+        .from("price_history")
+        .select("product_id, effective_public_price_krw, price_type")
+        .order("id")
+        .range(from, to),
+    ),
+    readPages((from, to) =>
+      client
+        .from("product_variety_matches")
+        .select("variety_id, product_id")
+        .eq("is_active", true)
+        .eq("validation_state", "auto_ready")
+        .order("id")
+        .range(from, to),
+    ),
     client.from("data_sources").select("*").order("id", { ascending: true }),
-    client
-      .from("collection_runs")
-      .select("*")
-      .order("started_at", { ascending: false })
-      .limit(20),
+    readPages((from, to) =>
+      client
+        .from("collection_runs")
+        .select(
+          "id,run_key,job_code,execution_mode,agent_model,started_at,finished_at,duration_seconds,status,validation_passed_count,validation_failed_count,new_products_count,new_prices_count,new_news_count,new_candidates_count,public_api_count,public_dataset_count,ai_search_count,ai_match_count,rule_handled_count,sources_visited,search_queries",
+        )
+        .order("started_at", { ascending: false })
+        .order("id", { ascending: false })
+        .range(from, to),
+    ),
     client.from("collection_job_state").select("*").order("id", { ascending: true }),
     client
       .from("collection_errors")
-      .select("*")
+      .select("id, stage, error_code, occurred_at")
       .order("occurred_at", { ascending: false })
       .limit(12),
-    client
-      .from("ai_evaluations")
-      .select("*")
-      .order("evaluated_at", { ascending: false })
-      .limit(3),
+    client.from("ai_evaluations").select("*").order("evaluated_at", { ascending: false }).limit(3),
   ]);
 
+  if (
+    [
+      catRes,
+      varRes,
+      prodCountRes,
+      priceCountRes,
+      newsRes,
+      repSpecsRes,
+      kwCountRes,
+      trendCountRes,
+      sourcesRes,
+      jobsRes,
+      errorsRes,
+      evalsRes,
+    ].some((r) => r.error)
+  )
+    throw new Error("운영 지표 조회 실패");
   const runs = (runsRes.data as CollectionRunRecord[]) ?? [];
   const jobs = (jobsRes.data as CollectionJobStateRecord[]) ?? [];
   const totalCandidatesLogged = runs.reduce((acc, r) => acc + (r.new_candidates_count ?? 0), 0);
   const completedRuns = runs.filter((r) => r.status !== "running");
-  const successfulRuns = completedRuns.filter(
-    (r) => r.status === "success" || r.status === "partial_success",
-  );
+  const successfulRuns = completedRuns.filter((r) => r.status === "success");
   const successRate =
-    completedRuns.length > 0
-      ? Math.round((successfulRuns.length / completedRuns.length) * 100)
-      : null;
+    completedRuns.length > 0 ? Math.round((successfulRuns.length / completedRuns.length) * 100) : null;
 
   const methodTotals = runs.reduce(
     (acc, r) => ({
@@ -1106,64 +1079,19 @@ export async function getDataLabSnapshot() {
     },
   );
 
-  // 판매 채널별 상품·가격 집계
-  const retailerGroupById = new Map<number, string>();
-  for (const r of retailersRes.data ?? []) {
-    retailerGroupById.set(Number(r.id), String(r.retailer_group ?? "hypermarket"));
-  }
-  const channelOrder = [
-    "department_store",
-    "hypermarket",
-    "warehouse_club",
-    "online_specialty",
-    "online_marketplace",
-    "farm_direct",
-    "producer_official",
-    "public_retail_avg",
-    "wholesale_market",
-  ];
-  const channelMap = new Map<string, ChannelBreakdownRow>();
-  for (const g of channelOrder) {
-    channelMap.set(g, {
-      retailer_group: g,
-      label: retailerGroupLabel(g),
-      product_count: 0,
-      in_stock_count: 0,
-      price_record_count: 0,
-    });
-  }
-  for (const p of prodsListRes.data ?? []) {
-    const g = retailerGroupById.get(Number(p.retailer_id)) ?? "hypermarket";
-    const row = channelMap.get(g);
-    if (row) {
-      row.product_count += 1;
-      if (p.current_status === "in_stock") row.in_stock_count += 1;
-    }
-  }
-  for (const ph of pricesListRes.data ?? []) {
-    const g = String(ph.price_type ?? "hypermarket");
-    const row = channelMap.get(g);
-    if (row) {
-      row.price_record_count += 1;
-    }
-  }
-  const channelBreakdown = Array.from(channelMap.values());
-
-  // 검색 인기도·트렌드 운영 지표
-  const volRows = volRowsRes.data ?? [];
-  const searchVarietiesWithVolume = new Set(
-    volRows
-      .filter((r) => r.collection_status === "success" || r.collection_status === "below_threshold")
-      .map((r) => Number(r.variety_id)),
-  ).size;
-  const searchSuccessCount = volRows.filter(
-    (r) => r.collection_status === "success" || r.collection_status === "below_threshold",
+  const volRows = (volRowsRes.data as SearchVolumeSnapshotRecord[]).map(normalizeVolume);
+  const latest = new Map<number, SearchVolumeSnapshotRecord>();
+  for (const row of volRows) if (!latest.has(row.variety_id)) latest.set(row.variety_id, row);
+  const latestRows = [...latest.values()];
+  const exact = latestRows.filter((row) => row.total_monthly_volume !== null).length;
+  const below = latestRows.filter((row) => row.is_below_threshold).length;
+  const partial = latestRows.filter(
+    (row) =>
+      row.total_monthly_volume === null &&
+      (row.pc_monthly_volume !== null || row.mobile_monthly_volume !== null),
   ).length;
-  const searchSuccessRate =
-    volRows.length > 0 ? Math.round((searchSuccessCount / volRows.length) * 100) : null;
-  const lastSearchCollectedDate = volRows[0]?.collected_date_kst
-    ? String(volRows[0].collected_date_kst)
-    : null;
+  const searchVarietiesWithVolume = exact + below + partial;
+  const lastSearchCollectedDate = volRows[0]?.collected_date_kst ?? null;
 
   // 시간순 누적 추이 (실제 collection_runs 기반)
   const chronological = [...runs].reverse();
@@ -1183,16 +1111,20 @@ export async function getDataLabSnapshot() {
     };
   });
 
-  const pricedProductIds = new Set((pricesListRes.data ?? []).map((p) => Number(p.product_id)));
+  const pricedProductIds = new Set(
+    pricesListRes.data
+      .filter((p) => p.effective_public_price_krw != null && p.price_type !== "wholesale_market")
+      .map((p) => Number(p.product_id)),
+  );
   const pricedVarietiesCount = new Set(
     (matchesListRes.data ?? [])
       .filter((m) => pricedProductIds.has(Number(m.product_id)))
       .map((m) => Number(m.variety_id)),
   ).size;
   const totalVarCount = varRes.count ?? 0;
-  const photoVarCount = photoVarRes.count ?? 0;
-  const photoCoveragePct =
-    totalVarCount > 0 ? Math.round((photoVarCount / totalVarCount) * 100) : 0;
+  const shown = photoVarRes.data.filter((row) => visibleImage(row.slug, row.hero_image_path));
+  const photoVarCount = shown.filter((row) => !row.hero_image_is_ai_generated).length;
+  const photoCoveragePct = totalVarCount > 0 ? Math.round((photoVarCount / totalVarCount) * 100) : 0;
 
   return {
     counts: {
@@ -1200,6 +1132,12 @@ export async function getDataLabSnapshot() {
       varieties: totalVarCount,
       photoVarieties: photoVarCount,
       photoCoveragePct,
+      aiImages: shown.length - photoVarCount,
+      heldImages: photoVarRes.data.length - shown.length,
+      publicPrices: pricesListRes.data.filter((p) => p.price_type === "public_retail_avg").length,
+      validPrices: pricesListRes.data.filter((p) => p.effective_public_price_krw !== null).length,
+      partialRuns: completedRuns.filter((r) => r.status === "partial_success").length,
+      completedRuns: completedRuns.length,
       pricedVarieties: pricedVarietiesCount,
       products: prodCountRes.count ?? 0,
       prices: priceCountRes.count ?? 0,
@@ -1212,21 +1150,24 @@ export async function getDataLabSnapshot() {
       searchVarietiesWithVolume,
     },
     searchStats: {
-      successRate: searchSuccessRate,
+      exact,
+      partial,
+      below,
       lastCollectedDate: lastSearchCollectedDate,
-      nextDueAt:
-        jobs.find((j) => j.job_code === "fruit_discovery")?.next_due_at ?? null,
+      nextDueAt: jobs.find((j) => j.job_code === "fruit_discovery")?.next_due_at ?? null,
     },
-    channelBreakdown,
+
     methodTotals,
     cumulativeSeries,
     successRate,
     lastRun: runs[0] ?? null,
     lastSuccessRun: successfulRuns[0] ?? null,
     jobs,
-    runs,
+    runs: runs.slice(0, 20),
     errors: (errorsRes.data as CollectionErrorRecord[]) ?? [],
-    sources: (sourcesRes.data as DataSourceRecord[]) ?? [],
+    sources: (sourcesRes.data as DataSourceRecord[]).filter(
+      (s) => s.source_type !== "retailer" && !mentionsSeller(s.name) && isReferenceUrl(s.base_url),
+    ),
     evaluations: evalsRes.data ?? [],
   };
 }

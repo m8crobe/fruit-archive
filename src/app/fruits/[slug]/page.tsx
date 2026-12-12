@@ -1,3 +1,5 @@
+import { commodityLabel } from "@/lib/public-display";
+import { kstDate } from "@/lib/observations";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FruitVisual } from "@/components/FruitVisual";
@@ -63,7 +65,7 @@ export default async function VarietyDetailPage({
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
             gap: 32,
             alignItems: "start",
             paddingBottom: 36,
@@ -274,6 +276,8 @@ export default async function VarietyDetailPage({
 
         {/* 소비자 중심 가격 아카이브 + 외부 검색 트렌드 (기간 동기화 비교) */}
         <VarietyAnalyticsClient
+          today={kstDate()}
+          commodity={commodityLabel(variety.slug)}
           varietyNameKo={variety.name_ko}
           categoryNameKo={variety.category?.name_ko ?? null}
           representativeSpec={variety.representative_spec}
@@ -329,14 +333,15 @@ export default async function VarietyDetailPage({
                     {evidences.map((ev) => (
                       <li key={ev.id} style={{ borderBottom: "1px solid #F1EBDF", paddingBottom: 10 }}>
                         <div style={{ fontWeight: 600 }}>{ev.evidence_quote ?? ev.field_name}</div>
-                        <a
-                          href={ev.evidence_url}
+                        {ev.field_name === "hero_image_path" && variety.hero_image_is_ai_generated
+                          ? <span>AI 참고 이미지 · 실사 출처 없음</span>
+                          : <a href={ev.evidence_url}
                           target="_blank"
                           rel="noreferrer"
                           style={{ color: "var(--accent-botanical)", textDecoration: "underline" }}
                         >
-                          {ev.evidence_url}
-                        </a>
+                          원문 보기 ↗
+                        </a>}
                         <div style={{ fontSize: 11, color: "var(--ink-muted)", marginTop: 2 }}>
                           검증 상태: {ev.verification_status} · 확인일: {ev.verified_at.slice(0, 10)}
                         </div>
@@ -345,7 +350,7 @@ export default async function VarietyDetailPage({
                   </ul>
                 </div>
               ) : (
-                <div className="empty-box">등록된 출처 근거를 불러오는 중입니다.</div>
+                <div className="empty-box">공개할 수 있는 출처가 아직 없습니다.</div>
               )}
             </div>
           </div>

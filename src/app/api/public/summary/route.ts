@@ -12,30 +12,30 @@ export async function GET() {
   try {
     const client = createPublicBackendClient();
 
-    const [
-      categoriesRes,
-      varietiesRes,
-      retailersRes,
-      productsRes,
-      pricesRes,
-      newsRes,
-      runsRes,
-    ] = await Promise.all([
-      client.from("fruit_categories").select("*", { count: "exact", head: true }),
-      client.from("fruit_varieties").select("*", { count: "exact", head: true }),
-      client.from("retailers").select("*", { count: "exact", head: true }),
-      client.from("products").select("*", { count: "exact", head: true }),
-      client.from("price_history").select("*", { count: "exact", head: true }),
-      client.from("news_articles").select("*", { count: "exact", head: true }),
-      client
-        .from("collection_runs")
-        .select(
-          "id, run_key, execution_mode, agent_model, started_at, finished_at, duration_seconds, status, targets_checked, validation_passed_count, validation_failed_count, new_products_count, new_prices_count, new_news_count, new_candidates_count",
-        )
-        .order("started_at", { ascending: false })
-        .limit(5),
-    ]);
+    const [categoriesRes, varietiesRes, retailersRes, productsRes, pricesRes, newsRes, runsRes] =
+      await Promise.all([
+        client.from("fruit_categories").select("*", { count: "exact", head: true }),
+        client.from("fruit_varieties").select("*", { count: "exact", head: true }),
+        client.from("retailers").select("*", { count: "exact", head: true }),
+        client.from("products").select("*", { count: "exact", head: true }),
+        client.from("price_history").select("*", { count: "exact", head: true }),
+        client.from("news_articles").select("*", { count: "exact", head: true }),
+        client
+          .from("collection_runs")
+          .select(
+            "id, run_key, execution_mode, agent_model, started_at, finished_at, duration_seconds, status, targets_checked, validation_passed_count, validation_failed_count, new_products_count, new_prices_count, new_news_count, new_candidates_count",
+          )
+          .order("started_at", { ascending: false })
+          .limit(5),
+      ]);
 
+    if (
+      [categoriesRes, varietiesRes, retailersRes, productsRes, pricesRes, newsRes, runsRes].some(
+        (r) => r.error,
+      )
+    ) {
+      return NextResponse.json({ error: "PUBLIC_SUMMARY_FAILED" }, { status: 503 });
+    }
     return NextResponse.json({
       counts: {
         fruit_categories: categoriesRes.count ?? 0,
@@ -49,9 +49,6 @@ export async function GET() {
       generated_at: new Date().toISOString(),
     });
   } catch {
-    return NextResponse.json(
-      { error: "PUBLIC_SUMMARY_FAILED" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "PUBLIC_SUMMARY_FAILED" }, { status: 500 });
   }
 }

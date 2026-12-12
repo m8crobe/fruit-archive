@@ -35,7 +35,7 @@
       ],
       "properties": {
         "run_key": {
-          "type": "string",
+          "type": "string", "pattern": "^[a-zA-Z0-9_.:-]{1,160}$",
           "description": "멱등성 보장을 위한 실행 고유 키 (예: price-2026-12-12-kst)"
         },
         "job_code": {
@@ -49,7 +49,7 @@
         "started_at": { "type": "string", "format": "date-time" },
         "finished_at": { "type": "string", "format": "date-time" },
         "timezone": { "type": "string", "const": "Asia/Seoul" },
-        "target_date_kst": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "target_date_kst": { "type": "string", "format": "date" },
         "agent_model": { "type": ["string", "null"] },
         "budget_limits": {
           "type": "object",
@@ -103,12 +103,12 @@
           "source_name": { "type": "string" },
           "domain": { "type": "string" },
           "access_method": { "type": "string", "enum": ["public_api", "rss", "web_search", "browser"] },
-          "status": { "type": "string", "enum": ["success", "partial", "blocked", "error"] }
+          "status": { "type": "string", "enum": ["success", "partial", "blocked", "error", "skipped"] }
         }
       }
     },
     "price_observations": {
-      "type": "array",
+      "type": "array", "maxItems": 100,
       "description": "판매 채널별 상품 가격·포장 규격·배송비·품질등급 관측 결과 (중량/배송비 미확인 시 null 유지, 품절 0원 금지)",
       "items": {
         "type": "object",
@@ -165,18 +165,18 @@
             "type": ["string", "null"],
             "enum": ["팩", "박스", "소쿠리", "봉", "송이", "통", "개", "세트", "트레이", "바구니", null]
           },
-          "package_count": { "type": ["integer", "null"], "minimum": 1 },
-          "weight_grams": { "type": ["integer", "null"], "minimum": 1 },
-          "unit_weight_grams": { "type": ["integer", "null"], "minimum": 1 },
-          "quantity_count": { "type": ["integer", "null"], "minimum": 1 },
+          "package_count": { "type": ["integer", "null"], "minimum": 1, "maximum": 50000 },
+          "weight_grams": { "type": ["integer", "null"], "minimum": 1, "maximum": 50000 },
+          "unit_weight_grams": { "type": ["integer", "null"], "minimum": 1, "maximum": 50000 },
+          "quantity_count": { "type": ["integer", "null"], "minimum": 1, "maximum": 50000 },
           "size_grade": { "type": ["string", "null"] },
           "quality_tier": {
             "type": ["string", "null"],
             "enum": ["standard", "home_ugly", "gift", "premium", null]
           },
           "is_gift_set": { "type": "boolean" },
-          "regular_price_krw": { "type": ["integer", "null"], "minimum": 100 },
-          "sale_price_krw": { "type": ["integer", "null"], "minimum": 100 },
+          "regular_price_krw": { "type": ["integer", "null"], "minimum": 100, "maximum": 5000000 },
+          "sale_price_krw": { "type": ["integer", "null"], "minimum": 100, "maximum": 5000000 },
           "discount_condition": { "type": ["string", "null"] },
           "is_member_only_price": { "type": "boolean" },
           "has_card_or_coupon_discount": { "type": "boolean" },
@@ -184,11 +184,12 @@
           "base_shipping_fee_krw": { "type": ["integer", "null"], "minimum": 0 },
           "free_shipping_threshold_krw": { "type": ["integer", "null"], "minimum": 0 },
           "extra_shipping_note": { "type": ["string", "null"] },
-          "min_order_quantity": { "type": ["integer", "null"], "minimum": 1 },
+          "min_order_quantity": { "type": ["integer", "null"], "minimum": 1, "maximum": 50000 },
           "availability_status": {
             "type": "string",
             "enum": ["in_stock", "sold_out", "discontinued", "fetch_failed", "unverified"]
           },
+          "observed_date_kst": { "type": "string", "format": "date" },
           "observed_at": { "type": "string", "format": "date-time" },
           "collection_method": {
             "type": "string",
@@ -234,7 +235,7 @@
           "title": { "type": "string", "minLength": 1 },
           "publisher": { "type": "string", "minLength": 1 },
           "source_url": { "type": "string", "format": "uri" },
-          "published_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}" },
+          "published_at": { "type": "string", "anyOf": [{"format": "date"}, {"format": "date-time"}] },
           "article_type": {
             "type": "string",
             "enum": [
@@ -298,7 +299,7 @@
             "type": "string",
             "enum": ["confirmed_selling", "officially_announced", "past_history", "unverified"]
           },
-          "korea_first_release_date": { "type": ["string", "null"] },
+          "korea_first_release_date": { "type": ["string", "null"], "format": "date" },
           "korea_distribution_evidence": { "type": "string", "minLength": 1 },
           "evidence_urls": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
           "validation_state": { "type": "string", "enum": ["needs_review", "conflict", "rejected"] }
@@ -314,7 +315,7 @@
         "required": ["variety_slug", "collected_date_kst", "target_period_label", "keywords_used"],
         "properties": {
           "variety_slug": { "type": "string" },
-          "collected_date_kst": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "collected_date_kst": { "type": "string", "format": "date" },
           "target_period_label": { "type": "string" },
           "keywords_used": { "type": "array", "items": { "type": "string" } },
           "pc_monthly_volume": { "type": ["integer", "null"], "minimum": 0 },
@@ -334,7 +335,7 @@
         "required": ["variety_slug", "period_date", "time_unit", "raw_relative_index", "batch_key"],
         "properties": {
           "variety_slug": { "type": "string" },
-          "period_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "period_date": { "type": "string", "format": "date" },
           "time_unit": { "type": "string", "enum": ["date", "week", "month"] },
           "raw_relative_index": { "type": "number", "minimum": 0, "maximum": 100 },
           "anchor_variety_slug": { "type": ["string", "null"] },
@@ -353,10 +354,10 @@
         "properties": {
           "stage": {
             "type": "string",
-            "enum": ["db_read", "price_research", "news_research", "discovery", "search_trend", "validation", "db_write"]
+            "enum": ["entity_resolution", "db_read", "price_research", "news_research", "discovery", "search_trend", "validation", "db_write"]
           },
           "target": { "type": "string" },
-          "error_code": { "type": "string" },
+          "error_code": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]{1,64}$" },
           "message": { "type": "string", "maxLength": 500 }
         }
       }

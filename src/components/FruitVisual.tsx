@@ -130,7 +130,7 @@ export function FruitVisual({
           style={{
             width: "100%",
             height: "100%",
-            objectFit: "cover",
+            objectFit: ["summer-king-apple", "hwasan-pear", "cheongsu-grape", "delaware-grape", "tsugaru-apple", "cripps-pink-apple", "mihong-peach"].includes(slug) ? "contain" : "cover",
             objectPosition: "center",
             display: "block",
             filter: "saturate(1.07) contrast(1.02) brightness(1.01)",

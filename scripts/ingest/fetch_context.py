@@ -28,8 +28,20 @@ def main() -> int:
     args = parser.parse_args()
     url = f"{args.base_url.rstrip('/')}/api/public/context"
     req = urllib.request.Request(url, headers={"User-Agent": "FruitArchiveAgent/0.1"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.load(resp)
+    except (OSError, ValueError):
+        print("공개 API 응답을 확인할 수 없어 실행을 중단합니다.", file=sys.stderr)
+        return 2
+    if not isinstance(data, dict) or not isinstance(data.get("registered_varieties"), list) or not data["registered_varieties"]:
+        print("등록된 품종을 확인할 수 없습니다.", file=sys.stderr)
+        return 2
+    # 배포 전 구버전 응답에서도 상품명과 URL을 에이전트 입력에서 제외한다.
+    data["stale_products"] = [
+        {k: row.get(k) for k in ("id", "current_status", "last_checked_at")}
+        for row in data.get("stale_products") or [] if isinstance(row, dict)
+    ]
     print(json.dumps(data, ensure_ascii=False, indent=2))
     return 0
 

@@ -6,8 +6,7 @@
       "display_name": "Fruit Price Tracker",
       "interval_days": 3,
       "default_model": "Flash",
-      "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 */3 * *",
-      "fallback_daily_check_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * *",
+      "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * *",
       "guide_file": "agents/FRUIT_PRICE_TRACKER.md",
       "budget_per_run": {
         "max_retail_price_checks": 25,
@@ -32,7 +31,7 @@
       "display_name": "Fruit Discovery",
       "interval_days": 7,
       "default_model": "Flash",
-      "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * 1",
+      "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * *",
       "guide_file": "agents/FRUIT_DISCOVERY.md",
       "budget_per_run": {
         "max_discovery_queries": 10,

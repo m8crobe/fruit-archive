@@ -42,6 +42,7 @@ export function CalendarClient({
           <button
             key={m}
             type="button"
+            aria-pressed={m === month}
             onClick={() => setMonth(m)}
             className={m === month ? "btn-primary" : "btn-secondary"}
             style={{ padding: "8px 12px", minWidth: 64, fontSize: 13 }}
@@ -66,7 +67,7 @@ export function CalendarClient({
           ) : (
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
               {retailInMonth.map((v) => {
-                const s = v.seasons.find((x) => x.season_type === "korea_retail_sale");
+                const s = v.seasons.find((x) => x.season_type === "korea_retail_sale" && isMonthInRange(month, x.start_month, x.end_month));
                 return (
                   <li
                     key={v.id}
@@ -106,7 +107,7 @@ export function CalendarClient({
           ) : (
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
               {harvestInMonth.map((v) => {
-                const s = v.seasons.find((x) => x.season_type === "harvest");
+                const s = v.seasons.find((x) => x.season_type === "harvest" && isMonthInRange(month, x.start_month, x.end_month));
                 return (
                   <li
                     key={v.id}

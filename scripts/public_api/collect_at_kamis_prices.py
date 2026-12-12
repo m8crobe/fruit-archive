@@ -34,7 +34,7 @@ RECENT_URL = "https://apis.data.go.kr/B552845/recent/price"
 PERDAY_URL = "https://apis.data.go.kr/B552845/perDay/price"
 MAFRA_KSVS_BASE = "http://211.237.50.150:7080/openapi"
 
-# (item_nm, vrty_nm) -> (variety_slug, display_label, origin_country, mapping_basis)
+# 세부 품종명이 확인된 조사 항목만 포함한다. 수입·노지·색상 표기는 품종을 특정할 수 없다.
 STRICT_CULTIVAR_MAP: dict[tuple[str, str], tuple[str, str, str, str]] = {
     ("딸기", "설향"): (
         "seolhyang-strawberry",
@@ -108,18 +108,6 @@ STRICT_CULTIVAR_MAP: dict[tuple[str, str], tuple[str, str, str, str]] = {
         "대한민국",
         "aT/KAMIS 공식 품종명 '포도 / MBA' 1:1 정확 일치",
     ),
-    ("키위", "골드"): (
-        "sungold-zesy002-kiwi",
-        "썬골드 키위 (수입 골드키위)",
-        "뉴질랜드",
-        "aT/KAMIS '키위 / 골드'(수입 골드키위 소매 조사 기준 — 국산 참다래와 분리)",
-    ),
-    ("참다래", "그린 뉴질랜드"): (
-        "hayward-green-kiwi",
-        "그린키위 (뉴질랜드 헤이워드)",
-        "뉴질랜드",
-        "aT/KAMIS '참다래 / 그린 뉴질랜드' 1:1 일치 (뉴질랜드산 헤이워드 그린키위)",
-    ),
     ("오렌지", "네이블 미국"): (
         "navel-orange",
         "네이블 오렌지 (미국산)",
@@ -131,36 +119,6 @@ STRICT_CULTIVAR_MAP: dict[tuple[str, str], tuple[str, str, str, str]] = {
         "네이블 오렌지 (호주산)",
         "호주",
         "aT/KAMIS 공식 품종명 '오렌지 / 네이블 호주' 정확 일치",
-    ),
-    ("감귤", "노지"): (
-        "miyagawa-wase-mandarin",
-        "노지 온주감귤 (궁천조생 대표)",
-        "대한민국",
-        "aT/KAMIS 제주 노지감귤 소매 평균 시세 (국내 노지 온주밀감 주력 궁천조생 기준)",
-    ),
-    ("바나나", "수입"): (
-        "cavendish-banana",
-        "수입 바나나 (캐번디시 표준)",
-        "필리핀",
-        "aT/KAMIS 수입 바나나 소매 평균 시세 (국내 유통 표준 캐번디시 기준)",
-    ),
-    ("아보카도", "수입"): (
-        "hass-avocado",
-        "수입 아보카도 (하스 표준)",
-        "페루/멕시코",
-        "aT/KAMIS 수입 아보카도 소매 평균 시세 (국내 유통 표준 하스 품종 기준)",
-    ),
-    ("파인애플", "수입"): (
-        "md2-gold-pineapple",
-        "수입 파인애플 (MD-2 골드 표준)",
-        "필리핀",
-        "aT/KAMIS 수입 파인애플 소매 평균 시세 (국내 유통 표준 골드 파인애플 기준)",
-    ),
-    ("레몬", "수입"): (
-        "eureka-lemon",
-        "수입 레몬 (유레카 표준)",
-        "미국/칠레",
-        "aT/KAMIS 수입 레몬 소매 평균 시세 (국내 유통 표준 유레카 품종 기준)",
     ),
 }
 
@@ -194,10 +152,35 @@ def get_api_keys() -> tuple[str, str | None]:
 def http_get_json(url: str, timeout: int = 25) -> dict[str, Any]:
     req = urllib.request.Request(url, headers={"User-Agent": "FruitArchivePublicCollector/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        result = json.loads(resp.read().decode("utf-8"))
+        header = result.get("response", {}).get("header", {})
+        if str(header.get("resultCode", "00")) not in ("00", "0", "0000", "03"):
+            raise RuntimeError("공공 API 응답 오류")
+        return result
 
 
-def parse_unit(unit_sz: str, unit: str) -> tuple[str, str, int | None, int | None]:
+def price_items(data: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
+    """자료 없음과 잘못된 응답을 구분하고 단건 응답을 목록으로 통일한다."""
+    response = data.get("response")
+    if not isinstance(response, dict):
+        raise RuntimeError("공공 API 응답 형식 오류")
+    if str((response.get("header") or {}).get("resultCode")) == "03":
+        return [], 0
+    body = response.get("body")
+    if not isinstance(body, dict):
+        raise RuntimeError("공공 API 본문 누락")
+    items = body.get("items") or {}
+    rows = items.get("item") if isinstance(items, dict) else items
+    rows = [rows] if isinstance(rows, dict) else (rows or [])
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise RuntimeError("공공 API 조사 목록 형식 오류")
+    total = int(body.get("totalCount", len(rows)))
+    if total and not rows:
+        raise RuntimeError("공공 API 조사 목록 누락")
+    return rows, total
+
+
+def parse_unit(unit_sz: str, unit: str) -> tuple[str, str | None, int | None, int | None]:
     """aT unit_sz + unit을 표준 포장 규격과 중량(g)/개수로 정규화한다 (추정 금지)."""
     sz_clean = str(unit_sz).strip()
     unit_clean = str(unit).strip()
@@ -205,15 +188,15 @@ def parse_unit(unit_sz: str, unit: str) -> tuple[str, str, int | None, int | Non
     try:
         sz_num = float(sz_clean)
     except ValueError:
-        return raw, "ea", None, None
+        return raw, None, None, None
 
     if unit_clean == "g":
-        return raw, "pack", int(round(sz_num)), None
+        return raw, None, int(round(sz_num)), None
     if unit_clean == "kg":
-        return raw, "pack", int(round(sz_num * 1000)), None
+        return raw, None, int(round(sz_num * 1000)), None
     if unit_clean == "개":
-        return raw, "ea", None, int(round(sz_num))
-    return raw, "ea", None, None
+        return raw, "개", None, int(sz_num) if sz_num.is_integer() else None
+    return raw, None, None, None
 
 
 def fmt_ymd(ymd: str) -> str:
@@ -229,9 +212,9 @@ def fetch_daily_history(
     end_ymd: str,
     lookback_days: int = 90,
 ) -> dict[str, int]:
-    """지정 품종의 최근 N일 일별 전국 소매 평균(중앙값) 가격 시계열을 조회한다."""
+    """지정 품종의 최근 N일 일별 전국 소매 조사 중앙값 가격 시계열을 조회한다."""
     end_dt = datetime.strptime(end_ymd, "%Y%m%d")
-    start_dt = end_dt - timedelta(days=lookback_days)
+    start_dt = end_dt - timedelta(days=lookback_days - 1)
     by_date: dict[str, list[int]] = defaultdict(list)
 
     # 30일 단위로 분할 호출해 페이지네이션 부담과 누락을 방지
@@ -254,16 +237,16 @@ def fetch_daily_history(
             )
             try:
                 data = http_get_json(url)
-                body = data.get("response", {}).get("body", {})
-                items = body.get("items", {}).get("item") or []
-                total = int(body.get("totalCount") or 0)
-            except Exception:
-                break
+                items, total = price_items(data)
+                if total > 2500:
+                    raise RuntimeError("조회 한도를 초과해 일별 통계 계산 중단")
+            except (OSError, ValueError, TypeError, AttributeError) as exc:
+                raise RuntimeError("일별 가격 조회 실패") from exc
 
             for row in items:
                 ymd = str(row.get("exmn_ymd") or "").strip()
                 prc_raw = row.get("exmn_dd_prc")
-                if len(ymd) == 8 and prc_raw is not None:
+                if len(ymd) == 8 and s_str <= ymd <= e_str and prc_raw is not None:
                     try:
                         prc = int(round(float(str(prc_raw).replace(",", ""))))
                         if prc >= 100:
@@ -284,6 +267,8 @@ def fetch_daily_history(
 
 def verify_mafra_ksvs(mafra_key: str) -> dict[str, Any]:
     """농림축산식품 공공데이터 포털(국립종자원 품종코드) 실응답 건전성을 1회 확인한다."""
+    if not MAFRA_KSVS_BASE.startswith("https://"):
+        return {"ok": False, "reason": "https_required"}
     url = f"{MAFRA_KSVS_BASE}/{mafra_key}/json/Grid_20200114000000000604_1/1/5"
     try:
         data = http_get_json(url, timeout=20)
@@ -294,15 +279,17 @@ def verify_mafra_ksvs(mafra_key: str) -> dict[str, Any]:
             "sample_rows": grid.get("row", [])[:3],
         }
     except Exception as exc:
-        return {"ok": False, "error": str(exc)[:120]}
+        return {"ok": False, "error": type(exc).__name__}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Collect real aT/KAMIS retail fruit prices and history")
-    parser.add_argument("--lookback-days", type=int, default=90, help="Historical lookback days per cultivar")
-    parser.add_argument("--max-points-per-variety", type=int, default=28, help="Max sampled daily points per variety")
-    parser.add_argument("--out", default=str(DEFAULT_OUT_PATH), help="Output ingest JSON path")
+    parser = argparse.ArgumentParser(description="aT/KAMIS 소매 조사 시세 수집")
+    parser.add_argument("--lookback-days", type=int, default=90, help="품종별 최근 조사일 기준 조회 일수")
+    parser.add_argument("--max-points-per-variety", type=int, default=90, help="품종별 최대 조사일 수")
+    parser.add_argument("--out", default=str(DEFAULT_OUT_PATH), help="적재용 파일 경로")
     args = parser.parse_args()
+    if args.lookback_days < 1 or args.max_points_per_variety < 2:
+        parser.error("조회 기간은 1일 이상, 표본 상한은 2개 이상이어야 합니다.")
 
     key_enc, mafra_key = get_api_keys()
     started_at = datetime.now(KST).isoformat(timespec="seconds")
@@ -311,7 +298,9 @@ def main() -> int:
     # 1. aT 최근일자 소매 가격 전체 조회
     recent_url = f"{RECENT_URL}?serviceKey={key_enc}&returnType=json&pageNo=1&numOfRows=500&cond[se_cd::EQ]=01"
     recent_data = http_get_json(recent_url)
-    recent_items = recent_data.get("response", {}).get("body", {}).get("items", {}).get("item") or []
+    recent_items, total = price_items(recent_data)
+    if total > len(recent_items):
+        raise RuntimeError("최근일자 조회가 불완전해 수집 중단")
 
     observations: list[dict[str, Any]] = []
     summary_varieties: list[dict[str, Any]] = []
@@ -369,10 +358,8 @@ def main() -> int:
         # 최근 90일 시계열 중 일정 간격으로 대표 조사일 샘플링 (최초일·최신일 반드시 포함)
         all_ymds = sorted(daily_series.keys())
         if len(all_ymds) > args.max_points_per_variety:
-            step = max(1, len(all_ymds) // (args.max_points_per_variety - 1))
-            sampled = all_ymds[::step]
-            if all_ymds[-1] not in sampled:
-                sampled.append(all_ymds[-1])
+            limit = args.max_points_per_variety
+            sampled = [all_ymds[round(i * (len(all_ymds) - 1) / (limit - 1))] for i in range(limit)]
         else:
             sampled = all_ymds
 
@@ -383,7 +370,7 @@ def main() -> int:
                 {
                     "retailer_code": "kamis_retail",
                     "external_product_id": ext_id,
-                    "product_name": f"[aT/KAMIS 공공 소매평균] {display_label} ({grd_nm}, {raw_pkg})",
+                    "product_name": f"[aT/KAMIS 공공 소매조사] {display_label} ({grd_nm}, {raw_pkg})",
                     "product_url": "https://www.kamis.or.kr/customer/price/retail/catalogue.do",
                     "channel_type": "offline",
                     "origin_country": origin_country,
@@ -427,7 +414,7 @@ def main() -> int:
         )
         print(
             f"  [OK] {slug:26s} | {item_nm}/{vrty_nm:12s} | {raw_pkg:5s} | "
-            f"latest={fmt_ymd(exmn_ymd)} {daily_series.get(exmn_ymd)}원 | pts={len(sampled)}"
+            f"최근={fmt_ymd(exmn_ymd)} {daily_series.get(exmn_ymd)}원 | 조사일={len(sampled)}"
         )
 
     mafra_check = verify_mafra_ksvs(mafra_key) if mafra_key else {"ok": False, "reason": "no_key"}
@@ -442,6 +429,7 @@ def main() -> int:
             "started_at": started_at,
             "finished_at": finished_at,
             "timezone": "Asia/Seoul",
+            "budget_limits": {"max_price_targets": 100, "max_news_queries": 0, "max_discovery_queries": 0},
             "target_date_kst": today_kst,
             "agent_model": "Deterministic Python Collector (aT/KAMIS Open API)",
         },
@@ -450,30 +438,40 @@ def main() -> int:
                 "source_name": "한국농수산식품유통공사 최근일자 도·소매 가격정보 조회",
                 "domain": "apis.data.go.kr",
                 "access_method": "public_api",
-                "status": "ok",
+                "status": "success",
             },
             {
                 "source_name": "한국농수산식품유통공사 일별 도·소매 가격정보 조회",
                 "domain": "apis.data.go.kr",
                 "access_method": "public_api",
-                "status": "ok",
+                "status": "success",
             },
             {
                 "source_name": "농림축산식품 공공데이터 포털 국립종자원 품종코드",
                 "domain": "211.237.50.150:7080",
                 "access_method": "public_api",
-                "status": "ok" if mafra_check.get("ok") else "skipped",
+                "status": "success" if mafra_check.get("ok") else "skipped",
             },
         ],
         "search_queries": [],
         "price_observations": observations,
         "news_items": [],
+        "variety_updates": [],
         "discovery_candidates": [],
         "errors": [],
     }
 
     out_path = Path(args.out)
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not observations:
+        raise RuntimeError("확인된 시세 없음")
+    # 실행 키와 산출물을 배치별로 분리해 전송 한도를 지킨다.
+    for i in range(0, len(observations), 100):
+        part = i // 100 + 1
+        batch = {**payload, "price_observations": observations[i:i+100]}
+        batch["run_metadata"] = {**payload["run_metadata"], "run_key": f"public-api-at-kamis-{today_kst}-kst-b{part}"}
+        target = out_path if len(observations) <= 100 else out_path.with_name(f"{out_path.stem}-b{part}{out_path.suffix}")
+        target.write_text(json.dumps(batch, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"검증할 배치 파일 {target}")
 
     report = {
         "collected_at": finished_at,
@@ -486,13 +484,13 @@ def main() -> int:
     }
     report_path = out_path.with_name("at_kamis_collection_report.json")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(
-        f"\nDONE: {report['unique_varieties_count']} unique varieties, "
-        f"{report['total_price_observations']} real historical price observations -> {out_path}"
-    )
-    print(f"MAFRA KSVS check: ok={mafra_check.get('ok')} total_cultivars={mafra_check.get('total_registered_cultivars')}")
+    print(f"수집 완료 · {report['unique_varieties_count']}품종 · {len(observations)}건")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError, AttributeError, OverflowError):
+        print("수집을 완료하지 못했습니다. 인증 설정과 응답 형식을 확인하세요.", file=sys.stderr)
+        raise SystemExit(2)

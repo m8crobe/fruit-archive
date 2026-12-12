@@ -1,3 +1,4 @@
+import { commodityLabel } from "@/lib/public-display";
 import Link from "next/link";
 import { FruitVisual } from "@/components/FruitVisual";
 import {
@@ -94,7 +95,7 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
               </span>
             ) : variety.public_avg_price_krw !== null ? (
               <span>
-                <span style={{ color: "var(--ink-muted)", marginRight: 4 }}>공공 평균</span>
+                <span style={{ color: "var(--ink-muted)", marginRight: 4 }}>{commodityLabel(variety.slug) ? "품목 참고가" : "공공 조사"}</span>
                 <strong style={{ color: "var(--ink-primary)" }}>
                   {formatKrw(variety.public_avg_price_krw)}
                 </strong>

@@ -1,5 +1,5 @@
 """
-Fruit Archive — 전체 등록 품종(175종) 네이버 검색광고 API 월간 검색량 수집 모듈 (일반 코드 전담)
+Fruit Archive — 전체 등록 품종 네이버 검색광고 API 월간 검색량 수집 모듈 (일반 코드 전담)
 
 설계 원칙:
 1. 100% 일반 코드로 네이버 검색광고 keywordstool API(PC·모바일 월간 검색수)를 호출한다.
@@ -171,15 +171,12 @@ def sign(ts: str, method: str, uri: str, secret: str) -> str:
 
 
 def parse_qc(raw: Any) -> tuple[int | None, bool]:
-    if raw is None:
-        return None, False
-    if isinstance(raw, (int, float)):
-        return int(raw), False
-    s = str(raw).strip()
-    if "<" in s:
+    text = str(raw).strip()
+    if re.fullmatch(r"<\s*10", text):
         return None, True
-    digits = "".join(c for c in s if c.isdigit())
-    return (int(digits), False) if digits else (None, False)
+    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", text):
+        return None, False
+    return int(text.replace(",", "")), False
 
 
 def derive_keyword(slug: str, name_ko: str) -> str:
@@ -207,11 +204,13 @@ def main() -> int:
     today_kst = datetime.now(KST).strftime("%Y-%m-%d")
     period_label = f"최근 30일 ({today_kst} 수집 스냅샷)"
 
-    # 1. 현재 AWS DB에 등록된 전체 175종 조회
-    with urllib.request.urlopen(f"{API_BASE}/api/public/context", timeout=25) as r:
+    # 1. 현재 공개된 전체 품종 조회
+    with urllib.request.urlopen(f"{API_BASE.rstrip('/')}/api/public/context", timeout=25) as r:
         ctx = json.loads(r.read().decode("utf-8"))
     varieties = ctx.get("registered_varieties", [])
-    print(f"Loaded {len(varieties)} varieties from live DB context")
+    if not varieties:
+        raise RuntimeError("공개 품종 목록 누락")
+    print(f"공개 품종 {len(varieties)}개 확인")
 
     targets = []
     for v in varieties:
@@ -229,7 +228,7 @@ def main() -> int:
 
     snapshots: list[dict[str, Any]] = []
     errors: list[dict[str, str]] = []
-    stats_counts = {"success": 0, "below_threshold": 0, "partial_mobile_only": 0, "unverified": 0}
+    stats_counts = {"success": 0, "below_threshold": 0, "partial_device": 0, "unverified": 0}
 
     for i in range(0, len(targets), 5):
         chunk = targets[i : i + 5]
@@ -250,7 +249,9 @@ def main() -> int:
         try:
             with urllib.request.urlopen(req, timeout=25) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-        except Exception as exc:
+        except urllib.error.HTTPError as exc:
+            if exc.code != 400:
+                raise RuntimeError("검색량 조회 중단") from exc
             # 5개 묶음 중 1개 키워드가 특수문자/비허용으로 400일 경우 1개씩 폴백 조회
             data = {"keywordList": []}
             for single in chunk:
@@ -274,10 +275,10 @@ def main() -> int:
                         data["keywordList"].extend(d2.get("keywordList", []))
                 except Exception as exc2:
                     errors.append({
-                        "stage": "naver_searchad",
+                        "stage": "search_trend",
                         "target": f"{single['variety_slug']}:{single['normalized']}",
                         "error_code": "SEARCHAD_HTTP_ERROR",
-                        "safe_message": str(exc2)[:160],
+                        "message": "검색량 호출 실패",
                     })
 
         kw_map = {
@@ -319,34 +320,35 @@ def main() -> int:
                     "collection_status": "below_threshold",
                 })
             elif pc_below and mob_val is not None:
-                # PC만 <10이고 모바일 실수치가 있는 경우 (PC 0으로 치환하되 사유 투명 기록 — 임의 추정 최소화)
-                stats_counts["partial_mobile_only"] += 1
+                # PC는 미확인으로 남기고 모바일만 보존한다.
+                stats_counts["partial_device"] += 1
                 snapshots.append({
                     "variety_slug": t["variety_slug"],
                     "collected_date_kst": today_kst,
                     "target_period_label": f"{period_label} (PC <10)",
                     "keywords_used": [t["keyword"]],
-                    "pc_monthly_volume": 0,
+                    "pc_monthly_volume": None,
                     "mobile_monthly_volume": mob_val,
                     "is_below_threshold": False,
                     "source_name": "naver_searchad_api",
                     "collection_status": "success",
                 })
             elif mob_below and pc_val is not None:
-                stats_counts["partial_mobile_only"] += 1
+                stats_counts["partial_device"] += 1
                 snapshots.append({
                     "variety_slug": t["variety_slug"],
                     "collected_date_kst": today_kst,
                     "target_period_label": f"{period_label} (MO <10)",
                     "keywords_used": [t["keyword"]],
                     "pc_monthly_volume": pc_val,
-                    "mobile_monthly_volume": 0,
+                    "mobile_monthly_volume": None,
                     "is_below_threshold": False,
                     "source_name": "naver_searchad_api",
                     "collection_status": "success",
                 })
             else:
-                stats_counts["success"] += 1
+                status = "success" if pc_val is not None and mob_val is not None else "unverified"
+                stats_counts[status] += 1
                 snapshots.append({
                     "variety_slug": t["variety_slug"],
                     "collected_date_kst": today_kst,
@@ -356,7 +358,7 @@ def main() -> int:
                     "mobile_monthly_volume": mob_val,
                     "is_below_threshold": False,
                     "source_name": "naver_searchad_api",
-                    "collection_status": "success",
+                    "collection_status": status,
                 })
 
         time.sleep(0.32)
@@ -365,7 +367,7 @@ def main() -> int:
     ranked = sorted(
         [
             (
-                (s["pc_monthly_volume"] or 0) + (s["mobile_monthly_volume"] or 0),
+                s["pc_monthly_volume"] + s["mobile_monthly_volume"],
                 s["variety_slug"],
                 s["keywords_used"][0],
                 s["pc_monthly_volume"],
@@ -380,7 +382,7 @@ def main() -> int:
     )
 
     print("\nSTATS:", stats_counts, "ERRORS:", len(errors))
-    print("TOP 20 REAL NAVER MONTHLY SEARCH VOLUME:")
+    print("네이버 월간 검색량 상위 20개 품종")
     for idx, (tot, slug, kw, pc, mob) in enumerate(ranked[:20], 1):
         print(f"  {idx:2d}. {slug:28s} ({kw:12s}) = {tot:8,d}/mo (PC {pc:,d} + MO {mob:,d})")
 
@@ -394,6 +396,7 @@ def main() -> int:
             "started_at": started_at,
             "finished_at": finished_at,
             "timezone": "Asia/Seoul",
+            "budget_limits": {"max_price_targets": 100, "max_news_queries": 0, "max_discovery_queries": 0},
             "target_date_kst": today_kst,
             "agent_model": "Deterministic Python Collector (Naver Search Ad API)",
         },
@@ -402,17 +405,20 @@ def main() -> int:
                 "source_name": "네이버 검색광고 API (keywordstool)",
                 "domain": "api.searchad.naver.com",
                 "access_method": "public_api",
-                "status": "ok",
+                "status": "success",
             }
         ],
         "search_queries": [],
         "price_observations": [],
         "news_items": [],
+        "variety_updates": [],
         "discovery_candidates": [],
         "search_volume_snapshots": snapshots,
         "search_trend_series": [],
         "errors": errors,
     }
+    if not snapshots or len(snapshots) != len(varieties) or errors or stats_counts["unverified"]:
+        raise RuntimeError("검색량 누락 또는 호출 오류")
     OUT_PAYLOAD.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     report = {
@@ -430,4 +436,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError, AttributeError):
+        print("수집을 완료하지 못했습니다. 인증 설정과 응답 형식을 확인하세요.", file=sys.stderr)
+        raise SystemExit(2)

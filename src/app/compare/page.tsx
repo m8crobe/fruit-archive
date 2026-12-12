@@ -4,7 +4,8 @@ import { getCatalogData } from "@/lib/fruit-data";
 export const dynamic = "force-dynamic";
 
 export default async function ComparePage() {
-  const { categories, varieties } = await getCatalogData();
+  const { connected, categories, varieties } = await getCatalogData();
+  if (!connected) throw new Error("도감 조회 실패");
 
   return (
     <main className="page-shell">

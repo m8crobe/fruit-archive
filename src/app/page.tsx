@@ -73,19 +73,15 @@ export default async function HomePage() {
   );
   for (const v of inSeasonVarieties) shownSlugs.add(v.slug);
 
-  const popularTop10 = varieties
+  const ranked = varieties
     .filter(
       (v) =>
         v.latest_search_volume &&
         !v.latest_search_volume.is_below_threshold &&
         v.latest_search_volume.total_monthly_volume !== null,
     )
-    .sort(
-      (a, b) =>
-        (b.latest_search_volume?.total_monthly_volume ?? 0) -
-        (a.latest_search_volume?.total_monthly_volume ?? 0),
-    )
-    .slice(0, 10);
+    .sort((a,b) => a.latest_search_volume!.overall_rank! - b.latest_search_volume!.overall_rank!);
+  const popularTop10 = ranked.slice(0,10);
 
   const surgingVarieties = varieties
     .filter(
@@ -101,7 +97,7 @@ export default async function HomePage() {
     )
     .slice(0, 4);
 
-  const seasonalPopular = popularTop10.filter((v) => v.is_in_korea_season_now).slice(0, 4);
+  const seasonalPopular = ranked.filter((v) => v.is_in_korea_season_now).slice(0, 4);
 
   const recentReleaseVarieties = varieties
     .filter((v) => v.korea_first_release_date !== null)
@@ -185,7 +181,7 @@ export default async function HomePage() {
 
         {!connected && (
           <div className="empty-box" style={{ marginTop: 24 }}>
-            현재 데이터베이스에 연결되지 않았습니다. AWS Amplify Gen 3 백엔드 상태를 확인해 주세요.
+            지금 도감 정보를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.
           </div>
         )}
 
@@ -217,7 +213,7 @@ export default async function HomePage() {
             <div>
               <h2 className="section-title serif">외부 검색 인기도 · 트렌드</h2>
               <p className="section-subtitle">
-                산정 기준: 네이버 검색광고 API PC+모바일 월간 검색수 합산 및 데이터랩 상대 관심도 (자체 조회수 미사용)
+                네이버 검색광고 월간 검색수 · PC와 모바일 모두 수치가 확인된 품종 기준
                 {latestSearchCollectedDate ? ` · 최근 업데이트 ${latestSearchCollectedDate}` : ""}
               </p>
             </div>
@@ -322,12 +318,7 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="empty-box">
-              <strong>외부 검색량 TOP 10 · 급상승 · 제철 인기 순위 수집 대기 중</strong>
-              <p style={{ margin: "6px 0 0", fontSize: 13 }}>
-                Fruit Archive는 임의의 인기도 점수를 생성하지 않습니다. 현재 DB에{" "}
-                <strong>{varieties.reduce((acc, v) => acc + v.search_keywords.length, 0)}개</strong>의
-                대표 검색 키워드 및 동명이의어 제외 규칙이 준비되어 있으며, 네이버 검색광고·데이터랩 API 인증키 연동 후 7일 주기 자동 수집 시 실제 검색량 순위가 표시됩니다.
-              </p>
+              PC와 모바일 검색수가 모두 확인된 품종이 생기면 순위가 표시됩니다.
             </div>
           )}
         </section>

@@ -9,7 +9,8 @@ export default async function FruitsPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const params = await searchParams;
-  const { categories, varieties } = await getCatalogData();
+  const { connected, categories, varieties } = await getCatalogData();
+  if (!connected) throw new Error("도감 조회 실패");
 
   return (
     <main className="page-shell">
@@ -25,7 +26,8 @@ export default async function FruitsPage({
         <FruitCatalogClient
           categories={categories}
           varieties={varieties}
-          initialCategory={params.category ?? "all"}
+          key={params.category}
+          initialCategory={categories.some(c => c.slug === params.category) ? params.category : "all"}
         />
       </div>
     </main>

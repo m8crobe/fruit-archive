@@ -1,5 +1,7 @@
 # CLOUD_FEASIBILITY — Antigravity & AWS Amplify Gen 3 기술·비용 검증
 
+> 도입 당시의 가정과 한도 조사다. 실제 사용량과 청구 내역은 검증 범위 밖이다. 기존 Basic 및 수동 배포 조건은 [인수인계](HANDOFF.md)에 따른다.
+
 > 검증 기준일: 2026-12-12  
 > 1차 공식 출처: `https://antigravity.google/docs/remote-agents.md`, `commands/automation.md`, `sidecars.md`, `plans.md`, `browser.md`, `learn/permissions-and-unattended-runs.md` (직접 조회 완료) 및 AWS Amplify Gen 3 공식 문서 검색 결과.
 
@@ -38,7 +40,7 @@
 | **직접 DB 접근** | 표준 PostgreSQL Connection String (`psql`, ORM) 및 IAM 임시 토큰(`signin:CreateOAuth2Token` + `amplifygen3:Connect`) 지원 | 마이그레이션·관리 및 백업(`pg_dump`) 용이 |
 | **호스팅·트래픽** | **100 GB/월 데이터 전송**, **100만 요청/월**, 5 vCPU-hrs, 400 GB-hrs 메모리, AWS WAF/Shield Standard 포함 | 포트폴리오 트래픽 대비 압도적 여유 |
 | **한도 초과 시 동작** | **초과 과금 기본 꺼짐 (Overages off by default)** — 한도 도달 시 자동 과금 대신 리소스 일시 정지 | 예상치 못한 과금 위험 원천 차단 |
-| **유휴 수면 및 일시 중지** | 1) **5분 유휴 시 수면(Sleep)** → 재요청 시 수 초 내 자동 기상(콜드 스타트 소폭 발생)<br>2) **7일 완전 비활성 시 일시 중지(Pause)** → CLI(`aws amplifygen3 backend resume`) 수동 재개 필요 | **일일 오전 6시 Antigravity 파이프라인 실행이 매일 DB에 접근하므로 정상 운영 중 7일 일시 중지를 자동 예방!** |
+| **유휴 수면 및 일시 중지** | 1) **5분 유휴 시 수면(Sleep)** → 재요청 시 수 초 내 자동 기상(콜드 스타트 소폭 발생)<br>2) **7일 완전 비활성 시 일시 중지(Pause)** → CLI(`aws amplifygen3 backend resume`) 수동 재개 필요 | 외부 예약 실행 여부를 확인해야 한다. 일시 중지 예방을 보장할 수 없다. |
 | **리전 지원 (중요 제약 및 확정)** | 현재 **9개 리전만 지원**: `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, `eu-west-2`, `eu-north-1`, `ap-south-1`, `ap-southeast-2`, `ap-northeast-1`. **서울 리전(`ap-northeast-2`) 미지원.** 또한 AWS 신규 간편 무료 플랜(`New Project`)은 가입 시 홈 리전이 고정 배정됨 | 사용자 계정에 배정된 **`eu-north-1` (유럽 스톡홀름)** 확정 사용 *(Amplify Gen 3 공식 지원 리전 + 글로벌 CDN 호스팅)* |
 | **이미지 / 객체 스토리지** | **Basic 플랜에 Amazon S3 무료 포함 없음.** 별도 S3 버킷 연결 시 AWS S3 표준 과금 정책 적용 | **S3 미사용 전략:** 초기 과일 대표 이미지(WebP 50~100KB × 50품종 ≈ 5~15MB)는 프론트엔드 정적 자산(`public/images/`)으로 번들링해 Amplify CDN(100GB/월 무료)으로 서빙 |
 | **자체 예약 작업(Cron)** | 기본 내장 크론 없음 (AWS EventBridge/Lambda 별도 구성 시 별도 리소스 관리 필요) | **Antigravity Cloud Automation**이 전담하므로 별도 AWS Lambda/EventBridge 생성 불필요 |
@@ -55,7 +57,7 @@
   - `collection_runs` + `collection_errors` + `source_evidence`: ~300행/월 (**~0.6 MB/월**)
   - `fruit_varieties` + `products` + `discovery_candidates` + 기타: 월 ~0.5 MB
 - **합계:** **월 약 2.5 ~ 5 MB** (인덱스·WAL·메타데이터 여유 3배 적용해도 **연간 약 60 ~ 150 MB**).
-- **결론:** AWS Amplify Gen 3 Basic의 **1 GB DB 한도**로 최소 **5년 이상 무료 운영 가능**.
+- 초기 추정치다. 운영 가능 기간은 실측 사용량과 적용 요금제에 따라 달라진다.
 
 ### 3.2 예상 트래픽 및 컴퓨트
 - 채용담당자 및 소수 방문자 월 100~500명 가정 시:

@@ -1,5 +1,7 @@
 # DEVELOPMENT_PLAN — 단계별 개발 계획 및 MVP 제안
 
+> 초기 계획을 보존한다. 현재 공개 서비스는 7개 화면과 175품종을 제공한다. 외부 예약의 활성화와 정식 AI 평가는 미확인 상태다.
+
 ## 1. 현실적인 MVP 범위 제안
 
 채용담당자가 접속 즉시 **풍부한 실제 과일 데이터**와 **살아 움직이는 AI 자동화 운영 상태(Data Lab)**를 확인할 수 있도록 아래 범위를 MVP로 정의한다.
@@ -54,22 +56,6 @@
 
 ---
 
-## 5. 무료 운영 가능 여부 요약
+## 5. 운영 전환 후 확인 사항
 
-- **가능 (월 추가 운영비 0원):** 사용자가 기존 Google Antigravity 유료 구독(Google AI Pro/Ultra)을 유지하고 **`AI Credit Overages = Never`**를 설정하며, AWS Amplify Gen 3 Basic 무료 플랜(S3 미사용, 정적 이미지 번들)만 사용하면 추가 과금 없이 안정적으로 운영 가능하다.
-
----
-
-## 6. 사용자가 직접 준비·발급해야 하는 항목 (Phase 1 착수 전)
-
-1. **Google Antigravity 계정 확인:**
-   - 개인 Google 계정으로 **Google AI Pro 또는 Ultra** 구독 중인지 확인
-   - `https://antigravity.google.com` 접속 후 **Remote Agents** 및 **Automations** 탭 사용 가능 여부 확인
-   - Settings에서 **`AI Credit Overages = Never`** 설정 확인
-2. **GitHub 저장소 준비:**
-   - `fruit-archive` 저장소 생성 및 Antigravity Remote Project에 GitHub OAuth 연결
-3. **AWS 계정 및 Amplify Gen 3 Basic 프로젝트 승인:**
-   - 도쿄 리전(`ap-northeast-1`)에 Amplify Gen 3 Basic($0) 앱·백엔드 생성 승인 (사전 승인 없이 생성하지 않음)
-4. **공공데이터 인증키 발급 (무료):**
-   - **공공데이터포털 (`data.go.kr`) 인증키:** 국립종자원 품종보호권/품종목록, KAMIS 최근일자 도·소매가격정보, 농축수산물 표준코드 활용신청
-   - **농사로 (`nongsaro.go.kr`) Open API 인증키:** 과수 품종 정보 활용신청
+기존 `eu-north-1`의 Amplify Gen 3 Basic과 수동 소스 업로드를 유지한다. 추가 리소스는 만들지 않는다. 인증정보 관리, Preview 보존과 배포 절차는 [운영 인수인계](HANDOFF.md)를 따른다.

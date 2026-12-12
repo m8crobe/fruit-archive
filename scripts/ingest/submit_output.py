@@ -25,6 +25,11 @@ sys.path.insert(0, str(ROOT_DIR / "scripts" / "verify"))
 from validate_agent_output import validate_and_normalize  # noqa: E402
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def submit_to_ingest_api(
     input_path: Path,
     ingest_url: str,
@@ -35,6 +40,10 @@ def submit_to_ingest_api(
     raw_data = json.loads(input_path.read_text(encoding="utf-8"))
 
     # 1차 로컬 검증 (스키마·가공품 차단·가격/중량 무결성·중복 제거)
+    # 공공 시계열은 여러 날짜를 한 파일로 생성한다. 전송 단위마다 동일한 스키마를 적용한다.
+    observations = raw_data.get("price_observations") if isinstance(raw_data, dict) else None
+    if isinstance(observations, list) and len(observations) > 100:
+        raise ValueError("가격 관측은 파일당 100건 이하로 분할해 주세요.")
     validation = validate_and_normalize(raw_data, schema)
     if not validation["schema_valid"]:
         raise ValueError(f"스키마 검증 실패: {validation['schema_errors']}")
@@ -42,8 +51,22 @@ def submit_to_ingest_api(
     payload = validation["normalized_payload_preview"]
     payload["schema_version"] = raw_data.get("schema_version", "1.0.0")
 
+    # 검증 미리보기의 파생 필드와 멱등 키는 전송하지 않는다. 서버가 다시 계산한다.
+    for key, rows in payload.items():
+        if isinstance(rows, list) and rows:
+            fields = schema["properties"][key]["items"]["properties"]
+            payload[key] = [{k: v for k, v in row.items() if k in fields} for row in rows]
+
     if dry_run:
-        return {"dry_run": True, "validation_stats": validation["stats"], "rejected": validation["rejected_records"]}
+        return {"dry_run": True, "validation_stats": validation["stats"], "rejected": len(validation["rejected_records"])}
+
+    if validation["rejected_records"] or payload["run_metadata"]["execution_mode"] == "local_dry_run":
+        raise ValueError("차단된 항목 또는 로컬 검증용 파일은 제출할 수 없습니다.")
+    if ingest_url not in {
+        "https://fruit-archive.amplify.app/api/ingest",
+        "https://preview-qrnl--fruit-archive.amplify.app/api/ingest",
+    }:
+        raise ValueError("허용되지 않은 적재 URL입니다.")
 
     headers = {
         "Content-Type": "application/json; charset=utf-8",
@@ -60,12 +83,16 @@ def submit_to_ingest_api(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=120) as resp:
             body = resp.read().decode("utf-8", errors="replace")
-            return {"status": resp.status, "response": json.loads(body)}
+            result = json.loads(body)
+            if not isinstance(result, dict):
+                raise ValueError("적재 응답 오류")
+            return {"status": resp.status, "ok": result.get("ok") is True,
+                    "run_id": result.get("run_id"), "rejected": len(result.get("rejected") or []),
+                    "replayed": result.get("replayed") is True}
     except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")
-        return {"status": e.code, "error": err_body}
+        return {"status": e.code, "ok": False}
 
 
 def main() -> int:
@@ -79,9 +106,13 @@ def main() -> int:
         print("오류: --url 또는 FRUIT_ARCHIVE_INGEST_URL 환경변수가 필요합니다.", file=sys.stderr)
         return 2
 
-    res = submit_to_ingest_api(Path(args.input), args.url, dry_run=args.dry_run)
+    try:
+        res = submit_to_ingest_api(Path(args.input), args.url, dry_run=args.dry_run)
+    except (ValueError, OSError, TypeError, KeyError):
+        print("입력 검증 또는 적재 실패. 파일 형식과 전송 대상을 확인하세요.", file=sys.stderr)
+        return 2
     print(json.dumps(res, ensure_ascii=False, indent=2))
-    if not args.dry_run and res.get("status") != 200:
+    if not args.dry_run and (not res.get("ok") or res.get("rejected")):
         return 1
     return 0
 

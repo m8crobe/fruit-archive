@@ -18,6 +18,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -48,15 +49,12 @@ DEFAULT_VARIETY_KEYWORDS: list[dict[str, Any]] = [
 
 def _parse_naver_qc(raw: Any) -> tuple[int | None, bool]:
     """네이버 검색광고 API의 '< 10' 표기를 임의 숫자로 변환하지 않고 명확히 분리한다."""
-    if raw is None:
-        return None, False
-    if isinstance(raw, (int, float)):
-        return int(raw), False
     text = str(raw).strip()
-    if "<" in text:
+    if re.fullmatch(r"<\s*10", text):
         return None, True
-    digits = "".join(ch for ch in text if ch.isdigit())
-    return (int(digits), False) if digits else (None, False)
+    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", text):
+        return None, False
+    return int(text.replace(",", "")), False
 
 
 def _searchad_signature(timestamp_ms: str, method: str, uri: str, secret_key: str) -> str:
@@ -110,7 +108,7 @@ def fetch_naver_searchad_volumes(
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            errors.append({"stage": "naver_searchad", "target": hint_csv, "message": str(exc)[:300]})
+            errors.append({"stage": "naver_searchad", "target": hint_csv, "message": type(exc).__name__})
             continue
 
         kw_map = {
@@ -138,22 +136,24 @@ def fetch_naver_searchad_volumes(
             pc_val, pc_below = _parse_naver_qc(row.get("monthlyPcQcCnt"))
             mob_val, mob_below = _parse_naver_qc(row.get("monthlyMobileQcCnt"))
             is_below = pc_below and mob_below
+            valid = (pc_below or pc_val is not None) and (mob_below or mob_val is not None)
+            suffix = "" if is_below else " (PC <10)" if pc_below else " (MO <10)" if mob_below else ""
             snapshots.append(
                 {
                     "variety_slug": item["variety_slug"],
                     "collected_date_kst": today_kst,
-                    "target_period_label": period_label,
+                    "target_period_label": period_label + suffix,
                     "keywords_used": [item["keyword"]],
                     "pc_monthly_volume": None if pc_below else pc_val,
                     "mobile_monthly_volume": None if mob_below else mob_val,
                     "is_below_threshold": is_below,
                     "source_name": "naver_searchad_api",
-                    "collection_status": "below_threshold" if is_below else "success",
+                    "collection_status": "below_threshold" if is_below else ("success" if valid else "unverified"),
                 }
             )
         time.sleep(0.35)
 
-    return {"status": "ok", "snapshots": snapshots, "errors": errors}
+    return {"status": "partial" if errors else "ok", "snapshots": snapshots, "errors": errors}
 
 
 def fetch_naver_datalab_trends(
@@ -213,7 +213,7 @@ def fetch_naver_datalab_trends(
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            errors.append({"stage": "naver_datalab", "target": batch_key, "message": str(exc)[:300]})
+            errors.append({"stage": "naver_datalab", "target": batch_key, "message": type(exc).__name__})
             continue
 
         results = data.get("results", [])
@@ -247,7 +247,7 @@ def fetch_naver_datalab_trends(
                 anchor_recorded = True
         time.sleep(0.35)
 
-    return {"status": "ok", "series": series, "errors": errors}
+    return {"status": "partial" if errors else "ok", "series": series, "errors": errors}
 
 
 def main() -> int:
@@ -271,7 +271,7 @@ def main() -> int:
             ensure_ascii=False,
         )
     )
-    return 0
+    return 1 if searchad_res.get("errors") or datalab_res.get("errors") else 0
 
 
 if __name__ == "__main__":

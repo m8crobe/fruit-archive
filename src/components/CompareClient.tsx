@@ -19,10 +19,7 @@ export function CompareClient({
 }) {
   // 2개 이상 품종이 있는 카테고리를 기본 선택 (예: 키위, 딸기)
   const comparableCategories = useMemo(
-    () =>
-      categories.filter(
-        (c) => varieties.filter((v) => v.category_id === c.id).length >= 2,
-      ),
+    () => categories.filter((c) => varieties.filter((v) => v.category_id === c.id).length >= 2),
     [categories, varieties],
   );
 
@@ -37,14 +34,29 @@ export function CompareClient({
 
   return (
     <div>
-      <div className="filter-bar">
-        {categories.map((c) => {
+      <div className="filter-bar compare-select">
+        <select
+          aria-label="비교할 과일 선택"
+          value={selectedCat}
+          className="select-field"
+          onChange={(event) => setSelectedCat(event.target.value)}
+        >
+          {comparableCategories.map((c) => (
+            <option key={c.id} value={c.slug}>
+              {c.name_ko} ({varieties.filter((v) => v.category_id === c.id).length}개 품종)
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="filter-bar compare-buttons">
+        {comparableCategories.map((c) => {
           const count = varieties.filter((v) => v.category_id === c.id).length;
           const active = c.slug === selectedCat;
           return (
             <button
               key={c.id}
               type="button"
+              aria-pressed={active}
               onClick={() => setSelectedCat(c.slug)}
               className={active ? "btn-primary" : "btn-secondary"}
               style={{ padding: "8px 14px", fontSize: 13 }}
@@ -57,11 +69,17 @@ export function CompareClient({
 
       {items.length < 2 ? (
         <div className="empty-box">
-          이 과일 종류에는 현재 {items.length}개 품종만 등록되어 있습니다. 다른 과일 종류(예: 키위, 딸기)를 선택하면 여러 품종을 나란히 비교할 수 있습니다.
+          이 과일 종류에는 현재 {items.length}개 품종만 등록되어 있습니다. 다른 과일 종류(예: 키위,
+          딸기)를 선택하면 여러 품종을 나란히 비교할 수 있습니다.
         </div>
       ) : (
-        <div className="data-table-wrap">
-          <table className="data-table">
+        <div
+          className="data-table-wrap"
+          tabIndex={0}
+          role="region"
+          aria-label="품종별 비교표, 좌우로 스크롤"
+        >
+          <table className="data-table comparison">
             <thead>
               <tr>
                 <th style={{ width: 150 }}>비교 항목</th>
@@ -76,11 +94,18 @@ export function CompareClient({
             </thead>
             <tbody>
               <tr>
-                <th>단면 비주얼</th>
+                <th>대표 이미지</th>
                 {items.map((v) => (
                   <td key={v.id}>
                     <div style={{ borderRadius: 10, overflow: "hidden" }}>
-                      <FruitVisual slug={v.slug} nameKo={v.name_ko} height={130} />
+                      <FruitVisual
+                        slug={v.slug}
+                        nameKo={v.name_ko}
+                        height={130}
+                        categorySlug={v.category?.slug}
+                        heroImagePath={v.hero_image_path}
+                        isAiGenerated={v.hero_image_is_ai_generated}
+                      />
                     </div>
                   </td>
                 ))}
@@ -132,9 +157,7 @@ export function CompareClient({
                 {items.map((v) => {
                   const s = v.seasons.find((x) => x.season_type === "korea_retail_sale");
                   return (
-                    <td key={v.id}>
-                      {s ? formatMonthRange(s.start_month, s.end_month) : "미확인"}
-                    </td>
+                    <td key={v.id}>{s ? formatMonthRange(s.start_month, s.end_month) : "미확인"}</td>
                   );
                 })}
               </tr>

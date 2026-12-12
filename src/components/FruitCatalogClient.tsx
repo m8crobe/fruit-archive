@@ -25,7 +25,7 @@ const PAGE_SIZE = 36;
 const SORT_LABELS: Record<SortKey, { label: string; note: string }> = {
   popular: {
     label: "인기순 (외부 월간 검색량)",
-    note: "네이버 검색광고 API PC+모바일 월간 검색수 합산 기준이며, 검색량 미확인 품종은 실물 사진·제철 우선으로 정렬됩니다.",
+    note: "네이버 PC·모바일 검색수가 모두 확인된 품종을 합계순으로 정렬합니다. 동률은 등록 번호순입니다.",
   },
   surging: {
     label: "검색 관심도 급상승순",
@@ -45,11 +45,11 @@ const SORT_LABELS: Record<SortKey, { label: string; note: string }> = {
   },
   price_asc: {
     label: "가격 낮은순 (100g당 환산가 기준)",
-    note: "포장 중량이 다른 상품의 총액을 단순 비교하지 않고, 현재 판매 중인 일반 상품의 100g당 환산가 최저가 기준으로 비교합니다.",
+    note: "포장 중량이 다른 상품의 총액을 단순 비교하지 않고, 현재 판매 중인 상품의 100g당 최저가를 비교합니다. 공공 조사값은 제외하며 중량 미확인은 뒤에 둡니다.",
   },
   price_desc: {
     label: "가격 높은순 (100g당 환산가 기준)",
-    note: "현재 판매 중인 일반 상품의 100g당 환산가 기준 높은순 정렬이며, 가격 미확인 품종은 하단에 배치됩니다.",
+    note: "현재 판매 중인 상품의 100g당 최저가를 높은 순으로 비교합니다. 공공 조사값은 제외하며 중량 미확인은 뒤에 둡니다.",
   },
   season: {
     label: "제철순 (국내 판매 시즌)",
@@ -82,7 +82,7 @@ export function FruitCatalogClient({
   );
 
   const filteredAndSorted = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.toLowerCase().replace(/\s+/g, "");
     const filtered = varieties.filter((v) => {
       if (selectedCategory !== "all" && v.category?.slug !== selectedCategory) {
         return false;
@@ -90,7 +90,7 @@ export function FruitCatalogClient({
       if (seasonFilter === "in_season" && !v.is_in_korea_season_now) {
         return false;
       }
-      if (onlyPhoto && !v.hero_image_path) {
+      if (onlyPhoto && (!v.hero_image_path || v.hero_image_is_ai_generated)) {
         return false;
       }
       if (onlyPriced && v.active_offer_count === 0 && v.public_avg_price_krw === null) {
@@ -105,11 +105,10 @@ export function FruitCatalogClient({
         v.developer_country ?? "",
         v.category?.name_ko ?? "",
         ...v.aliases.map((a) => a.alias_name),
-        ...v.search_keywords.map((k) => k.keyword),
+        ...v.search_keywords.filter(k => k.keyword_role !== "exclude_homonym").map((k) => k.keyword),
       ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+        .some(value => value.toLowerCase().replace(/\s+/g, "").includes(q));
+      return haystack;
     });
 
     const list = [...filtered];
@@ -125,6 +124,7 @@ export function FruitCatalogClient({
               ? (b.latest_search_volume.total_monthly_volume ?? -1)
               : -1;
           if (bv !== av) return bv - av;
+          if (av >= 0) return a.id - b.id;
           if (Boolean(a.hero_image_path) !== Boolean(b.hero_image_path)) {
             return a.hero_image_path ? -1 : 1;
           }
@@ -189,6 +189,7 @@ export function FruitCatalogClient({
       <div className="filter-bar">
         <input
           type="search"
+          aria-label="과일과 품종 검색"
           className="input-field"
           placeholder="과일 종류, 품종명, 영문명, 공식 코드, 별칭 검색..."
           value={query}
@@ -279,19 +280,25 @@ export function FruitCatalogClient({
                 setVisibleCount(PAGE_SIZE);
               }}
             />
-            현재 시세·공공평균 확인 품종만
+            현재 시세·공공 조사값이 있는 품종만
           </label>
         </div>
         <span>
           {SORT_LABELS[sortKey].note}
           {(sortKey === "popular" || sortKey === "surging") && !hasAnySearchVolume
-            ? " (현재 네이버 검색광고 API 키 연동 전)"
+            ? " (집계 가능한 검색량이 없습니다.)"
             : ""}
         </span>
       </div>
 
       {displayed.length === 0 ? (
-        <div className="empty-box">조건에 맞는 품종이 없습니다. 검색어나 필터를 조정해 보세요.</div>
+        <div className="empty-box" role="status">
+          조건에 맞는 품종이 없습니다.{" "}
+          <button className="btn-secondary" onClick={() => {
+            setQuery(""); setSelectedCategory("all"); setSeasonFilter("all");
+            setOnlyPhoto(false); setOnlyPriced(false); setVisibleCount(PAGE_SIZE);
+          }}>검색·필터 초기화</button>
+        </div>
       ) : (
         <>
           <div className="card-grid">
@@ -301,7 +308,7 @@ export function FruitCatalogClient({
           </div>
 
           {hasMore && (
-            <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 28 }}>
+            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 10, marginTop: 28 }}>
               <button
                 type="button"
                 className="btn-primary"

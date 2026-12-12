@@ -1,8 +1,10 @@
 # AI_DESIGN — Google Antigravity AI Research Agent 설계 및 평가 체계
 
+> 모델 구분과 평가 방법은 설계안이다. 수집 이력은 [운영 지표](https://fruit-archive.amplify.app/data-lab)에서 확인한다. 유료 API나 업그레이드를 추가하지 않는다.
+
 ## 1. 아키텍처 전환 요약
 
-초기 구상(외부 스크래퍼 + 별도 Gemini Developer API 호출)에서 **Google Antigravity (Remote Agents + Cloud Automations) 자체가 일일 AI Research Agent로 운영에 참여하는 구조**로 전환했다.
+초기 구상(외부 스크래퍼 + 별도 Gemini Developer API 호출)에서 **Google Antigravity (Remote Agents + Cloud Automations) 자체가 주기별 조사에 참여하도록 설계한 구조**로 전환했다.
 
 - **AI가 담당하는 핵심 영역 (비정형·추론·탐색):**
   1. 기존 DB 현황(시즌, 미확인 기간, 가격 변동)을 읽고 오늘의 탐색 우선순위와 검색어를 능동적으로 선정
@@ -37,11 +39,11 @@
 
 ## 2. AI 운영 프롬프트 버전 관리 구조
 
-개발용 대화 프롬프트와 실제 일일 운영용 프롬프트를 완전히 분리하여 Git 저장소의 `agents/` 디렉토리에서 버전 관리한다.
+개발용 대화 프롬프트와 실제 주기별 운영용 프롬프트를 완전히 분리하여 Git 저장소의 `agents/` 디렉토리에서 버전 관리한다.
 
 | 파일 | 역할 |
 | :--- | :--- |
-| [`agents/DAILY_RESEARCH.md`](../agents/DAILY_RESEARCH.md) | 일일 실행 마스터 지침 (컨텍스트 복구, 예산 상한, 7단계 절차, 프롬프트 인젝션 방어) |
+| [`agents/DAILY_RESEARCH.md`](../agents/DAILY_RESEARCH.md) | 독립 운영 지침의 목차와 공통 검증 기준 |
 | [`agents/PRICE_RESEARCH.md`](../agents/PRICE_RESEARCH.md) | 판매처 우선순위, 가격/할인/회원가 분리, 중량 미확인 규칙, 5가지 판매 상태 정의 |
 | [`agents/DISCOVERY.md`](../agents/DISCOVERY.md) | 4대 탐색 축(신상품·공공발표·신규수입·연관품종), 포함/제외 기준, 후보 대기열 정책 |
 | [`agents/VALIDATION.md`](../agents/VALIDATION.md) | 4단계 검증 상태(`auto_ready`, `needs_review`, `conflict`, `rejected`) 및 출처 필수 체크리스트 |

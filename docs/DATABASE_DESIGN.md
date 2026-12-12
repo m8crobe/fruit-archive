@@ -1,17 +1,14 @@
 # DATABASE_DESIGN — PostgreSQL 17 스키마 및 보안 설계
 
 > 최종 업데이트: 2026-12-12  
-> 적용 마이그레이션 3종 (AWS Amplify Gen 3 `preview` PostgreSQL 17 반영 완료):
-> 1. `migrations/20261212020000_init_fruit_archive.sql` (기본 21개 테이블 + RLS)
-> 2. `migrations/20261212030000_seed_verified_varieties.sql` (초기 10개 검증 품종 마스터·시즌·출처 시드)
-> 3. `migrations/20261212040000_packaging_specs_and_jobs.sql` (8대 판매 채널·포장 규격·배송비·대표 규격·검색 인기도 3종·자동화 주기 상태 + Wikimedia 검증 이미지 2건)
+> 기존 Production과 Preview를 위한 마이그레이션은 총 12개다. 최초 구성 3개, 품종 확장 5개, 사진 이력 4개를 순서대로 적용한다. 기존 SQL은 수정하지 않는다. 2026-12-12 로컬 재현 기준이며 운영 DB 권한을 직접 재조회한 결과는 아니다.
 
 ---
 
 ## 1. 전체 테이블 구성 (총 27개 테이블, 전 테이블 RLS 활성화)
 
 ### A. 과일·품종·계보·시즌 마스터 (6개)
-- `fruit_categories`: 과일 대분류 6종 (키위, 사과, 딸기, 복숭아, 만감류·감귤, 포도)
+- `fruit_categories`: 과일 대분류 50종
 - `brands`: 브랜드 마스터 (`제스프리`, `엔비` 등 — 실제 품종명과 엄격 분리)
 - `fruit_varieties`: 품종 마스터 (`official_cultivar_name`, `korea_launch_status`, `korea_first_release_date`, `first_discovered_at` 분리, `hero_image_path`, `hero_image_is_ai_generated`)
 - `variety_aliases`: 유통 별칭 및 모호 표기(`is_ambiguous=true` 시 자동 매칭 제외)
@@ -31,19 +28,19 @@
 ### C. 뉴스·출처 근거 (4개)
 - `news_articles`: `source_url` 유니크, 400자 이내 사실 요약(`summary_ko`, 기사 전문 저장 금지)
 - `news_variety_relations`: `(article_id, variety_id)` 다대다 연결
-- `data_sources`: 공식 데이터 출처 및 `robots_policy_note`·라이선스 정책 (15개 등록)
+- `data_sources`: 공식 데이터 출처 및 `robots_policy_note`·라이선스 정책 (19개 등록)
 - `source_evidence`: 품종·이미지·속성별 검증 출처 URL 및 확인 일시
 
-### D. 외부 검색 인기도 및 검색 트렌드 (3개 — 신규 추가)
-- `variety_search_keywords`: 품종별 대표 검색어(`primary`), 별칭(`alias`), 연관어(`related`), 동명이의어 제외어(`exclude_homonym`, 예: `금실`, `만년설`, `해금`, `엔비`, `레드키위`) — 초기 10개 품종 17개 키워드 시드 완료
-- `search_volume_snapshots`: 네이버 검색광고 API 월간 검색수 스냅샷 (`(variety_id, collected_date_kst, source_name)` 유니크, `< 10` 미만 시 `is_below_threshold=true` + 수치 `NULL`, 직전 대비 `change_rate_pct`, `overall_rank`, `category_rank`)
+### D. 외부 검색 인기도 및 검색 트렌드 (3개)
+- `variety_search_keywords`: 품종별 대표 검색어(`primary`), 별칭(`alias`), 연관어(`related`), 동명이의어 제외어(`exclude_homonym`, 예: `금실`, `만년설`, `해금`, `엔비`, `레드키위`) — 175개 품종에 209개 키워드 등록
+- `search_volume_snapshots`: 네이버 검색광고 API 월간 검색수 스냅샷 (`(variety_id, collected_date_kst, source_name)` 유니크, 기기별 10회 미만은 해당 값과 합계가 `NULL`, 양쪽 모두 미만이면 `is_below_threshold=true`. 순위는 공개 품종의 최신 유효 합계로 화면에서 계산)
 - `search_trend_series`: 네이버 데이터랩 상대 검색 관심도 (`(variety_id, period_date, time_unit, source_name)` 유니크, `raw_relative_index`와 `anchor_variety_slug`·`anchor_normalized_index` 분리 저장)
 
 ### E. 자동화 실행·오류·평가·주기 상태 (6개)
 - `collection_runs`: `run_key` 유니크(멱등성), `job_code`, 수집 방식별 건수(`public_api_count`, `public_dataset_count`, `ai_search_count`, `ai_match_count`, `rule_handled_count`), `sources_visited`, `search_queries`
 - `collection_job_state`: `fruit_price_tracker`(3일), `fruit_discovery`(7일), `official_cultivar_registry`(30일)의 `last_run_at`, `last_success_at`, `next_due_at`, `last_status` 독립 관리
 - `collection_errors`: 부분 실패·차단 로그 (재실행 시 중복 방지 체크)
-- `ai_processing_logs`, `ai_evaluations`, `data_change_logs`
+- `ai_processing_logs`, `ai_evaluations`, `entity_change_logs`
 
 ---
 
@@ -52,3 +49,6 @@
 - **공개 읽기(`anon`, `authenticated`):** 전 테이블 RLS 활성화 + 공개 테이블 `SELECT` 전용 정책만 부여 (`INSERT`/`UPDATE`/`DELETE` 원천 차단). 민감 테이블(`discovery_candidates` 검토 대기열, `ai_processing_logs`)은 `anon` 비노출.
 - **내부 쓰기(`POST /api/ingest`):** `INGEST_API_TOKEN` Bearer 인증 통과 후 서버측 AWS IAM SigV4(`service_role`)로만 허용된 UPSERT 실행. 운영 에이전트에게 `DELETE` 및 DDL 권한 미부여.
 - **2회 재실행 멱등성 실증 완료:** 2026-12-12 라이브 `preview` 테스트에서 동일 `e2e-5fruits-2026-12-12-kst` payload를 2회 연속 제출한 결과 `run_id=3` 동일 반환 및 `products=12`, `price_history=12`, `news_articles=9` 중복 0건 확인.
+
+- RLS는 행 접근을 제한한다. 기존 상품 및 수집 테이블의 SELECT 정책 자체가 특정 열의 비공개까지 보장하지는 않는다. 공개 화면과 컨텍스트 API는 별도로 필드와 출처를 걸러 낸다.
+- 수정본은 실행 키를 선점하고 정규화한 JSON의 SHA-256을 실행 요약에 저장한다. 진행 중이거나 다른 본문이 같은 키를 제출하면 409를 반환한다. 과거 해시 없는 실행과 다중 테이블 처리 한계는 [인수인계](HANDOFF.md)에 정리했다.

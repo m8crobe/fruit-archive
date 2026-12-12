@@ -14,7 +14,10 @@ Fruit Archive — Antigravity 에이전트 정형 출력(run_output.json) 검증
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+from jsonschema import Draft202012Validator, FormatChecker
 import hashlib
+import re
 import json
 import sys
 from pathlib import Path
@@ -32,8 +35,12 @@ MAX_WEIGHT_G = 50_000
 def is_valid_http_url(url: Any) -> bool:
     if not isinstance(url, str) or not url.strip():
         return False
-    parsed = urlparse(url.strip())
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+    try:
+        parsed = urlparse(url.strip())
+        return (parsed.scheme in ("http", "https") and bool(parsed.hostname)
+                and parsed.username is None and parsed.password is None)
+    except ValueError:
+        return False
 
 
 def make_idempotency_key(*parts: str) -> str:
@@ -46,20 +53,15 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
     schema_errors: list[str] = []
     rejected_records: list[dict[str, Any]] = []
 
-    required_top = set(schema["required"])
-    allowed_top = set(schema["properties"].keys())
-    missing_top = required_top - set(data.keys())
-    extra_top = set(data.keys()) - allowed_top
-    if missing_top:
-        schema_errors.append(f"최상위 필수 키 누락: {sorted(missing_top)}")
-    if extra_top:
-        schema_errors.append(f"허용되지 않은 최상위 키 포함: {sorted(extra_top)}")
-
-    if data.get("schema_version") != "1.0.0":
-        schema_errors.append(f"지원하지 않는 schema_version: {data.get('schema_version')}")
-
-    run_meta = data.get("run_metadata", {})
-    target_date = run_meta.get("target_date_kst", "")
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    for error in validator.iter_errors(data):
+        schema_errors.append(f"{error.json_path} 항목의 {error.validator} 조건 위반")
+    if schema_errors:
+        return {"schema_valid": False, "schema_errors": schema_errors, "stats": {}, "rejected_records": []}
+    run_meta = data["run_metadata"]
+    kst = timezone(timedelta(hours=9))
+    if datetime.fromisoformat(run_meta["finished_at"]) < datetime.fromisoformat(run_meta["started_at"]):
+        schema_errors.append("실행 종료일이 시작일보다 빠릅니다.")
 
     # 2. 가격 관측치 검증·정규화·중복 제거
     normalized_prices: list[dict[str, Any]] = []
@@ -73,7 +75,13 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
         schema["properties"]["price_observations"]["items"]["properties"]["availability_status"]["enum"]
     )
 
-    for idx, obs in enumerate(data.get("price_observations", [])):
+    observations = sorted(enumerate(data["price_observations"]),
+                          key=lambda pair: datetime.fromisoformat(pair[1]["observed_at"]), reverse=True)
+    for idx, obs in observations:
+        target_date = datetime.fromisoformat(obs["observed_at"]).astimezone(kst).date().isoformat()
+        if obs.get("observed_date_kst", target_date) != target_date:
+            schema_errors.append(f"관측일 불일치 (가격 {idx})")
+            continue
         if obs.get("retailer_code") not in allowed_retailers:
             rejected_records.append({"type": "price", "index": idx, "reason": "미허용 retailer_code"})
             continue
@@ -102,7 +110,7 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
         qty = obs.get("quantity_count")
 
         # 품절·판매종료·수집실패 상태에서는 0원 또는 비유효 가격을 강제 None 처리
-        if status in ("sold_out", "discontinued", "fetch_failed"):
+        if status != "in_stock":
             if reg_p == 0:
                 reg_p = None
             if sale_p == 0:
@@ -133,23 +141,23 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
             continue
         seen_price_keys.add(idem_key)
 
-        if status in ("sold_out", "discontinued", "fetch_failed"):
+        if status != "in_stock":
             effective_price = None
         else:
             effective_price = reg_p if obs.get("is_member_only_price") else (sale_p if sale_p is not None else reg_p)
 
         price_per_100g = (
-            round(effective_price * 100 / weight_g)
+            (effective_price * 200 + weight_g) // (2 * weight_g)
             if (effective_price is not None and weight_g is not None)
             else None
         )
         price_per_1kg = (
-            round(effective_price * 1000 / weight_g)
+            (effective_price * 2000 + weight_g) // (2 * weight_g)
             if (effective_price is not None and weight_g is not None)
             else None
         )
         price_per_unit = (
-            round(effective_price / qty)
+            (effective_price * 2 + qty) // (2 * qty)
             if (effective_price is not None and qty is not None)
             else None
         )
@@ -226,12 +234,13 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
     # 5. 검색량 스냅샷 및 트렌드 검증 (<10 임의 수치 방지)
     normalized_volumes: list[dict[str, Any]] = []
     for sv in data.get("search_volume_snapshots", []):
-        is_below = bool(sv.get("is_below_threshold"))
+        is_below = bool(sv.get("is_below_threshold")) or sv.get("collection_status") == "below_threshold"
+        unknown = is_below or sv.get("collection_status") in ("failed", "unverified")
         normalized_volumes.append(
             {
                 **sv,
-                "pc_monthly_volume": None if is_below else sv.get("pc_monthly_volume"),
-                "mobile_monthly_volume": None if is_below else sv.get("mobile_monthly_volume"),
+                "pc_monthly_volume": None if unknown or re.search(r"PC\s*<\s*10", sv["target_period_label"], re.I) else sv.get("pc_monthly_volume"),
+                "mobile_monthly_volume": None if unknown or re.search(r"MO\s*<\s*10", sv["target_period_label"], re.I) else sv.get("mobile_monthly_volume"),
                 "is_below_threshold": is_below,
             }
         )
@@ -255,6 +264,7 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
         "rejected_records": rejected_records,
         "normalized_payload_preview": {
             "run_metadata": run_meta,
+            "variety_updates": data.get("variety_updates", []),
             "search_queries": data.get("search_queries", []),
             "sources_visited": data.get("sources_visited", []),
             "price_observations": normalized_prices,
@@ -281,7 +291,7 @@ def main() -> int:
 
     print(f"스키마 유효성: {result['schema_valid']}")
     print("검증 통계:", json.dumps(result["stats"], ensure_ascii=False))
-    print("차단/격리 레코드:", json.dumps(result["rejected_records"], ensure_ascii=False))
+    print("차단/격리 건수:", len(result["rejected_records"]))
     return 0 if result["schema_valid"] else 1
 
 

@@ -10,6 +10,13 @@ function formatTs(ts: string | null | undefined): string {
 export default async function DataLabPage() {
   const snap = await getDataLabSnapshot();
 
+  const interval = (code: string) => {
+    const days = snap.jobs.find((job) => job.job_code === code)?.interval_days;
+    return days ? `${days}일` : "미설정";
+  };
+  const prices = interval("fruit_price_tracker");
+  const discovery = interval("fruit_discovery");
+  const registry = interval("official_cultivar_registry");
   const totalAiOps = snap.methodTotals.aiSearch + snap.methodTotals.aiMatch;
   const totalCodeOps =
     snap.methodTotals.ruleHandled +
@@ -33,8 +40,8 @@ export default async function DataLabPage() {
           Data Lab — 자동화 운영 및 아키텍처
         </h1>
         <p className="hero-desc">
-          채용담당자와 기술 검토자를 위해 공개하는 실제 AWS PostgreSQL 17 운영 현황입니다.
-          모든 수치는 DB 실행 기록을 직접 집계하며, 가상의 AI 정확도나 수집 성공률을 생성하지 않고 인증정보 및 상세 스택 트레이스는 비공개로 보호합니다.
+          공개 품종과 수집 실행 기록을 집계합니다.
+          완전 성공률은 종료된 실행 중 모든 단계를 통과한 비율입니다. 부분 성공과 실패도 분모에 포함합니다.
         </p>
 
         {/* 1. 데이터 축적 현황 KPI */}
@@ -43,7 +50,7 @@ export default async function DataLabPage() {
             <div>
               <h2 className="section-title serif">데이터 축적 현황</h2>
               <p className="section-subtitle">
-                PostgreSQL 17 공개 읽기 뷰(RLS SELECT 전용)에서 실시간 집계
+                PostgreSQL 17 공개 테이블(RLS SELECT 전용)에서 실시간 집계
               </p>
             </div>
           </div>
@@ -58,18 +65,23 @@ export default async function DataLabPage() {
               ["과일 종류", snap.counts.categories],
               ["등록 품종", snap.counts.varieties],
               [
-                "실물 사진 확보",
+                "공개 실물 사진",
                 `${snap.counts.photoVarieties}종 (${snap.counts.photoCoveragePct}%)`,
               ],
-              ["가격 확보 품종", `${snap.counts.pricedVarieties}종`],
+              ["시세 기록 품종(품목 참고가 포함)", `${snap.counts.pricedVarieties}종`],
               ["대표 규격 확정 품종", snap.counts.specsConfirmedVarieties],
+              ["AI 참고 이미지", snap.counts.aiImages],
+              ["사진 공개 보류", snap.counts.heldImages],
+              ["가격이 있는 기록", snap.counts.validPrices],
+              ["공공 조사 기록", snap.counts.publicPrices],
               ["누적 상품", snap.counts.products],
-              ["누적 가격 기록", snap.counts.prices],
+              ["가격·상태 기록", snap.counts.prices],
               ["누적 뉴스", snap.counts.news],
-              ["신규 발견 후보", snap.counts.recentCandidates],
-              ["검색량 확보 품종", snap.counts.searchVarietiesWithVolume],
+              ["후보 처리 건수", snap.counts.recentCandidates],
+              ["검색 응답 품종", snap.counts.searchVarietiesWithVolume],
               ["관리 검색 키워드", snap.counts.searchKeywords],
-              ["실행 성공률", snap.successRate !== null ? `${snap.successRate}%` : "집계 대기"],
+              ["부분 성공 / 종료", `${snap.counts.partialRuns} / ${snap.counts.completedRuns}`],
+              ["완전 성공률", snap.successRate !== null ? `${snap.successRate}%` : "집계 대기"],
             ].map(([label, val]) => (
               <div key={String(label)} className="surface-card" style={{ padding: "16px 18px" }}>
                 <div style={{ fontSize: 12, color: "var(--ink-muted)" }}>{label}</div>
@@ -79,13 +91,13 @@ export default async function DataLabPage() {
           </div>
         </section>
 
-        {/* 2. 독립 자동화 운영 현황 (3일 / 7일 / 30일 주기) */}
+        {/* 2. 독립 자동화 운영 현황 ({prices} / {discovery} / {registry} 주기) */}
         <section className="section-block">
           <div className="section-head">
             <div>
-              <h2 className="section-title serif">Antigravity 독립 자동화 운영 현황</h2>
+              <h2 className="section-title serif">수집 작업 설정 및 최근 실행</h2>
               <p className="section-subtitle">
-                GitHub Actions 및 별도 유료 Gemini API 없이 Antigravity Cloud Automation (기본 Flash 모델)과 due-date 사전 판정으로 이용량을 최적화합니다.
+                DB에 기록된 주기와 마지막 실행 시각입니다. 수동 실행도 포함되며 외부 예약의 활성 여부는 확인할 수 없습니다.
               </p>
             </div>
           </div>
@@ -93,7 +105,7 @@ export default async function DataLabPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 270px), 1fr))",
               gap: 16,
             }}
           >
@@ -118,7 +130,7 @@ export default async function DataLabPage() {
                   {job.automation_name}
                 </h3>
                 <p style={{ fontSize: 13, color: "var(--ink-secondary)", margin: "0 0 12px" }}>
-                  {job.display_name}
+                  {job.job_code === "fruit_price_tracker" ? "소비자 시세와 공공 소매 조사값 추적" : job.display_name}
                 </p>
                 <dl style={{ margin: 0, fontSize: 12, display: "grid", gap: 6 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
@@ -130,7 +142,7 @@ export default async function DataLabPage() {
                     <dd style={{ margin: 0, fontWeight: 600 }}>{formatTs(job.last_success_at)}</dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                    <dt style={{ color: "var(--ink-muted)" }}>다음 예정일</dt>
+                    <dt style={{ color: "var(--ink-muted)" }}>다음 실행 가능일</dt>
                     <dd style={{ margin: 0, fontWeight: 600, color: "var(--accent-botanical)" }}>
                       {job.next_due_at ? formatTs(job.next_due_at) : "최초 실행 대기"}
                     </dd>
@@ -147,7 +159,7 @@ export default async function DataLabPage() {
             <div>
               <h2 className="section-title serif">수집 방식별 처리 현황 및 AI·일반 코드 역할 분담</h2>
               <p className="section-subtitle">
-                공공 API·규칙 검증·환산 계산은 일반 코드가 전담하고, 비정형 탐색·품종 매칭·신규 발견만 AI가 수행합니다.
+                실행별 작업 횟수를 합산합니다. 한 레코드가 수집과 환산에 각각 집계될 수 있습니다.
               </p>
             </div>
           </div>
@@ -155,7 +167,7 @@ export default async function DataLabPage() {
           <div className="card-grid-2" style={{ marginBottom: 18 }}>
             <div className="surface-card" style={{ padding: 22 }}>
               <h3 className="serif" style={{ fontSize: 18, margin: "0 0 12px" }}>
-                실제 누적 처리 건수 및 비율
+                실행 로그의 처리 건수 및 비율 (단계 간 중복 포함)
               </h3>
               <div
                 style={{
@@ -167,7 +179,7 @@ export default async function DataLabPage() {
                 }}
               >
                 {[
-                  ["공공 API 수집", snap.methodTotals.publicApi],
+                  ["외부 API 처리", snap.methodTotals.publicApi],
                   ["공개 데이터셋", snap.methodTotals.publicDataset],
                   ["AI 직접 검색", snap.methodTotals.aiSearch],
                   ["AI 품종 매칭", snap.methodTotals.aiMatch],
@@ -192,7 +204,7 @@ export default async function DataLabPage() {
               </div>
 
               <div style={{ fontSize: 12, color: "var(--ink-muted)", marginBottom: 6 }}>
-                AI 처리({aiRatio}%) vs 일반 코드·공공 API 처리({codeRatio}%)
+                {totalOps ? `AI 처리 ${aiRatio}% · 일반 코드와 API 처리 ${codeRatio}%` : "처리 기록 대기 중"}
               </div>
               <svg viewBox="0 0 400 22" style={{ width: "100%", height: 22, display: "block" }} role="img" aria-label="AI와 일반 코드 처리 비율">
                 <rect x="0" y="0" width="400" height="22" rx="11" fill="#ECE6DA" />
@@ -225,7 +237,7 @@ export default async function DataLabPage() {
 
             <div className="surface-card" style={{ padding: 22 }}>
               <h3 className="serif" style={{ fontSize: 18, margin: "0 0 12px" }}>
-                실행 회차별 누적 데이터 증가 추이
+                실행별 누적 처리량 (같은 항목 재처리 포함)
               </h3>
               {cumSeries.length > 0 ? (
                 <div>
@@ -233,7 +245,7 @@ export default async function DataLabPage() {
                     viewBox="0 0 440 160"
                     style={{ width: "100%", height: "auto", display: "block" }}
                     role="img"
-                    aria-label="누적 가격·상품·뉴스 추이"
+                    aria-label="가격·상품·뉴스 누적 처리량"
                   >
                     {[0, 0.5, 1].map((r) => {
                       const y = 130 - r * 105;
@@ -278,9 +290,9 @@ export default async function DataLabPage() {
                     })}
                   </svg>
                   <div style={{ display: "flex", gap: 14, fontSize: 11, color: "var(--ink-secondary)", marginTop: 6 }}>
-                    <span style={{ color: "#2F5D46" }}>● 누적 가격 기록</span>
-                    <span style={{ color: "#3B6E8C" }}>● 누적 상품</span>
-                    <span style={{ color: "#B84A39" }}>● 누적 뉴스</span>
+                    <span style={{ color: "#2F5D46" }}>● 가격 처리</span>
+                    <span style={{ color: "#3B6E8C" }}>● 상품 처리</span>
+                    <span style={{ color: "#B84A39" }}>● 뉴스 처리</span>
                   </div>
                 </div>
               ) : (
@@ -303,15 +315,15 @@ export default async function DataLabPage() {
               <tbody>
                 <tr>
                   <td><strong>공공 API · 일반 코드</strong></td>
-                  <td>공식 품종 등록, 재배 특성, 평균 소매시세, 수입 동향, 월간 검색량·트렌드 지수</td>
-                  <td>국립종자원, 농사로, aT/KAMIS, 식약처, 네이버 검색광고·데이터랩 API</td>
-                  <td>3일 / 7일 / 30일</td>
+                  <td>공공 소매시세, 월간 검색량, 품종코드 조회 준비</td>
+                  <td>국립종자원, aT/KAMIS, 네이버 검색광고 API</td>
+                  <td>{prices} / {discovery} / {registry}</td>
                 </tr>
                 <tr>
-                  <td><strong>Antigravity AI Agent (Flash · Hydrogen)</strong></td>
-                  <td>대표 실물 사진 선별(Hydrogen), 소비자 실제 시세·포장 규격 검증, 신규 유통 품종 발견, 보도자료 요약</td>
+                  <td><strong>Antigravity 리서치</strong></td>
+                  <td>소비자 실제 시세·포장 규격 검증, 신규 유통 품종 발견, 보도자료 요약</td>
                   <td>공식 보도자료·농촌진흥청·위키미디어 오픈 라이선스·국내 유통 표본(내부 DB 전용)</td>
-                  <td>3일 / 7일</td>
+                  <td>{prices} / {discovery}</td>
                 </tr>
                 <tr>
                   <td><strong>결정론적 검증·집계 모듈</strong></td>
@@ -334,7 +346,7 @@ export default async function DataLabPage() {
               <div className="surface-card" style={{ padding: 20 }}>
                 <dl style={{ margin: 0, fontSize: 13, display: "grid", gap: 10 }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <dt style={{ color: "var(--ink-muted)" }}>가격 확보 품종 수</dt>
+                    <dt style={{ color: "var(--ink-muted)" }}>시세 기록 품종(품목 참고가 포함) 수</dt>
                     <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.pricedVarieties}종</dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -346,7 +358,7 @@ export default async function DataLabPage() {
                     <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.products}건</dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <dt style={{ color: "var(--ink-muted)" }}>누적 가격 시계열 기록</dt>
+                    <dt style={{ color: "var(--ink-muted)" }}>가격·상태 시계열 기록</dt>
                     <dd style={{ margin: 0, fontWeight: 700 }}>{snap.counts.prices}건</dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -378,7 +390,7 @@ export default async function DataLabPage() {
               <div className="surface-card" style={{ padding: 20 }}>
                 <dl style={{ margin: 0, fontSize: 13, display: "grid", gap: 10 }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <dt style={{ color: "var(--ink-muted)" }}>검색량 확보 품종 수</dt>
+                    <dt style={{ color: "var(--ink-muted)" }}>검색 응답 품종 수</dt>
                     <dd style={{ margin: 0, fontWeight: 700 }}>
                       {snap.counts.searchVarietiesWithVolume} / {snap.counts.varieties}종
                     </dd>
@@ -394,11 +406,9 @@ export default async function DataLabPage() {
                     </dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <dt style={{ color: "var(--ink-muted)" }}>검색 트렌드 수집 성공률</dt>
+                    <dt style={{ color: "var(--ink-muted)" }}>합계 확인 / 한쪽 확인 / 양쪽 10회 미만</dt>
                     <dd style={{ margin: 0, fontWeight: 700 }}>
-                      {snap.searchStats.successRate !== null
-                        ? `${snap.searchStats.successRate}%`
-                        : "API 키 연동 대기"}
+                      {snap.searchStats.exact} / {snap.searchStats.partial} / {snap.searchStats.below}종
                     </dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -408,7 +418,7 @@ export default async function DataLabPage() {
                     </dd>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <dt style={{ color: "var(--ink-muted)" }}>다음 수집 예정 (Fruit Discovery 7일)</dt>
+                    <dt style={{ color: "var(--ink-muted)" }}>다음 발굴 작업 가능일</dt>
                     <dd style={{ margin: 0, fontWeight: 700, color: "var(--accent-botanical)" }}>
                       {snap.searchStats.nextDueAt ? formatTs(snap.searchStats.nextDueAt) : "최초 실행 대기"}
                     </dd>
@@ -424,7 +434,7 @@ export default async function DataLabPage() {
                     lineHeight: 1.6,
                   }}
                 >
-                  <strong>제공 API 및 산정 원칙:</strong> 네이버 검색광고 API(PC+모바일 월간 검색수 합산, 10 미만은 임의 추정 금지)와 네이버 데이터랩 검색어 트렌드 API(공통 앵커 품종 정규화)를 분리 저장하며, 자체 방문자 수나 문서 수를 검색량으로 혼동하지 않습니다.
+                  <strong>제공 API 및 산정 원칙:</strong> 네이버 검색광고 API(PC+모바일 월간 검색수 합산, 10 미만은 임의 추정 금지)와 선택 연동인 네이버 데이터랩 상대 지수를 분리 저장하며, 자체 방문자 수나 문서 수를 검색량으로 혼동하지 않습니다.
                 </div>
               </div>
             </div>
@@ -437,7 +447,7 @@ export default async function DataLabPage() {
             <div>
               <h2 className="section-title serif">최근 에이전트 실행 이력</h2>
               <p className="section-subtitle">
-                작업 코드, 실행 소요 시간, 검증 성공/실패 건수, 신규 적재 내역, 탐색 출처 및 사용 검색어
+                작업 코드, 실행 소요 시간, 검증 성공/실패 건수, 처리 건수, 탐색 출처 및 사용 검색어
               </p>
             </div>
           </div>
@@ -519,25 +529,25 @@ export default async function DataLabPage() {
                     <thead>
                       <tr>
                         <th>단계</th>
-                        <th>대상</th>
+                        <th>발생 시각</th>
                         <th>코드</th>
-                        <th>요약</th>
+
                       </tr>
                     </thead>
                     <tbody>
                       {snap.errors.map((e) => (
                         <tr key={e.id}>
                           <td>{e.stage}</td>
-                          <td>{e.target}</td>
+                          <td>{formatTs(e.occurred_at)}</td>
                           <td style={{ fontFamily: "monospace", fontSize: 12 }}>{e.error_code}</td>
-                          <td>{e.safe_message}</td>
+
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
               ) : (
-                <div className="empty-box">기록된 수집 오류가 없습니다. (정상)</div>
+                <div className="empty-box">기록된 수집 오류가 없습니다.</div>
               )}
             </div>
 
@@ -548,7 +558,7 @@ export default async function DataLabPage() {
               {snap.evaluations.length > 0 ? (
                 <div className="surface-card" style={{ padding: 20 }}>
                   <pre style={{ margin: 0, fontSize: 12, overflowX: "auto" }}>
-                    {JSON.stringify(snap.evaluations[0], null, 2)}
+                    평가 표본 {String(snap.evaluations[0].dataset_size)}건
                   </pre>
                 </div>
               ) : (
@@ -556,7 +566,7 @@ export default async function DataLabPage() {
                   <strong>정식 골든 평가 데이터셋 측정 대기 중</strong>
                   <p style={{ margin: "8px 0 0" }}>
                     충분한 실측 평가 데이터 없이 임의의 정확도 수치를 표시하지 않습니다.
-                    Phase 0 초기 경계 검증(18건 샘플)에서는 일반 규칙 필터가 72.2%를 선처리하고 모호 표기·신규 후보 27.8%만 AI 에이전트로 위임하도록 검증했습니다.
+
                   </p>
                 </div>
               )}
@@ -570,7 +580,7 @@ export default async function DataLabPage() {
             <div>
               <h2 className="section-title serif">클라우드 아키텍처 및 데이터 파이프라인</h2>
               <p className="section-subtitle">
-                AWS Amplify Gen 3 Basic ($0/월, eu-north-1) · Antigravity Cloud Automations · 3일 주기로 7일 비활성 중지 자동 예방
+                AWS Amplify Gen 3 Basic (eu-north-1) · GitHub 소스 수동 배포 · 수집 설계
               </p>
             </div>
           </div>
@@ -587,12 +597,12 @@ export default async function DataLabPage() {
                 {
                   step: "01 · Dual Automations",
                   title: "Antigravity Cloud (Flash)",
-                  desc: "Fruit Price Tracker(3일) · Fruit Discovery + 검색 트렌드(7일). 사전 check_due.py로 불필요 실행 차단.",
+                  desc: `가격(${prices}) · 품종 발굴과 검색량(${discovery}). check_due.py로 실행 여부 확인.`,
                 },
                 {
                   step: "02 · Hybrid Ingestion",
                   title: "공공 API + AI 리서치",
-                  desc: "공공데이터·네이버 검색 API는 Python 일반 코드가 직접 호출, 소비자 유통 상품·보도자료는 AI가 원본 페이지 검증.",
+                  desc: "공공데이터·네이버 검색광고 API는 Python 일반 코드가 직접 호출, 소비자 유통 상품·보도자료는 AI가 원본 페이지 검증.",
                 },
                 {
                   step: "03 · Deterministic Guard",
@@ -601,7 +611,7 @@ export default async function DataLabPage() {
                 },
                 {
                   step: "04 · Persistence & Web",
-                  title: "AWS Amplify Gen 3 ($0)",
+                  title: "AWS Amplify Gen 3 Basic",
                   desc: "PostgreSQL 17 + 전 테이블 RLS(공개 SELECT 전용) + Next.js 16 글로벌 CDN 호스팅.",
                 },
               ].map((box) => (
@@ -630,7 +640,7 @@ export default async function DataLabPage() {
         {/* 8. 등록된 공식·공공·학술 데이터 출처 (개별 쇼핑몰 출처는 내부 DB 전용 보관) */}
         <section className="section-block">
           {(() => {
-            const publicSources = snap.sources.filter((s) => s.source_type !== "retailer");
+            const publicSources = snap.sources;
             return (
               <>
                 <h2 className="section-title serif" style={{ marginBottom: 16 }}>
@@ -660,7 +670,7 @@ export default async function DataLabPage() {
                                 {s.name}
                               </a>
                             </td>
-                            <td>{s.source_type}</td>
+                            <td>{s.name.startsWith("네이버") ? "민간 API" : s.source_type}</td>
                             <td>{s.license_type ?? "공식 정책 준수"}</td>
                             <td style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
                               {s.robots_policy_note ?? "-"}
@@ -671,7 +681,7 @@ export default async function DataLabPage() {
                     </table>
                   </div>
                 ) : (
-                  <div className="empty-box">등록된 데이터 출처 정보를 불러오는 중입니다.</div>
+                  <div className="empty-box">공개할 출처 정보가 없습니다.</div>
                 )}
               </>
             );

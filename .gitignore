@@ -24,3 +24,4 @@ scripts/public_api/naver_searchad_ingest_payload.json
 Thumbs.db
 
 /amplify.local.json
+scripts/public_api/at_kamis_ingest_payload-b*.json

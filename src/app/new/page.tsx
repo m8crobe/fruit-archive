@@ -5,7 +5,8 @@ import { getCatalogData } from "@/lib/fruit-data";
 export const dynamic = "force-dynamic";
 
 export default async function NewFruitsPage() {
-  const { varieties } = await getCatalogData();
+  const { connected, varieties } = await getCatalogData();
+  if (!connected) throw new Error("도감 조회 실패");
 
   // 국내 최초 출시일이 공식 확인된 품종과, 최근 국내 육성·유통 확인 품종을 구분
   const officialReleaseConfirmed = varieties

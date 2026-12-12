@@ -13,6 +13,12 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const jobCode = searchParams.get("job_code");
 
+  if (
+    jobCode !== null &&
+    !["fruit_price_tracker", "fruit_discovery", "official_cultivar_registry"].includes(jobCode)
+  ) {
+    return NextResponse.json({ error: "INVALID_JOB_CODE" }, { status: 400 });
+  }
   try {
     const client = createPublicBackendClient();
     const query = client.from("collection_job_state").select("*").order("id", { ascending: true });
@@ -22,6 +28,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "JOB_STATE_QUERY_FAILED" }, { status: 500 });
     }
 
+    if (jobCode && !data?.length) return NextResponse.json({ error: "JOB_NOT_FOUND" }, { status: 404 });
     const nowMs = Date.now();
     const jobs = (data ?? []).map((row) => {
       const intervalDays = Number(row.interval_days ?? 3);
@@ -34,12 +41,13 @@ export async function GET(request: Request) {
       return {
         job_code: row.job_code,
         automation_name: row.automation_name,
-        display_name: row.display_name,
+        display_name:
+          row.job_code === "fruit_price_tracker" ? "소비자 시세 및 공공 조사값 추적" : row.display_name,
         interval_days: intervalDays,
         model_name: row.model_name,
         last_run_at: row.last_run_at,
         last_success_at: row.last_success_at,
-        next_due_at: row.next_due_at ?? new Date(computedNextDueMs).toISOString(),
+        next_due_at: new Date(computedNextDueMs).toISOString(),
         last_status: row.last_status,
         is_due: isDue,
       };
