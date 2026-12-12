@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { photoDirectory, verifiedPhoto } from "../src/lib/verified-photos";
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -200,4 +202,28 @@ test("로컬 전용 적재 경계에서 인증, 스키마, 가공품, 재전송,
   const failure = await send(input);
   assert.equal(failure.status, 500);
   assert.ok(!(await failure.text()).includes("내부 상세"));
+});
+
+test("교체 사진은 품종·파일·마이그레이션의 라이선스가 일치해야 공개된다", () => {
+  const files = readdirSync("public" + photoDirectory);
+  const sql = readFileSync("migrations/20261212051000_verified_replacement_photos.sql", "utf8");
+  assert.equal(files.length, 22);
+  for (const file of files) {
+    const slug = file.split(".")[0];
+    const path = photoDirectory + file;
+    const photo = verifiedPhoto(slug, path);
+    assert.ok(photo);
+    assert.equal(visibleImage(slug, path), path);
+    assert.equal(visibleImage("rubyred-kiwi", path), null);
+    assert.equal(visibleImage(slug, path + "?v=1"), null);
+    const row = sql.split("'" + path + "'")[1]?.split("),\n")[0];
+    assert.ok(row?.includes(" · " + photo.license + "'"));
+    assert.ok(row.includes("https://"));
+    assert.ok(photo.licenseUrl.startsWith("https://"));
+    if (photo.author) assert.ok(row.includes(photo.author));
+  }
+  assert.equal(visibleImage("fuyu-persimmon", "/images/varieties/fuyu-persimmon.jpg"), null);
+  assert.equal(visibleImage("redhyang-kanpei", "/images/varieties/redhyang-kanpei.jpg?v=2"), null);
+  assert.equal(visibleImage("taechu-persimmon", photoDirectory + "taechu-persimmon.jpg"), null);
+  assert.equal(visibleImage("sweetgold-kiwi", null), null);
 });

@@ -1,4 +1,6 @@
-// 원본과 출처는 보존한다. 사진 교체 시 새 마이그레이션의 경로와 근거를 검수한 후 해제한다.
+import { photoDirectory, verifiedPhoto } from "./verified-photos";
+
+// 예전 DB에서도 보류한 사진이 다시 노출되지 않도록 원래 목록을 유지한다.
 const heldPhotos = new Set([
   // 트레이, 판매 라벨·가격표, 다른 과일 혼입
   "arihyang-strawberry",
@@ -54,6 +56,7 @@ const heldPhotos = new Set([
 ]);
 
 export function visibleImage(slug: string, path: string | null) {
+  if (path?.startsWith(photoDirectory)) return verifiedPhoto(slug, path) ? path : null;
   return path && !heldPhotos.has(slug) ? path : null;
 }
 

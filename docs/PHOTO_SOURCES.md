@@ -1,0 +1,53 @@
+# 새로 찾은 과일 사진 22장
+
+기존 사진을 보류했던 19품종과 처음 실사를 등록한 3품종이다. 사진을 누르면 저장소 파일을, 제목을 누르면 품종과 저작권을 확인한 원문을 볼 수 있다. [사진 마이그레이션](../migrations/20261212051000_verified_replacement_photos.sql)을 적용한 로컬 결과는 총 175품종 중 실사 110종, AI 참고 이미지 2종, 일러스트 63종이다. AWS 반영은 수동 배포 후에 확인한다.
+
+농촌진흥청의 공공누리 제1유형 첨부 자료에서 해당 사진만 추출했다. 위키미디어 공용은 파일별 저자와 라이선스를 확인하고 원본 또는 공용에서 제공하는 축소본을 사용했다. 파일을 다시 편집하거나 합성하지 않았다. 같은 조건으로 공유해야 하는 사진에는 해당 파일의 CC BY-SA 조건이 적용된다.
+
+## 처음 등록한 실사 3장
+
+| 사진 | 품종과 해상도 | 촬영자·제공 기관과 원문 | 이용 조건 |
+|---|---|---|---|
+| [<img src="../public/images/varieties/051000/sweetgold-kiwi.jpg" alt="스위트골드 키위" width="154">](../public/images/varieties/051000/sweetgold-kiwi.jpg) | **스위트골드 키위**<br>844×563 | 농촌진흥청(rda.go.kr) 2022년 보도자료<br>[“국산 골드키위 경쟁력 높인다” 산학관연 협력](<https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&dataNo=100000783416&mode=view>)<br>PDF 1쪽의 스위트골드 사진 | [공공누리 제1유형](https://www.rda.go.kr/datacprprot.do) |
+| [<img src="../public/images/varieties/051000/supergold-pear.jpg" alt="슈퍼골드 배" width="154">](../public/images/varieties/051000/supergold-pear.jpg) | **슈퍼골드 배**<br>855×570 | 농촌진흥청(rda.go.kr) 2025년 보도자료<br>[과즙 꽉 찬 색다른 우리 배 맛볼까? 울산서 시식 판매 행사](<https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&dataNo=100000804866&mode=view>)<br>첨부 문서의 슈퍼골드 사진 7번 | [공공누리 제1유형](https://www.rda.go.kr/datacprprot.do) |
+| [<img src="../public/images/varieties/051000/harye-wase-mandarin.jpg" alt="하례조생 감귤" width="154">](../public/images/varieties/051000/harye-wase-mandarin.jpg) | **하례조생 감귤**<br>2280×1520 | 농촌진흥청(rda.go.kr) 2023년 보도자료<br>[농촌진흥청 개발 ‘콩’, ‘감귤’ 우수 품종상 장관상 받아](<https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&dataNo=100000791496&mode=view>)<br>수상 품종 표의 하례조생 사진 8번 | [공공누리 제1유형](https://www.rda.go.kr/datacprprot.do) |
+
+## 기존 파일을 보존하고 대체한 실사 19장
+
+| 사진 | 품종과 해상도 | 촬영자·제공 기관과 원문 | 이용 조건 |
+|---|---|---|---|
+| [<img src="../public/images/varieties/051000/daebong-hachiya-persimmon.jpg" alt="대봉감 (갑주백목)" width="154">](../public/images/varieties/051000/daebong-hachiya-persimmon.jpg) | **대봉감 (갑주백목)**<br>960×704 | さかおり<br>[Koshuhyakume Persimmon.JPG](<https://commons.wikimedia.org/wiki/File:Koshuhyakume_Persimmon.JPG>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [<img src="../public/images/varieties/051000/redhyang-kanpei.jpg" alt="레드향" width="154">](../public/images/varieties/051000/redhyang-kanpei.jpg) | **레드향**<br>960×786 | Jpbrigand2<br>[Kanpei3.jpg](<https://commons.wikimedia.org/wiki/File:Kanpei3.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/hayward-green-kiwi.jpg" alt="그린키위 (헤이워드)" width="154">](../public/images/varieties/051000/hayward-green-kiwi.jpg) | **그린키위 (헤이워드)**<br>960×656 | Luc Viatour / https://Lucnix.be<br>[Kiwi (Actinidia chinensis) 1 Luc Viatour.jpg](<https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| [<img src="../public/images/varieties/051000/melogold-grapefruit.jpg" alt="메로골드 자몽" width="154">](../public/images/varieties/051000/melogold-grapefruit.jpg) | **메로골드 자몽**<br>960×640 | Jpbrigand2<br>[Melogold Hybrid.jpg](<https://commons.wikimedia.org/wiki/File:Melogold_Hybrid.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/fuyu-persimmon.jpg" alt="부유 단감" width="154">](../public/images/varieties/051000/fuyu-persimmon.jpg) | **부유 단감**<br>960×655 | Rhododendrites<br>[Persimmon (fuyu).jpg](<https://commons.wikimedia.org/wiki/File:Persimmon_(fuyu).jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/jonathan-hongok-apple.jpg" alt="홍옥 사과" width="154">](../public/images/varieties/051000/jonathan-hongok-apple.jpg) | **홍옥 사과**<br>960×710 | Sven Teschke<br>[Malus Jonathan 4534.jpg](<https://commons.wikimedia.org/wiki/File:Malus_Jonathan_4534.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) |
+| [<img src="../public/images/varieties/051000/cripps-pink-apple.jpg" alt="핑크레이디 사과" width="154">](../public/images/varieties/051000/cripps-pink-apple.jpg) | **핑크레이디 사과**<br>960×640 | Krzysztof Golik<br>[Apple Pink Lady.jpg](<https://commons.wikimedia.org/wiki/File:Apple_Pink_Lady.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/kyoho-geobong-grape.jpg" alt="거봉 포도" width="154">](../public/images/varieties/051000/kyoho-geobong-grape.jpg) | **거봉 포도**<br>960×539 | GGGLS<br>[巨峰.jpg](<https://commons.wikimedia.org/wiki/File:%E5%B7%A8%E5%B3%B0.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/nam-dok-mai-mango.jpg" alt="태국 남독마이 골드망고" width="154">](../public/images/varieties/051000/nam-dok-mai-mango.jpg) | **태국 남독마이 골드망고**<br>960×640 | Ivar Leidus<br>[Mango fruit Nam Dok Mai.jpg](<https://commons.wikimedia.org/wiki/File:Mango_fruit_Nam_Dok_Mai.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/lapins-cherry.jpg" alt="라핀 체리" width="154">](../public/images/varieties/051000/lapins-cherry.jpg) | **라핀 체리**<br>960×1053 | DrThneed<br>[Lapins cherries in bowl.jpg](<https://commons.wikimedia.org/wiki/File:Lapins_cherries_in_bowl.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [<img src="../public/images/varieties/051000/sungold-zesy002-kiwi.jpg" alt="썬골드 키위 (제스프리 골드)" width="154">](../public/images/varieties/051000/sungold-zesy002-kiwi.jpg) | **썬골드 키위 (제스프리 골드)**<br>960×720 | Prosperosity<br>[Zespri SunGold 20250410 185802.jpg](<https://commons.wikimedia.org/wiki/File:Zespri_SunGold_20250410_185802.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [<img src="../public/images/varieties/051000/hongyang-red-kiwi.png" alt="홍양 레드키위" width="154">](../public/images/varieties/051000/hongyang-red-kiwi.png) | **홍양 레드키위**<br>960×318 | Zhiming Zhang, Yuhong Gao, Wenjuan Zhao, Zhuo Wei, Xiaozhen Liu, Hanyao Zhang<br>[The fruit of ‘Hongyang’.png](<https://commons.wikimedia.org/wiki/File:The_fruit_of_%E2%80%98Hongyang%E2%80%99.png>)<br>위키미디어 공용 제공 축소본 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [<img src="../public/images/varieties/051000/eureka-lemon.jpg" alt="유레카 레몬" width="154">](../public/images/varieties/051000/eureka-lemon.jpg) | **유레카 레몬**<br>922×906 | Genet<br>[Citrus × limon - Eureka - Fruits.jpg](<https://commons.wikimedia.org/wiki/File:Citrus_%C3%97_limon_-_Eureka_-_Fruits.jpg>)<br>위키미디어 공용 원본 | [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) |
+| [<img src="../public/images/varieties/051000/tarocco-blood-orange.jpg" alt="타로코 블러드 오렌지" width="154">](../public/images/varieties/051000/tarocco-blood-orange.jpg) | **타로코 블러드 오렌지**<br>960×640 | Assianir<br>[Arance MG 4104.JPG](<https://commons.wikimedia.org/wiki/File:Arance_MG_4104.JPG>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/valencia-orange.jpg" alt="발렌시아 오렌지" width="154">](../public/images/varieties/051000/valencia-orange.jpg) | **발렌시아 오렌지**<br>960×720 | Forest & Kim Starr<br>[Starr 070730-7915 Citrus sinensis.jpg](<https://commons.wikimedia.org/wiki/File:Starr_070730-7915_Citrus_sinensis.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [<img src="../public/images/varieties/051000/red-lady-solo-papaya.jpg" alt="레드레이디 완숙 파파야" width="154">](../public/images/varieties/051000/red-lady-solo-papaya.jpg) | **레드레이디 완숙 파파야**<br>960×1707 | Vijayanrajapuram<br>[Red Lady Fruit LS.jpg](<https://commons.wikimedia.org/wiki/File:Red_Lady_Fruit_LS.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/wonderful-pomegranate.jpg" alt="원더풀 석류 (캘리포니아 석류)" width="154">](../public/images/varieties/051000/wonderful-pomegranate.jpg) | **원더풀 석류 (캘리포니아 석류)**<br>960×960 | Squeezelife<br>[Melagrane varietà Wonderful azienda agricola gallo, squeezelife.jpg](<https://commons.wikimedia.org/wiki/File:Melagrane_variet%C3%A0_Wonderful_azienda_agricola_gallo,_squeezelife.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [<img src="../public/images/varieties/051000/rongrien-rambutan.jpg" alt="롱리엔 람부탄" width="154">](../public/images/varieties/051000/rongrien-rambutan.jpg) | **롱리엔 람부탄**<br>960×720 | Judgefloro<br>[9938Rambutan in the Philippines 43.jpg](<https://commons.wikimedia.org/wiki/File:9938Rambutan_in_the_Philippines_43.jpg>)<br>위키미디어 공용 제공 축소본 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [<img src="../public/images/varieties/051000/ruby-red-grapefruit.jpg" alt="루비레드 자몽" width="154">](../public/images/varieties/051000/ruby-red-grapefruit.jpg) | **루비레드 자몽**<br>960×1280 | Zenyrgarden<br>[Ruby red grapefruit organic.jpg](<https://commons.wikimedia.org/wiki/File:Ruby_red_grapefruit_organic.jpg>)<br>위키미디어 공용 제공 축소본 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## 검수에서 제외한 사례
+
+- 태추 단감은 일본어 원문에서 품종명을 확인했으나 사진 왼쪽 위에 손으로 보이는 부분이 있어 제외했다. 체스터 블랙베리는 자가 크게 보이는 사진을, 탐나는봉은 291×222 크기의 사진을 보류했다.
+- 농촌진흥청의 [다른 스위트골드 자료](https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&dataNo=100000813789&mode=view)에 포함된 그림 8은 파일의 C2PA 메타데이터에서 GPT-4o 생성 표시가 확인됐다. 이번에 채택한 사진은 위 표의 이전 보도자료 1쪽에 있는 사진이다.
+- 청도반시, 만년설 딸기, 신비복숭아, 무등산수박, 추황배, 머루포도 MBA, 양광 사과, 애플수박, 해금 골드키위도 조사한 범위에서 품종 일치와 사용 조건, 구도를 모두 확인한 파일을 확보하지 못했다. 가공품이나 교배에 쓰인 품종의 사진은 제외했다.
+
+## 일러스트를 유지한 63품종
+
+### 기존 사진 공개 보류 28종
+
+골드 파인애플 (MD-2), 궁천조생 제주감귤, 남홈 영코코넛 (태국 생코코넛), 네로 아로니아, 도핀 무화과 (마스이도핀), 듀크 블루베리, 머스크멜론 (얼스멜론), 몬통 두리안 (태국), 복조 대추, 블랙망고수박, 블랙사파이어 포도 (가지포도), 비타베리 딸기, 사과대추 (천황 대추), 삼복꿀수박 (일반 대형수박), 선프레 천도복숭아, 아리향 딸기, 애플망고 (어윈), 영파 금귤 (낑깡), 참뽕 오디 (대심), 천홍 천도복숭아, 체스터 블랙베리, 카라향, 푸에르테 아보카도, 하모니 플럼코트, 하이베리 딸기, 하코트 살구, 헤리티지 라즈베리, 후무사 (포모사 자두)
+
+### 등록 사진 없음 35종
+
+대석조생 자두, 드래퍼 블루베리, 레드클라렛 포도, 레카 블루베리, 마도카 복숭아, 마하차녹 무지개망고, 만년설 딸기, 매향 딸기, 머루포도 (MBA), 무등산수박 (푸랭이), 바나네 청무화과, 백자멜론 (세지멜론), 봉래시 무화과, 산형3호 (평화 살구), 상주둥시 감, 스위티오 고산지 바나나, 스키나 체리, 신비복숭아, 싼타 딸기, 애플수박, 양광 사과, 어텀크리스프 청포도, 유라조생 감귤, 유명 복숭아, 육보 (레드펄 딸기), 장호원황도 복숭아, 천중도백도 복숭아, 청도반시 (씨없는 감), 추황배, 코튼캔디 포도, 탐나는봉 (국산 만감류), 태추 단감, 해금 골드키위, 허니글로우 파인애플, 흑미수박 (블랙수박)

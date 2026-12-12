@@ -1,3 +1,4 @@
+import { verifiedPhoto } from "@/lib/verified-photos";
 import { commodityLabel } from "@/lib/public-display";
 import { kstDate } from "@/lib/observations";
 import Link from "next/link";
@@ -51,6 +52,7 @@ export default async function VarietyDetailPage({
     notFound();
   }
 
+  const photo = verifiedPhoto(variety.slug, variety.hero_image_path);
   const harvestSeasons = variety.seasons.filter((s) => s.season_type === "harvest");
   const saleSeasons = variety.seasons.filter((s) => s.season_type === "korea_retail_sale");
 
@@ -342,6 +344,16 @@ export default async function VarietyDetailPage({
                         >
                           원문 보기 ↗
                         </a>}
+                        {ev.field_name === "hero_image_path" && photo && (
+                          <a
+                            href={photo.licenseUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ color: "var(--accent-botanical)", marginLeft: 12, textDecoration: "underline" }}
+                          >
+                            사진 이용 조건 ↗
+                          </a>
+                        )}
                         <div style={{ fontSize: 11, color: "var(--ink-muted)", marginTop: 2 }}>
                           검증 상태: {ev.verification_status} · 확인일: {ev.verified_at.slice(0, 10)}
                         </div>

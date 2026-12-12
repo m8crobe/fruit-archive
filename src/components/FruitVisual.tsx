@@ -1,3 +1,5 @@
+import { verifiedPhoto } from "@/lib/verified-photos";
+
 interface FruitVisualProps {
   slug: string;
   nameKo: string;
@@ -112,11 +114,20 @@ export function FruitVisual({
     DEFAULT_PALETTE;
 
   if (heroImagePath) {
+    const photo = verifiedPhoto(slug, heroImagePath);
+    const fitWhole = [
+      "summer-king-apple", "hwasan-pear", "cheongsu-grape", "delaware-grape",
+      "tsugaru-apple", "cripps-pink-apple", "mihong-peach", "kyoho-geobong-grape",
+      "hongyang-red-kiwi", "red-lady-solo-papaya", "ruby-red-grapefruit",
+      "hayward-green-kiwi", "eureka-lemon", "lapins-cherry", "nam-dok-mai-mango",
+    ].includes(slug);
     return (
       <div
         style={{
           position: "relative",
           height,
+          display: "flex",
+          flexDirection: "column",
           background: `radial-gradient(circle at 50% 45%, ${p.bgInner} 0%, ${p.bg} 100%)`,
           overflow: "hidden",
         }}
@@ -129,11 +140,12 @@ export function FruitVisual({
           decoding="async"
           style={{
             width: "100%",
-            height: "100%",
-            objectFit: ["summer-king-apple", "hwasan-pear", "cheongsu-grape", "delaware-grape", "tsugaru-apple", "cripps-pink-apple", "mihong-peach"].includes(slug) ? "contain" : "cover",
+            flex: 1,
+            minHeight: 0,
+            objectFit: fitWhole ? "contain" : "cover",
             objectPosition: "center",
             display: "block",
-            filter: "saturate(1.07) contrast(1.02) brightness(1.01)",
+            filter: photo ? "none" : "saturate(1.07) contrast(1.02) brightness(1.01)",
           }}
         />
         <div
@@ -145,6 +157,12 @@ export function FruitVisual({
             boxShadow: "inset 0 0 0 1px rgba(45, 36, 26, 0.04)",
           }}
         />
+        {/* 사진 바로 옆에 저자 표시를 요청한 촬영자는 작은 카드에서도 표기한다. */}
+        {photo?.author && (
+          <small style={{ padding: "3px 4px", fontSize: 11, lineHeight: 1.3, textAlign: "center", color: "#514C42" }}>
+            © {photo.author}
+          </small>
+        )}
         {isAiGenerated && (
           <span
             style={{
