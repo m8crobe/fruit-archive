@@ -159,3 +159,29 @@
 1. 공공데이터포털(`DATA_GO_KR_API_KEY`), 농사로(`NONGSARO_API_KEY`), 네이버 검색광고(`NAVER_SEARCHAD_*`), 네이버 데이터랩(`NAVER_CLIENT_*`) 무료 인증키 발급 여부
 2. 로컬 `main` 브랜치 GitHub 푸시 및 `antigravity.google.com` Remote Project·Network Secrets·2개 Cloud Automation(`Fruit Price Tracker` 3일 / `Fruit Discovery` 7일) 활성화 진행 여부
 3. `production` 환경 최종 배포 시점 결정
+
+---
+
+## 2026-12-12 (실물 사진 대폭 확충 — 농촌진흥청 공공누리 제1유형 15종·다국어 Commons 10종 추가, 엔비사과 실사 교체 및 메인 100% 실사 우선 노출)
+
+### 1. 주요 작업 내용
+- **100% 실제 사진 원칙 유지 (AI 생성 이미지 0건):**
+  - **엔비 사과 실사 교체:** 기존 녹색 배경 사진 대신 Wikimedia Commons `CC BY 3.0 us`의 흰 접시 위 붉은 엔비 사과 + 갈변 적은 흰 과육 단면 사진(`/images/varieties/envy-apple.jpg?v=2`, 캐시 버스터 적용)으로 교체.
+  - **농촌진흥청·대한민국 정책브리핑 공공누리 제1유형(출처표시) 공식 실물 사진 15종 확보 (`migrations/20261212050700_add_kogl_and_multilingual_photos.sql`):**
+    - 모든 페이지에서 `"공공누리" 제1유형:출처표시` 명시(제2~4유형 제외)를 확인한 뒤 첨부 `.hwpx` 보도자료에서 원본 파일명·캡션 매칭 및 전수 육안 감사를 거쳐 15종 확보: `설향`, `금실`, `킹스베리`, `비타베리`, `아리향`, `하이베리` 딸기, `아리수`, `홍로`, `피크닉`, `썸머킹` 사과, `원황`, `그린시스` 배, `홍주씨들리스` 포도, `옐로드림` 천도복숭아, `윈터프린스` 만감류.
+    - `data_sources`에 `rda_kogl1_press` 등록 및 전 품종 `source_evidence`에 원문 보도자료 URL과 공공누리 제1유형 출처 표기 저장.
+  - **다국어 Wikimedia Commons 오픈 라이선스 실물 사진 10종 추가:**
+    - 일본어·한국어·영문 정밀 검색 및 전수 육안 감사를 거쳐 10종 확보: `레드향(甘平)`, `카라향`, `사과대추`, `좌등금 체리(佐藤錦)`, `스위트하트 체리`, `챈들러 블루베리`, `에메랄드 블루베리`, `개구리참외`, `미니 파인애플(Victoria)`, `남홈 영코코넛` (저품질·오매칭 후보 `Suika-2.jpg`·노란 파파야 등 육안 감사 차단).
+  - **최종 실물 사진 확보 현황:** **98종(56.0%) → 123종 / 175종 (70.3%)**, 123개 최적화 JPEG 파일 (`16.58 MB`).
+- **메인(`/`)·도감(`/fruits`)·신상(`/new`) 실물 사진 우선 노출 개선:**
+  - `src/app/page.tsx`: 메인 화면 전체 13개 카드(스포트라이트 1 + 최근 가격 확인 4 + 이번 달 판매 시즌 4 + 생소한 품종 큐레이션 4)에 실물 사진이 검증된 다양한 과일 종류가 중복 없이 노출되도록 개선(기존 14장 중 10장 일러스트 → **13장 중 13장 100% 실물 사진**).
+  - `src/components/FruitCatalogClient.tsx` & `src/app/new/page.tsx`: 기본 정렬(`인기순` 검색량 미확인 구간)·`제철순` 및 신상 페이지에서 실물 사진 확보 품종을 우선 배치해 상단 그리드 일러스트 공백 제거.
+  - `src/lib/fruit-data.ts`: 품종 상세 `product_variety_matches` 조회에 `.eq("validation_state", "auto_ready")` 방어 필터 추가.
+
+### 2. 검증한 사항 (AWS `preview` 배포 `g83o16rbgl` 및 라이브 브라우저 확인)
+- 10번째 마이그레이션(`20261212050700_add_kogl_and_multilingual_photos`) 적용 성공(1 applied, 9 skipped), HTTP 200.
+- 라이브 브라우저 검증(`https://preview-qrnl--fruit-archive.amplify.app`):
+  - 메인(`/`): 13/13 카드 100% 실물 사진(일러스트 0건, 깨진 이미지 0건), 엔비 사과 새 사진(`/images/varieties/envy-apple.jpg?v=2`) 반영 확인.
+  - 도감(`/fruits`): 기본 화면 상위 36/36 카드 100% 실물 사진, `실물 사진 확보 품종만` 필터 정확히 **123종**, `딸기` 카테고리 국산 6품종 실사 렌더링 확인.
+  - 상세(`/fruits/kingsberry-strawberry`, `/fruits/yellow-dream-nectarine`): 실사 로딩 및 `공공누리 제1유형: 출처표시` 출처 표기 확인.
+  - Data Lab(`/data-lab`): `실물 사진 확보 123종 (70%)` KPI 반영 확인.

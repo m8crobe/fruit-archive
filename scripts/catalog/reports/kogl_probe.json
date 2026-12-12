@@ -1,0 +1,388 @@
+[
+  {
+    "label": "rda_strawberries",
+    "status": 200,
+    "final_url": "https://rda.go.kr/board/board.do?mode=view&prgId=day_farmprmninfoEntry&dataNo=100000785453",
+    "title": "생김새는 비슷해도 매력 제각각 국산 딸기 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 4,
+    "imgs": [
+      {
+        "src": "https://rda.go.kr/uiux2025/img/pattern/content/aisearch.png",
+        "alt": "지능형 통합검색"
+      },
+      {
+        "src": "https://rda.go.kr/uiux2025/img/pattern/content/slogan-2026.png",
+        "alt": "국민이 주인인 나라, 함께 행복한 대한민국"
+      },
+      {
+        "src": "https://rda.go.kr/uiux2025/img/pattern/content/aisearch.png",
+        "alt": "지능형 통합검색"
+      },
+      {
+        "src": "https://rda.go.kr/uiux2025/img/pattern/content/WAMark.png",
+        "alt": "과학기술정보통신부 WEB접근성 마크(웹 접근성 품질인증 마크)"
+      }
+    ]
+  },
+  {
+    "label": "korea_greensis_pear",
+    "status": 200,
+    "final_url": "https://www.korea.kr/docViewer/iframe_skin/doc.html?fn=b40077228867a3d9c145b8736e766df8&rs=/docViewer/result/2020.09/24/b40077228867a3d9c145b8736e766df8",
+    "title": "Document Viewer",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "rda_rubys",
+    "status": 200,
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&currPage=1&dataNo=100000737660&mode=updateCnt&searchSDate=&searchEDate=",
+    "title": "1인 가구 시대에 딱! 작은 사과 ‘루비에스’ &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 5,
+    "imgs": [
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/aisearch.png",
+        "alt": "지능형 통합검색"
+      },
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/slogan-2026.png",
+        "alt": "국민이 주인인 나라, 함께 행복한 대한민국"
+      },
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/aisearch.png",
+        "alt": "지능형 통합검색"
+      },
+      {
+        "src": "https://www.rda.go.kr/upload/board/farmprmninfo/editor/94ed6d8b-34ff-4037-a584-350b37ce54f1.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      },
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/WAMark.png",
+        "alt": "과학기술정보통신부 WEB접근성 마크(웹 접근성 품질인증 마크)"
+      }
+    ]
+  },
+  {
+    "label": "rda_gamhong",
+    "status": 200,
+    "final_url": "https://www.rda.go.kr/board/board.do?dataNo=100000061040&mode=view&prgId=day_farmprmninfoEntry",
+    "title": "맛있지만 재배 어려운 ‘감홍’사과 성공재배법 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 5,
+    "imgs": [
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/aisearch.png",
+        "alt": "지능형 통합검색"
+      },
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/slogan-2026.png",
+        "alt": "국민이 주인인 나라, 함께 행복한 대한민국"
+      },
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/aisearch.png",
+        "alt": "지능형 통합검색"
+      },
+      {
+        "src": "https://www.rda.go.kr/js/wisywig/upload/daily/images//rda2-0925-1.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.rda.go.kr/uiux2025/img/pattern/content/WAMark.png",
+        "alt": "과학기술정보통신부 WEB접근성 마크(웹 접근성 품질인증 마크)"
+      }
+    ]
+  },
+  {
+    "label": "korea_citrus_1",
+    "status": 200,
+    "final_url": "https://www.korea.kr/common/download.do?fileId=197546894&tblKey=GMN",
+    "title": "",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "korea_kiwi_gold",
+    "status": 200,
+    "final_url": "https://www.korea.kr/common/download.do?fileId=198577043&tblKey=GMN",
+    "title": "",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "korea_harye",
+    "status": 200,
+    "final_url": "https://www.korea.kr/common/download.do?fileId=197516978&tblKey=GMN",
+    "title": "",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "korea_winterprince",
+    "status": 200,
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156540860",
+    "title": "수확기 빠른 국산 만감류, 감귤 농가 효자 노릇 톡톡 - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 22,
+    "imgs": [
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+        "alt": "123대 국정과제"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+        "alt": "정부정책 사실은 이렇습니다"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/09/7b8a8b94384889b330fd2b630a7c6706.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/9a879283e005e1fa29654d5f8377d43e.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/140a9da7bee4c5be7b56a971aa865fc1.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "label": "korea_yellowdream_1",
+    "status": 200,
+    "final_url": "https://www.korea.kr/common/download.do?fileId=197794628&tblKey=GMN",
+    "title": "",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "korea_yellowdream_2",
+    "status": 200,
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773722",
+    "title": "달콤한 천도, 8월까지 즐겨요…복숭아 '이노센스'&middot;'설홍' 눈길 - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 22,
+    "imgs": [
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+        "alt": "123대 국정과제"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+        "alt": "정부정책 사실은 이렇습니다"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/09/7b8a8b94384889b330fd2b630a7c6706.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/9a879283e005e1fa29654d5f8377d43e.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/140a9da7bee4c5be7b56a971aa865fc1.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "label": "korea_yellowdream_3",
+    "status": 200,
+    "final_url": "https://www.korea.kr/docViewer/iframe_skin/doc.html?fn=155a16082aab9221c8211ee8b8746158&rs=/docViewer/result/2024.07/03/155a16082aab9221c8211ee8b8746158",
+    "title": "Document Viewer",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "korea_mihong_1",
+    "status": 200,
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156139264",
+    "title": "농촌진흥청, 복숭아 유미, 미홍 품종 현장평가회 열어 - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 24,
+    "imgs": [
+      {
+        "src": "http://www.korea.kr/goNewsRes/attaches/2016.06/30/af4ed0be52cf84c8fc3c6e4f402ab395.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      },
+      {
+        "src": "http://www.korea.kr/goNewsRes/attaches/2016.06/30/4745dbc0655542e6afb21106357739ce.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+        "alt": "123대 국정과제"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+        "alt": "정부정책 사실은 이렇습니다"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/09/7b8a8b94384889b330fd2b630a7c6706.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "label": "korea_mihong_2",
+    "status": 200,
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156287095",
+    "title": "복숭아, 국산 품종으로 여름 과일 시장 ‘시선몰이’ - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl_type1": true,
+    "kogl_other": [],
+    "img_count": 22,
+    "imgs": [
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+        "alt": "123대 국정과제"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+        "alt": "정부정책 사실은 이렇습니다"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/09/7b8a8b94384889b330fd2b630a7c6706.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/9a879283e005e1fa29654d5f8377d43e.jpg",
+        "alt": ""
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/140a9da7bee4c5be7b56a971aa865fc1.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "label": "korea_applewatermelon_1",
+    "status": 200,
+    "final_url": "https://www.korea.kr/docViewer/skin/doc.html?fn=f89c10d908cb25bacd20ea97cf6049dd&rs=/docViewer/result/2021.05/24/f89c10d908cb25bacd20ea97cf6049dd",
+    "title": "Document Viewer",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  },
+  {
+    "label": "korea_applewatermelon_2",
+    "status": 200,
+    "final_url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148839394",
+    "title": "‘이게 망고야, 수박이야?’…이색 과일 ‘인기’ - 전체 | 카드/한컷 | 멀티미디어 | 대한민국 정책브리핑",
+    "kogl_type1": false,
+    "kogl_other": [
+      "제4유형"
+    ],
+    "img_count": 52,
+    "imgs": [
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/c3ea893975800a7e43a9a597ade91712.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/75dcf17abd6658c4b798322fa87ea364.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/c1c0a1050955902c3975b8d5e63efc6f.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/014a1ac39babc35b8a2d12d1291d9309.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/e79a9a73887feb5064dbac347e41bd48.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/d2414f72a21c3fae1c0064300427dc05.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/c3ea893975800a7e43a9a597ade91712.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      },
+      {
+        "src": "https://www.korea.kr/newsWeb/resources/attaches/2017.07/11/75dcf17abd6658c4b798322fa87ea364.jpg",
+        "alt": "여름철 이색 과일 알아보기"
+      }
+    ]
+  },
+  {
+    "label": "korea_applewatermelon_3",
+    "status": 200,
+    "final_url": "https://www.korea.kr/common/download.do?fileId=198279527&tblKey=GMN",
+    "title": "",
+    "kogl_type1": false,
+    "kogl_other": [],
+    "img_count": 0,
+    "imgs": []
+  }
+]

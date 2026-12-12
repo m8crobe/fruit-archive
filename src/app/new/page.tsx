@@ -14,8 +14,20 @@ export default async function NewFruitsPage() {
       String(b.korea_first_release_date).localeCompare(String(a.korea_first_release_date)),
     );
 
-  const domesticBred = varieties.filter((v) => v.developer_country === "대한민국");
-  const importedOrClub = varieties.filter((v) => v.developer_country !== "대한민국");
+  const sortPhotoFirst = (list: typeof varieties) =>
+    [...list].sort((a, b) => {
+      if (Boolean(a.hero_image_path) !== Boolean(b.hero_image_path)) {
+        return a.hero_image_path ? -1 : 1;
+      }
+      return a.id - b.id;
+    });
+
+  const domesticBred = sortPhotoFirst(
+    varieties.filter((v) => v.developer_country === "대한민국"),
+  );
+  const importedOrClub = sortPhotoFirst(
+    varieties.filter((v) => v.developer_country !== "대한민국"),
+  );
 
   return (
     <main className="page-shell">

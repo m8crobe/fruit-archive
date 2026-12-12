@@ -743,7 +743,8 @@ export async function getVarietyDetail(slug: string): Promise<{
       .from("product_variety_matches")
       .select("product_id")
       .eq("variety_id", variety.id)
-      .eq("is_active", true),
+      .eq("is_active", true)
+      .eq("validation_state", "auto_ready"),
     client.from("news_variety_relations").select("article_id").eq("variety_id", variety.id),
     client.from("retailers").select("id, retailer_code, name_ko, retailer_group"),
     client

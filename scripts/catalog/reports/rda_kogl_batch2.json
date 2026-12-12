@@ -1,0 +1,351 @@
+[
+  {
+    "label": "rda_rubys",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&currPage=1&dataNo=100000737660&mode=view",
+    "title": "1인 가구 시대에 딱! 작은 사과 ‘루비에스’ &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [
+      {
+        "src": "https://www.rda.go.kr/upload/board/farmprmninfo/editor/94ed6d8b-34ff-4037-a584-350b37ce54f1.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      }
+    ],
+    "attach_sample": [
+      "http://www.rda.go.kr/upload/board/farmprmninfo/thumbnail13372295433801567461.jpg",
+      "https://www.rda.go.kr/upload/board/farmprmninfo/editor/94ed6d8b-34ff-4037-a584-350b37ce54f1.jpg"
+    ]
+  },
+  {
+    "label": "rda_gamhong",
+    "final_url": "https://www.rda.go.kr/board/board.do?dataNo=100000061040&mode=view&prgId=day_farmprmninfoEntry",
+    "title": "맛있지만 재배 어려운 ‘감홍’사과 성공재배법 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [
+      {
+        "src": "https://www.rda.go.kr/js/wisywig/upload/daily/images//rda2-0925-1.jpg",
+        "alt": ""
+      }
+    ],
+    "attach_sample": [
+      "http://www.rda.go.kr/upload/board/farmprmninfo/20090925111005750329_3.jpg",
+      "https://www.rda.go.kr/js/wisywig/upload/daily/images//rda2-0925-1.jpg"
+    ]
+  },
+  {
+    "label": "rda_strawberries",
+    "final_url": "https://rda.go.kr/board/board.do?mode=view&prgId=day_farmprmninfoEntry&dataNo=100000785453",
+    "title": "생김새는 비슷해도 매력 제각각 국산 딸기 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "korea_winterprince",
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156540860",
+    "title": "수확기 빠른 국산 만감류, 감귤 농가 효자 노릇 톡톡 - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": [
+      "../images/v5/common/eg_taegeukgi.png",
+      "/images/v5/common/open_type_01.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/09/7b8a8b94384889b330fd2b630a7c6706.jpg"
+    ]
+  },
+  {
+    "label": "korea_mihong_1",
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156139264",
+    "title": "농촌진흥청, 복숭아 유미, 미홍 품종 현장평가회 열어 - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [
+      {
+        "src": "http://www.korea.kr/goNewsRes/attaches/2016.06/30/af4ed0be52cf84c8fc3c6e4f402ab395.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      },
+      {
+        "src": "http://www.korea.kr/goNewsRes/attaches/2016.06/30/4745dbc0655542e6afb21106357739ce.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      }
+    ],
+    "attach_sample": [
+      "../images/v5/common/eg_taegeukgi.png",
+      "http://www.korea.kr/goNewsRes/attaches/2016.06/30/af4ed0be52cf84c8fc3c6e4f402ab395.jpg",
+      "http://www.korea.kr/goNewsRes/attaches/2016.06/30/4745dbc0655542e6afb21106357739ce.jpg",
+      "/images/v5/common/open_type_01.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg"
+    ]
+  },
+  {
+    "label": "rda_arisu_1",
+    "final_url": "https://www.rda.go.kr/board/board.do?mode=view&prgId=day_farmprmninfoEntry&dataNo=100000758150",
+    "title": "이른 추석에도 맛 좋은 사과 ‘아리수’ 본격 유통 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": [
+      "http://www.rda.go.kr/upload/board/farmprmninfo/thumbnail60147553137660523721.jpg",
+      "https://www.rda.go.kr/crosseditor/binary/images/000021/20190905090841621_EEZEJ37H.jpg"
+    ]
+  },
+  {
+    "label": "korea_arisu_2",
+    "final_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156071809",
+    "title": "기온 높아도 색깔 잘 드는 국산 사과 '아리수' - 보도자료 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [
+      {
+        "src": "http://www.korea.kr/goNewsRes/attaches/2015.08/27/446d0bff40b097e0afff7fb063f26bf3.jpg",
+        "alt": "이미지 대체 내용을 작성합니다."
+      }
+    ],
+    "attach_sample": [
+      "../images/v5/common/eg_taegeukgi.png",
+      "http://www.korea.kr/goNewsRes/attaches/2015.08/27/446d0bff40b097e0afff7fb063f26bf3.jpg",
+      "/images/v5/common/open_type_01.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg"
+    ]
+  },
+  {
+    "label": "rda_arisu_3",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&currPage=391&dataNo=100000766847&mode=updateCnt&searchSDate=&searchEDate=&searchOrgDeptKey=&searchOrgDeptVal=&searchKey=subject&searchVal=",
+    "title": "갈변(갈색화) 적은 ‘아리수’ 사과, 추석 앞두고 선봬 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_pear_greensis",
+    "final_url": "https://www.rda.go.kr/webzine/2020/09/sub1-2.html",
+    "title": "그린매거진",
+    "kogl1": false,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": [
+      "url(images/sub1-2_visual.jpg",
+      "images/sub1-2_img01.jpg",
+      "images/sub1-2_img02.jpg",
+      "images/sub1-2_img03.jpg",
+      "images/sub1-2_img04.jpg",
+      "images/sub1-2_img05.jpg",
+      "images/sub1-2_img06.jpg",
+      "images/sub1-2_img07.jpg"
+    ]
+  },
+  {
+    "label": "korea_pear_shinhwa",
+    "final_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148766873",
+    "title": "우수한 국산배 ‘신화’ 로 동양배 시장 이끈다 - 부처 브리핑 | 브리핑룸 | 대한민국 정책브리핑",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": [
+      "../images/v5/common/eg_taegeukgi.png",
+      "thumbing.jpg",
+      "/images/v5/common/open_type_01.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2025.10/15/9524e8b35c606cd2ab6237fc36e6f668.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2024.08/21/0f4e82f3dba8b68807e7d8856a6063ad.png",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.11/30/a766e4eebdf0958695ea36bb6bd09848.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/10/71ad862f3c543d62416cfeffe2453291.jpg",
+      "https://www.korea.kr/newsWeb/resources/attaches/2026.12/11/c89fe63634f3ae9764bb62d984cc7b74.jpg"
+    ]
+  },
+  {
+    "label": "rda_pear_shinhwa_2",
+    "final_url": "https://rda.go.kr/webzine/2025/10/sub_45.html",
+    "title": "그린매거진",
+    "kogl1": false,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": [
+      "contents/thumbnail.jpg",
+      "contents/sub_45_top.jpg",
+      "contents/sub_45_image_1.jpg",
+      "contents/sub_45_image_2.jpg",
+      "contents/sub_45_image_3.jpg",
+      "contents/sub_45_image_4.jpg"
+    ]
+  },
+  {
+    "label": "rda_pear_shinhwa_3",
+    "final_url": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=2019",
+    "title": "이달의 이슈 농업기술",
+    "kogl1": false,
+    "kogl_other": [
+      "제2유형",
+      "제2유형"
+    ],
+    "body_imgs": [],
+    "attach_sample": [
+      "url(/inc/img/play.png",
+      "url(/inc/img/chk.png",
+      "url(/inc/img/reset.png",
+      "url(/inc/img/small_star.png",
+      "url(/inc/img/small_star.png",
+      "url(/inc/img/like.png",
+      "http://www.nongsaro.go.kr/ps/img/curation/20250307/images/image07.jpg",
+      "http://www.nongsaro.go.kr/ps/img/curation/20250307/images/image08.jpg"
+    ]
+  },
+  {
+    "label": "rda_grape_1",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=553&dataNo=100000785791&mode=updateCnt&searchSDate=&searchEDate=&searchKey=&searchVal=",
+    "title": "경북도 육성 적색 포도 ‘레드클라렛’ 통상 실시 계약 &lt; 농촌지방소식&lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": false,
+    "kogl_other": [
+      "제 4유형",
+      "img_opentype04",
+      "제4유형",
+      "제 4유형",
+      "제4유형"
+    ],
+    "body_imgs": [],
+    "attach_sample": [
+      "통상실시계약.JPG"
+    ]
+  },
+  {
+    "label": "rda_cheongsu",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&currPage=417&dataNo=100000778440&mode=updateCnt&searchSDate=&searchEDate=&searchOrgDeptKey=org&searchOrgDeptVal=&searchKey=&searchVal=chValue=",
+    "title": "쌀 맥주 등 우리 술 22종과 양조용 품종 한자리에 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_haegeum_1",
+    "final_url": "https://rda.go.kr/board/board.do?mode=view&prgId=day_farmlcltinfoEntry&dataNo=100000645304",
+    "title": "[전남] 골드키위 “해금” 대한민국우수품종상 대통령상에 선정되는 쾌거 &lt; 농촌지방소식&lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": false,
+    "kogl_other": [
+      "제 4유형",
+      "img_opentype04",
+      "제4유형",
+      "제 4유형",
+      "제4유형"
+    ],
+    "body_imgs": [
+      {
+        "src": "https://www.rda.go.kr/upload/board/farmlcltinfo/editor/59ebfcf5-d6f6-442d-bc8e-3d513857d704.jpg",
+        "alt": "[전남] 골드키위 “해금” 대한민국우수품종상 대통령상에 선정되는 쾌거 ."
+      }
+    ],
+    "attach_sample": [
+      "http://www.rda.go.kr/upload/board/farmlcltinfo/thumbnail4459461114058004847jeonn-1125-120.jpg",
+      "https://www.rda.go.kr/upload/board/farmlcltinfo/editor/59ebfcf5-d6f6-442d-bc8e-3d513857d704.jpg"
+    ]
+  },
+  {
+    "label": "rda_haegeum_2",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=860&dataNo=100000770083&mode=updateCnt&searchSDate=&searchEDate=&searchKey=&searchVal=",
+    "title": "전남농업기술원 자체 개발, 키위품종 유럽서 로열티 받는다 &lt; 농촌지방소식&lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": false,
+    "kogl_other": [
+      "제 4유형",
+      "img_opentype04",
+      "제4유형",
+      "제 4유형",
+      "제4유형"
+    ],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_hongju_1",
+    "final_url": "https://www.rda.go.kr/board/board.do?mode=view&prgId=day_farmprmninfoEntry&dataNo=100000805702",
+    "title": "개성 만점 포도 품종 “농가 경쟁력 높이고 소비자 선택 넓힌다” &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_hongju_2",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&currPage=144&dataNo=100000798381&mode=updateCnt&searchSDate=&searchEDate=&searchOrgDeptKey=&searchOrgDeptVal=&searchKey=&searchVal=",
+    "title": "“추석 과일, 앞으로 해마다 맛있어집니다” &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_redclaret_1",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=87&dataNo=100000801106&mode=updateCnt&searchSDate=&searchEDate=&searchKey=&searchVal=",
+    "title": "신품종 포도 ‘레드클라렛’ 재배 매뉴얼 발간! &lt; 농촌지방소식&lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": false,
+    "kogl_other": [
+      "제 4유형",
+      "img_opentype04",
+      "제4유형",
+      "제 4유형",
+      "제4유형"
+    ],
+    "body_imgs": [],
+    "attach_sample": [
+      "http://www.rda.go.kr/upload/board/farmlcltinfo/thumbnail8457939249916894357포도_레드클라렛_재배기술_책자1.JPG"
+    ]
+  },
+  {
+    "label": "rda_strawberry_1",
+    "final_url": "https://www.rda.go.kr/webzine/2020/02/sub1-2.html",
+    "title": "그린매거진",
+    "kogl1": false,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": [
+      "url(images/sub1-2_visual.jpg",
+      "images/sub1-2_img01.jpg",
+      "images/sub1-2_img02.jpg",
+      "images/sub1-2_img03.jpg",
+      "images/sub1-2_img04.jpg",
+      "images/sub1-2_img05.jpg",
+      "images/sub1-2_img06.jpg",
+      "images/sub1-2_img07.jpg"
+    ]
+  },
+  {
+    "label": "rda_citrus_1",
+    "final_url": "https://www.rda.go.kr/fileDownLoadDw.do?boardId=farmprmninfo&dataNo=100000783300&sortNo=2",
+    "title": "농촌진흥청 : 오류페이지",
+    "kogl1": false,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_citrus_2",
+    "final_url": "https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&currPage=253&dataNo=100000791982&mode=updateCnt&searchSDate=&searchEDate=&searchOrgDeptKey=&searchOrgDeptVal=&searchKey=&searchVal=",
+    "title": "‘다양한 우리 감귤’ 농가 소득, 소비자 입맛 잡는다 &lt; 보도자료 &lt; 새소식 &lt; 정책홍보 &lt; 농촌진흥청",
+    "kogl1": true,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  },
+  {
+    "label": "rda_citrus_3",
+    "final_url": "https://www.rda.go.kr/fileViewDw.do?boardId=farmprmninfo&dataNo=100000791982&sortNo=1",
+    "title": "viewFile",
+    "kogl1": false,
+    "kogl_other": [],
+    "body_imgs": [],
+    "attach_sample": []
+  }
+]

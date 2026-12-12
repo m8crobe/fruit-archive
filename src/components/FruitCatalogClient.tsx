@@ -125,11 +125,11 @@ export function FruitCatalogClient({
               ? (b.latest_search_volume.total_monthly_volume ?? -1)
               : -1;
           if (bv !== av) return bv - av;
-          if ((a.active_offer_count > 0) !== (b.active_offer_count > 0)) {
-            return a.active_offer_count > 0 ? -1 : 1;
-          }
           if (Boolean(a.hero_image_path) !== Boolean(b.hero_image_path)) {
             return a.hero_image_path ? -1 : 1;
+          }
+          if ((a.active_offer_count > 0) !== (b.active_offer_count > 0)) {
+            return a.active_offer_count > 0 ? -1 : 1;
           }
           if (a.is_in_korea_season_now !== b.is_in_korea_season_now) {
             return a.is_in_korea_season_now ? -1 : 1;
@@ -167,6 +167,9 @@ export function FruitCatalogClient({
         case "season": {
           if (a.is_in_korea_season_now !== b.is_in_korea_season_now) {
             return a.is_in_korea_season_now ? -1 : 1;
+          }
+          if (Boolean(a.hero_image_path) !== Boolean(b.hero_image_path)) {
+            return a.hero_image_path ? -1 : 1;
           }
           return a.name_ko.localeCompare(b.name_ko, "ko-KR");
         }

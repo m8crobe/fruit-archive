@@ -15,8 +15,64 @@ export default async function HomePage() {
     currentMonthKst,
   } = await getCatalogData();
 
-  const inSeasonVarieties = varieties.filter((v) => v.is_in_korea_season_now);
-  const pricedVarieties = varieties.filter((v) => v.active_offer_count > 0);
+  // 실물 사진이 검증된 품종을 메인 카드 상단에 우선 배치 (AI 이미지 미사용)
+  const sortPhotoFirst = <T extends (typeof varieties)[number]>(list: T[]) =>
+    [...list].sort((a, b) => {
+      if (Boolean(a.hero_image_path) !== Boolean(b.hero_image_path)) {
+        return a.hero_image_path ? -1 : 1;
+      }
+      if ((a.active_offer_count > 0) !== (b.active_offer_count > 0)) {
+        return a.active_offer_count > 0 ? -1 : 1;
+      }
+      return a.id - b.id;
+    });
+
+  // 다양한 과일 종류가 고르게 노출되도록 중복 카테고리 완화 선별
+  const pickDiversePhotoCards = (
+    pool: typeof varieties,
+    count: number,
+    excludeSlugs: Set<string>,
+  ) => {
+    const ordered = sortPhotoFirst(pool).filter((v) => !excludeSlugs.has(v.slug));
+    const chosen: typeof varieties = [];
+    const seenCat = new Set<number>();
+    for (const v of ordered) {
+      if (chosen.length >= count) break;
+      if (!seenCat.has(v.category_id)) {
+        chosen.push(v);
+        seenCat.add(v.category_id);
+      }
+    }
+    if (chosen.length < count) {
+      const chosenIds = new Set(chosen.map((c) => c.id));
+      for (const v of ordered) {
+        if (chosen.length >= count) break;
+        if (!chosenIds.has(v.id)) {
+          chosen.push(v);
+          chosenIds.add(v.id);
+        }
+      }
+    }
+    return chosen;
+  };
+
+  const heroSpotlight = varieties.find((v) => v.slug === "rubyred-kiwi") ?? varieties[0] ?? null;
+  const shownSlugs = new Set<string>(heroSpotlight ? [heroSpotlight.slug] : []);
+
+  const pricedVarieties = pickDiversePhotoCards(
+    varieties.filter((v) => v.active_offer_count > 0),
+    4,
+    shownSlugs,
+  );
+  for (const v of pricedVarieties) shownSlugs.add(v.slug);
+
+  const inSeasonVarieties = pickDiversePhotoCards(
+    varieties.filter((v) => v.is_in_korea_season_now),
+    4,
+    shownSlugs,
+  );
+  for (const v of inSeasonVarieties) shownSlugs.add(v.slug);
+
   const popularTop10 = varieties
     .filter(
       (v) =>
@@ -52,14 +108,20 @@ export default async function HomePage() {
     .sort((a, b) =>
       String(b.korea_first_release_date).localeCompare(String(a.korea_first_release_date)),
     );
-  const rareHighlights = varieties
-    .filter((v) =>
-      ["rubyred-kiwi", "mannyeonseol-strawberry", "sinbi-peach", "gamhwang-kiwi"].includes(
-        v.slug,
-      ),
-    )
+
+  const preferredRareSlugs = [
+    "yellow-dream-nectarine",
+    "redhyang-kanpei",
+    "hongju-seedless-grape",
+    "greensis-pear",
+    "musang-king-durian",
+    "rubyred-kiwi",
+  ];
+  const rareHighlights = sortPhotoFirst(
+    varieties.filter((v) => preferredRareSlugs.includes(v.slug)),
+  )
+    .sort((a, b) => preferredRareSlugs.indexOf(a.slug) - preferredRareSlugs.indexOf(b.slug))
     .slice(0, 4);
-  const heroSpotlight = varieties.find((v) => v.slug === "rubyred-kiwi") ?? varieties[0] ?? null;
 
   return (
     <main className="page-shell">
