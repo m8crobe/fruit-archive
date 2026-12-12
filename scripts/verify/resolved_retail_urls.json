@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "envy-apple",
+    "retailer": "ssg",
+    "ok": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "slug": "geumsil-strawberry",
+    "retailer": "kurly",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.kurly.com/goods/5048935",
+    "og_title": "금실 딸기 500g (등급:특/한단) - 마켓컬리",
+    "title": "금실 딸기 500g (등급:특/한단) - 마켓컬리",
+    "meta_price": null
+  },
+  {
+    "slug": "kingsberry-strawberry",
+    "retailer": "ssg",
+    "ok": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "slug": "geumsil-strawberry",
+    "retailer": "ssg",
+    "ok": false,
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

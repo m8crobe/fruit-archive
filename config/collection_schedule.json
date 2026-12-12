@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "timezone": "Asia/Seoul",
+  "automations": {
+    "fruit_price_tracker": {
+      "display_name": "Fruit Price Tracker",
+      "interval_days": 3,
+      "default_model": "Flash",
+      "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 */3 * *",
+      "fallback_daily_check_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * *",
+      "guide_file": "agents/FRUIT_PRICE_TRACKER.md",
+      "budget_per_run": {
+        "max_retail_price_checks": 25,
+        "max_new_product_queries": 8,
+        "max_products_per_variety_per_channel": {
+          "department_store": 2,
+          "hypermarket": 3,
+          "warehouse_club": 2,
+          "online_specialty": 2,
+          "online_marketplace": 3,
+          "farm_direct": 2,
+          "producer_official": 2
+        }
+      },
+      "tasks": [
+        { "task": "retail_prices", "interval_days": 3 },
+        { "task": "availability_status", "interval_days": 3 },
+        { "task": "public_retail_avg", "interval_days": 3 }
+      ]
+    },
+    "fruit_discovery": {
+      "display_name": "Fruit Discovery",
+      "interval_days": 7,
+      "default_model": "Flash",
+      "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * 1",
+      "guide_file": "agents/FRUIT_DISCOVERY.md",
+      "budget_per_run": {
+        "max_discovery_queries": 10,
+        "max_news_queries": 12,
+        "max_enrichment_varieties": 8
+      },
+      "tasks": [
+        { "task": "new_variety_discovery", "interval_days": 7 },
+        { "task": "news_and_launch", "interval_days": 7 },
+        { "task": "variety_enrichment", "interval_days": 7 },
+        { "task": "search_popularity_trend", "interval_days": 7 },
+        { "task": "official_cultivar_registry", "interval_days": 30 },
+        { "task": "uncertain_data_reverification", "interval_days": null, "mode": "on_demand" }
+      ]
+    }
+  },
+  "public_api_refresh_hints": {
+    "ksvs_pvp": { "provider_update_cycle": "월간/수시", "recommended_interval_days": 30 },
+    "rda_nongsaro": { "provider_update_cycle": "수시", "recommended_interval_days": 30 },
+    "kamis_at_daily_price": { "provider_update_cycle": "영업일 일간", "recommended_interval_days": 3 },
+    "at_standard_codes": { "provider_update_cycle": "수시", "recommended_interval_days": 30 },
+    "mfds_import_food": { "provider_update_cycle": "일간/주간", "recommended_interval_days": 7 },
+    "naver_searchad_volume": { "provider_update_cycle": "월간 롤링 스냅샷", "recommended_interval_days": 7 },
+    "naver_datalab_trend": { "provider_update_cycle": "일간/주간/월간", "recommended_interval_days": 7 }
+  }
+}

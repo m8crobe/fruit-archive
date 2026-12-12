@@ -1,0 +1,132 @@
+{
+  "checked_at_utc": "2026-12-12T02:59:21.778865+00:00",
+  "ready_count": 0,
+  "missing_count": 7,
+  "apis": [
+    {
+      "code": "ksvs_pvp",
+      "name": "국립종자원 품종보호권·국가품종목록 Open API",
+      "env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "portal_url": "https://www.data.go.kr",
+      "apply_method": "공공데이터포털 회원가입 → '국립종자원 품종' 검색 → 활용신청(자동승인) → 일반 인증키 발급",
+      "free_quota": "개발계정 일 1,000건~10,000건 (운영신청 시 증량 가능)",
+      "interval_days": 30,
+      "purpose": "공식 품종명, 출원·등록번호, 육종기관, UPOV 코드 대량 확보",
+      "configured": false,
+      "missing_env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "status": "missing_api_key"
+    },
+    {
+      "code": "rda_nongsaro",
+      "name": "농촌진흥청 농사로 과수 품종 Open API",
+      "env_vars": [
+        "NONGSARO_API_KEY"
+      ],
+      "portal_url": "https://www.nongsaro.go.kr",
+      "apply_method": "농사로 Open API 페이지 회원가입 → 인증키 신청 → 과수 품종 상세 조회 서비스 선택",
+      "free_quota": "무료 (비상업·연구·공공 활용, 일 호출량 안내 준수)",
+      "interval_days": 30,
+      "purpose": "국내 육성 품종의 당도·교배·수확기·재배 특성 보완",
+      "configured": false,
+      "missing_env_vars": [
+        "NONGSARO_API_KEY"
+      ],
+      "status": "missing_api_key"
+    },
+    {
+      "code": "at_kamis_daily_price",
+      "name": "한국농수산식품유통공사(aT/KAMIS) 일별 도·소매 가격정보 조회",
+      "env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "portal_url": "https://www.data.go.kr",
+      "apply_method": "공공데이터포털 → '한국농수산식품유통공사 전국 주요 농산물 일별 도소매 가격' 활용신청",
+      "free_quota": "개발계정 일 1,000건~10,000건 (무료)",
+      "interval_days": 3,
+      "purpose": "공공기관 조사 평균 소매가격 및 과거 시계열 확보 (개별 판매처 가격과 분리 저장)",
+      "configured": false,
+      "missing_env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "status": "missing_api_key"
+    },
+    {
+      "code": "at_standard_code",
+      "name": "한국농수산식품유통공사 농축수산물 표준코드",
+      "env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "portal_url": "https://www.data.go.kr",
+      "apply_method": "공공데이터포털 → '농축수산물 표준코드' 활용신청 (동일 DATA_GO_KR_API_KEY 재사용 가능)",
+      "free_quota": "무료",
+      "interval_days": 30,
+      "purpose": "도매·소매 시세의 품목/품종 표준코드 매핑",
+      "configured": false,
+      "missing_env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "status": "missing_api_key"
+    },
+    {
+      "code": "mfds_import_food",
+      "name": "식품의약품안전처 수입식품정보마루 제품 DB Open API",
+      "env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "portal_url": "https://www.data.go.kr",
+      "apply_method": "공공데이터포털 → '식품의약품안전처 수입식품' 검색 → 활용신청",
+      "free_quota": "무료",
+      "interval_days": 7,
+      "purpose": "신규 수입 과일 및 원산지 동향 보조 확인 (판매 중 판정 단독 근거 금지)",
+      "configured": false,
+      "missing_env_vars": [
+        "DATA_GO_KR_API_KEY"
+      ],
+      "status": "missing_api_key"
+    },
+    {
+      "code": "naver_searchad_volume",
+      "name": "네이버 검색광고 API (월간 PC·모바일 검색수)",
+      "env_vars": [
+        "NAVER_SEARCHAD_API_KEY",
+        "NAVER_SEARCHAD_SECRET_KEY",
+        "NAVER_SEARCHAD_CUSTOMER_ID"
+      ],
+      "portal_url": "https://searchad.naver.com",
+      "apply_method": "네이버 검색광고 가입(광고 집행·결제 불필요) → 도구 → API 사용 관리 → 라이선스/비밀키/CUSTOMER_ID 발급",
+      "free_quota": "무료 (초당 호출 제한 준수, 1회 5키워드 조회)",
+      "interval_days": 7,
+      "purpose": "과일 품종별 실제 월간 PC·모바일 검색수 수집 및 인기순 산정 (<10 미만 추정 금지)",
+      "configured": false,
+      "missing_env_vars": [
+        "NAVER_SEARCHAD_API_KEY",
+        "NAVER_SEARCHAD_SECRET_KEY",
+        "NAVER_SEARCHAD_CUSTOMER_ID"
+      ],
+      "status": "missing_api_key"
+    },
+    {
+      "code": "naver_datalab_trend",
+      "name": "네이버 데이터랩 검색어 트렌드 API",
+      "env_vars": [
+        "NAVER_CLIENT_ID",
+        "NAVER_CLIENT_SECRET"
+      ],
+      "portal_url": "https://developers.naver.com",
+      "apply_method": "네이버 개발자센터 애플리케이션 등록 → 사용 API에 '데이터랩(검색어트렌드)' 선택 → Client ID/Secret 발급",
+      "free_quota": "일 1,000회 무료",
+      "interval_days": 7,
+      "purpose": "최근 12개월 월간 상대 검색 관심도 및 앵커 정규화 트렌드 (생성형 AI 입력·제3자 재배포 금지)",
+      "configured": false,
+      "missing_env_vars": [
+        "NAVER_CLIENT_ID",
+        "NAVER_CLIENT_SECRET"
+      ],
+      "status": "missing_api_key"
+    }
+  ]
+}

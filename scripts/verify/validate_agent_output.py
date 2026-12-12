@@ -4,11 +4,12 @@ Fruit Archive — Antigravity 에이전트 정형 출력(run_output.json) 검증
 역할 (AI와 일반 코드의 역할 분리 실증):
 1. agents/OUTPUT_SCHEMA.json 기준 필수 키·타입·허용 Enum·URL 형식 검증
 2. 가공품 2차 차단(생과 이외 상품 격리)
-3. 가격 무결성(할인가 <= 정상가, 이상치 범위) 및 상태 일관성 검증
-4. 중량이 확인된 경우에만 100g당 가격 환산 (중량 None 시 절대 임의 계산 금지)
-5. 멱등성 키 생성 및 중복 레코드 제거
-6. 신규 품종 후보(discovery_candidates)의 자동 공개(auto_ready) 차단 확인
-7. 권한 제한 AWS 쓰기 API로 전송할 정규화 payload(dry-run) 산출
+3. 가격 무결성(할인가 <= 정상가, 이상치 범위, 품절·판매종료 0원 저장 금지) 검증
+4. 중량·개수가 확인된 경우에만 100g당·1kg당·개당 가격 계산 (미확인 시 절대 추정 금지)
+5. 배송비가 확인된 경우에만 배송비 포함 총구매가 계산 (배송비 미확인 시 None 유지)
+6. 멱등성 키 생성 및 중복 레코드 제거
+7. 신규 품종 후보(discovery_candidates)의 자동 공개(auto_ready) 차단 확인
+8. 검색량 스냅샷의 '< 10' 미만 임의 숫자 차단 확인
 """
 
 from __future__ import annotations
@@ -45,7 +46,6 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
     schema_errors: list[str] = []
     rejected_records: list[dict[str, Any]] = []
 
-    # 1. 최상위 필수 키 및 추가 키 검사
     required_top = set(schema["required"])
     allowed_top = set(schema["properties"].keys())
     missing_top = required_top - set(data.keys())
@@ -84,7 +84,6 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
             rejected_records.append({"type": "price", "index": idx, "reason": "유효하지 않은 URL"})
             continue
 
-        # 가공품 2차 차단 필터
         if is_processed_food(obs.get("product_name", "")):
             rejected_records.append(
                 {
@@ -96,61 +95,96 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
             )
             continue
 
+        status = obs["availability_status"]
         reg_p = obs.get("regular_price_krw")
         sale_p = obs.get("sale_price_krw")
         weight_g = obs.get("weight_grams")
         qty = obs.get("quantity_count")
 
-        # 가격 무결성 검사
+        # 품절·판매종료·수집실패 상태에서는 0원 또는 비유효 가격을 강제 None 처리
+        if status in ("sold_out", "discontinued", "fetch_failed"):
+            if reg_p == 0:
+                reg_p = None
+            if sale_p == 0:
+                sale_p = None
+
+        bad_price = False
         for label, val in (("regular_price_krw", reg_p), ("sale_price_krw", sale_p)):
             if val is not None and not (isinstance(val, int) and MIN_PRICE_KRW <= val <= MAX_PRICE_KRW):
                 rejected_records.append({"type": "price", "index": idx, "reason": f"{label} 범위 이상치: {val}"})
+                bad_price = True
                 break
+        if bad_price:
+            continue
+
+        if reg_p is not None and sale_p is not None and sale_p > reg_p:
+            rejected_records.append(
+                {"type": "price", "index": idx, "reason": f"할인가({sale_p})가 정상가({reg_p})보다 높음"}
+            )
+            continue
+
+        if weight_g is not None and not (isinstance(weight_g, int) and MIN_WEIGHT_G <= weight_g <= MAX_WEIGHT_G):
+            rejected_records.append({"type": "price", "index": idx, "reason": f"중량 이상치: {weight_g}g"})
+            continue
+
+        idem_key = make_idempotency_key(obs["retailer_code"], obs["external_product_id"], target_date)
+        if idem_key in seen_price_keys:
+            deduped_price_count += 1
+            continue
+        seen_price_keys.add(idem_key)
+
+        if status in ("sold_out", "discontinued", "fetch_failed"):
+            effective_price = None
         else:
-            if reg_p is not None and sale_p is not None and sale_p > reg_p:
-                rejected_records.append(
-                    {"type": "price", "index": idx, "reason": f"할인가({sale_p})가 정상가({reg_p})보다 높음"}
-                )
-                continue
+            effective_price = reg_p if obs.get("is_member_only_price") else (sale_p if sale_p is not None else reg_p)
 
-            if weight_g is not None and not (isinstance(weight_g, int) and MIN_WEIGHT_G <= weight_g <= MAX_WEIGHT_G):
-                rejected_records.append({"type": "price", "index": idx, "reason": f"중량 이상치: {weight_g}g"})
-                continue
+        price_per_100g = (
+            round(effective_price * 100 / weight_g)
+            if (effective_price is not None and weight_g is not None)
+            else None
+        )
+        price_per_1kg = (
+            round(effective_price * 1000 / weight_g)
+            if (effective_price is not None and weight_g is not None)
+            else None
+        )
+        price_per_unit = (
+            round(effective_price / qty)
+            if (effective_price is not None and qty is not None)
+            else None
+        )
 
-            # 동일 일자·동일 판매처·동일 상품 ID 중복 제거 (멱등성 보장)
-            idem_key = make_idempotency_key(
-                obs["retailer_code"], obs["external_product_id"], target_date
-            )
-            if idem_key in seen_price_keys:
-                deduped_price_count += 1
-                continue
-            seen_price_keys.add(idem_key)
+        # 배송비 포함 총구매가: 배송비 정보가 실제 확인된 경우에만 계산 (임의 추정 금지)
+        base_ship = obs.get("base_shipping_fee_krw")
+        free_thresh = obs.get("free_shipping_threshold_krw")
+        ship_included = obs.get("shipping_fee_included")
+        min_qty = obs.get("min_order_quantity") or 1
+        shipping_known = False
+        total_with_ship = None
+        if effective_price is not None:
+            if ship_included is True:
+                shipping_known = True
+                total_with_ship = effective_price * min_qty
+            elif isinstance(base_ship, int) and base_ship >= 0:
+                shipping_known = True
+                sub_total = effective_price * min_qty
+                applied_ship = 0 if (isinstance(free_thresh, int) and sub_total >= free_thresh) else base_ship
+                total_with_ship = sub_total + applied_ship
 
-            # 환산가 계산: 중량이 확인된 경우에만 100g당 가격 계산 (임의 추정 금지)
-            effective_price = sale_p if sale_p is not None else reg_p
-            if obs.get("is_member_only_price"):
-                effective_price = reg_p
-
-            price_per_100g = (
-                round(effective_price * 100 / weight_g)
-                if (effective_price is not None and weight_g is not None)
-                else None
-            )
-            price_per_unit = (
-                round(effective_price / qty)
-                if (effective_price is not None and qty is not None)
-                else None
-            )
-
-            normalized_prices.append(
-                {
-                    **obs,
-                    "idempotency_key": idem_key,
-                    "effective_public_price_krw": effective_price,
-                    "price_per_100g_krw": price_per_100g,
-                    "price_per_unit_krw": price_per_unit,
-                }
-            )
+        normalized_prices.append(
+            {
+                **obs,
+                "regular_price_krw": reg_p,
+                "sale_price_krw": sale_p,
+                "idempotency_key": idem_key,
+                "effective_public_price_krw": effective_price,
+                "price_per_100g_krw": price_per_100g,
+                "price_per_1kg_krw": price_per_1kg,
+                "price_per_unit_krw": price_per_unit,
+                "shipping_known": shipping_known,
+                "total_price_with_shipping_krw": total_with_ship,
+            }
+        )
 
     # 3. 뉴스 항목 검증 및 URL 중복 제거
     normalized_news: list[dict[str, Any]] = []
@@ -189,6 +223,21 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
             }
         )
 
+    # 5. 검색량 스냅샷 및 트렌드 검증 (<10 임의 수치 방지)
+    normalized_volumes: list[dict[str, Any]] = []
+    for sv in data.get("search_volume_snapshots", []):
+        is_below = bool(sv.get("is_below_threshold"))
+        normalized_volumes.append(
+            {
+                **sv,
+                "pc_monthly_volume": None if is_below else sv.get("pc_monthly_volume"),
+                "mobile_monthly_volume": None if is_below else sv.get("mobile_monthly_volume"),
+                "is_below_threshold": is_below,
+            }
+        )
+
+    normalized_trends = list(data.get("search_trend_series", []))
+
     return {
         "schema_valid": len(schema_errors) == 0,
         "schema_errors": schema_errors,
@@ -198,6 +247,8 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
             "deduped_price_count": deduped_price_count,
             "accepted_news_count": len(normalized_news),
             "accepted_candidate_count": len(normalized_candidates),
+            "accepted_search_volume_count": len(normalized_volumes),
+            "accepted_search_trend_count": len(normalized_trends),
             "rejected_count": len(rejected_records),
             "error_log_count": len(data.get("errors", [])),
         },
@@ -209,6 +260,8 @@ def validate_and_normalize(data: dict[str, Any], schema: dict[str, Any]) -> dict
             "price_observations": normalized_prices,
             "news_items": normalized_news,
             "discovery_candidates": normalized_candidates,
+            "search_volume_snapshots": normalized_volumes,
+            "search_trend_series": normalized_trends,
             "errors": data.get("errors", []),
         },
     }
@@ -229,13 +282,6 @@ def main() -> int:
     print(f"스키마 유효성: {result['schema_valid']}")
     print("검증 통계:", json.dumps(result["stats"], ensure_ascii=False))
     print("차단/격리 레코드:", json.dumps(result["rejected_records"], ensure_ascii=False))
-    for p in result["normalized_payload_preview"]["price_observations"]:
-        print(
-            f"  [적재대상] {p['retailer_code']}:{p['external_product_id']} | "
-            f"status={p['availability_status']} | price={p['effective_public_price_krw']} | "
-            f"weight={p['weight_grams']}g | /100g={p['price_per_100g_krw']} | /unit={p['price_per_unit_krw']} | "
-            f"key={p['idempotency_key']}"
-        )
     return 0 if result["schema_valid"] else 1
 
 

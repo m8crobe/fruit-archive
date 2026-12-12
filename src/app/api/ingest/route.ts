@@ -3,10 +3,15 @@ import {
   createServerAdminClient,
   verifyIngestBearerToken,
 } from "@/lib/amplify-backend";
+import {
+  computeUnitPrices,
+  normalizePackageSpec,
+  selectRepresentativeSpec,
+  type ProductSpecCandidate,
+} from "@/lib/packaging";
 
 export const dynamic = "force-dynamic";
 
-// 가공품 2차 차단 필터 (지명 '산청', 품종 '레드향' 등 오탐 방지 패턴 포함)
 const PROCESSED_KEYWORDS = [
   "주스",
   "쥬스",
@@ -55,7 +60,15 @@ const ALLOWED_RETAILERS = new Set([
   "tohome",
   "costco",
   "kurly",
+  "oasis",
+  "coupang",
+  "naver_shopping",
+  "gmarket",
+  "elevenst",
+  "envy_official",
+  "farm_direct_mall",
   "kamis_retail",
+  "at_wholesale",
   "other_official",
 ]);
 
@@ -68,6 +81,13 @@ const ALLOWED_AVAILABILITY = new Set([
 ]);
 
 const ALLOWED_CANDIDATE_STATES = new Set(["needs_review", "conflict", "rejected"]);
+
+const ALLOWED_COLLECTION_METHODS = new Set([
+  "public_api",
+  "public_dataset",
+  "ai_web_research",
+  "rule_parser",
+]);
 
 function isProcessedFood(name: string): boolean {
   let masked = name;
@@ -94,12 +114,20 @@ interface IngestPayload {
   schema_version?: string;
   run_metadata?: {
     run_key?: string;
+    job_code?: string;
     execution_mode?: string;
     started_at?: string;
     finished_at?: string;
     timezone?: string;
     target_date_kst?: string;
     agent_model?: string | null;
+    stats_override?: {
+      public_api_count?: number;
+      public_dataset_count?: number;
+      ai_search_count?: number;
+      ai_match_count?: number;
+      rule_handled_count?: number;
+    };
   };
   search_queries?: unknown[];
   sources_visited?: unknown[];
@@ -112,17 +140,33 @@ interface IngestPayload {
     origin_country?: string | null;
     origin_region?: string | null;
     brand_name?: string | null;
+    platform_name?: string | null;
+    seller_name?: string | null;
+    raw_package_unit?: string | null;
+    standard_package_unit?: string | null;
+    package_count?: number | null;
+    weight_grams?: number | null;
+    unit_weight_grams?: number | null;
+    quantity_count?: number | null;
+    size_grade?: string | null;
+    quality_tier?: string | null;
+    is_gift_set?: boolean;
     regular_price_krw?: number | null;
     sale_price_krw?: number | null;
     discount_condition?: string | null;
     is_member_only_price?: boolean;
+    has_card_or_coupon_discount?: boolean;
     shipping_fee_included?: boolean | null;
-    weight_grams?: number | null;
-    quantity_count?: number | null;
+    base_shipping_fee_krw?: number | null;
+    free_shipping_threshold_krw?: number | null;
+    extra_shipping_note?: string | null;
+    min_order_quantity?: number | null;
     availability_status: string;
     observed_at: string;
+    collection_method?: string;
     match_decision?: {
       matched_variety_slug?: string | null;
+      match_method?: "rule_exact" | "ai_agent" | "human_verified";
       validation_state?: string;
       basis?: string;
     };
@@ -157,14 +201,35 @@ interface IngestPayload {
     error_code: string;
     message: string;
   }>;
+  search_volume_snapshots?: Array<{
+    variety_slug: string;
+    collected_date_kst: string;
+    target_period_label: string;
+    keywords_used: string[];
+    pc_monthly_volume?: number | null;
+    mobile_monthly_volume?: number | null;
+    is_below_threshold?: boolean;
+    source_name?: string;
+    collection_status?: "success" | "below_threshold" | "unverified" | "failed";
+  }>;
+  search_trend_series?: Array<{
+    variety_slug: string;
+    period_date: string;
+    time_unit: "date" | "week" | "month";
+    raw_relative_index: number;
+    anchor_variety_slug?: string | null;
+    anchor_normalized_index?: number | null;
+    batch_key: string;
+    source_name?: string;
+  }>;
 }
 
 /**
  * POST /api/ingest
- * Antigravity Remote Agent (Network Secrets: Bearer Token) -> Python 검증 모듈 -> 본 쓰기 API.
- * - 인증된 호출자만 허용 (INGEST_API_TOKEN)
- * - DELETE / DDL / 임의 SQL은 원천적으로 제공하지 않으며, 허용된 테이블의 멱등성 UPSERT만 수행한다.
- * - 신규 품종 후보는 검토 대기열(discovery_candidates)에만 저장하며 공개 도감에 자동 게시하지 않는다.
+ * - Bearer 토큰 인증(INGEST_API_TOKEN) + 서버측 AWS IAM SigV4(service_role) 쓰기 전용 게이트웨이
+ * - 포장 규격 표준화, 선물세트 구분, 100g/1kg/개당 결정론적 환산, 품절 0원 저장 차단
+ * - 적재 후 영향받은 품종의 대표 판매 규격 자동 재선정 및 변경 이력 기록
+ * - collection_job_state의 마지막 실행/성공 일시 및 다음 예정일(3일/7일/30일) 자동 갱신
  */
 export async function POST(request: Request) {
   if (!verifyIngestBearerToken(request.headers.get("authorization"))) {
@@ -179,19 +244,13 @@ export async function POST(request: Request) {
   }
 
   if (body.schema_version !== "1.0.0" || !body.run_metadata?.run_key) {
-    return NextResponse.json(
-      { error: "INVALID_SCHEMA_OR_RUN_KEY" },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "INVALID_SCHEMA_OR_RUN_KEY" }, { status: 400 });
   }
 
   const meta = body.run_metadata;
   const targetDateKst = meta.target_date_kst;
   if (!targetDateKst || !/^\d{4}-\d{2}-\d{2}$/.test(targetDateKst)) {
-    return NextResponse.json(
-      { error: "INVALID_TARGET_DATE_KST" },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "INVALID_TARGET_DATE_KST" }, { status: 400 });
   }
 
   const admin = createServerAdminClient();
@@ -199,17 +258,17 @@ export async function POST(request: Request) {
   const finishedAt = meta.finished_at ?? new Date().toISOString();
   const durationSeconds = Math.max(
     0,
-    Math.round(
-      (new Date(finishedAt).getTime() - new Date(startedAt).getTime()) / 1000,
-    ),
+    Math.round((new Date(finishedAt).getTime() - new Date(startedAt).getTime()) / 1000),
   );
+  const jobCode = meta.job_code ?? "fruit_price_tracker";
 
-  // 1. 실행 이력 레코드 UPSERT (run_key 기반 멱등성)
+  // 1. 실행 이력 UPSERT (run_key 멱등성)
   const { data: runRow, error: runErr } = await admin
     .from("collection_runs")
     .upsert(
       {
         run_key: meta.run_key,
+        job_code: jobCode,
         execution_mode: meta.execution_mode ?? "manual_remote_run",
         agent_model: meta.agent_model ?? null,
         started_at: startedAt,
@@ -239,21 +298,34 @@ export async function POST(request: Request) {
   let newCandidatesCount = 0;
   let validationPassed = 0;
 
-  // 판매처 코드 및 품종 슬러그 -> ID 캐시
+  let publicApiCount = meta.stats_override?.public_api_count ?? 0;
+  let publicDatasetCount = meta.stats_override?.public_dataset_count ?? 0;
+  let aiSearchCount = meta.stats_override?.ai_search_count ?? 0;
+  let aiMatchCount = meta.stats_override?.ai_match_count ?? 0;
+  let ruleHandledCount = meta.stats_override?.rule_handled_count ?? 0;
+
+  // 판매처(그룹 포함) & 품종 슬러그 캐시
   const [{ data: retailerRows }, { data: varietyRows }] = await Promise.all([
-    admin.from("retailers").select("id, retailer_code"),
+    admin.from("retailers").select("id, retailer_code, retailer_group"),
     admin.from("fruit_varieties").select("id, slug"),
   ]);
-  const retailerMap = new Map<string, number>();
+
+  const retailerMap = new Map<string, { id: number; group: string }>();
   for (const r of retailerRows ?? []) {
-    retailerMap.set(r.retailer_code as string, r.id as number);
-  }
-  const varietyMap = new Map<string, number>();
-  for (const v of varietyRows ?? []) {
-    varietyMap.set(v.slug as string, v.id as number);
+    retailerMap.set(String(r.retailer_code), {
+      id: Number(r.id),
+      group: String(r.retailer_group ?? "hypermarket"),
+    });
   }
 
-  // 2. 가격 및 판매 상태 관측치 멱등성 적재
+  const varietyMap = new Map<string, number>();
+  for (const v of varietyRows ?? []) {
+    varietyMap.set(String(v.slug), Number(v.id));
+  }
+
+  const touchedVarietyIds = new Set<number>();
+
+  // 2. 가격·포장 규격·판매 상태 관측치 멱등성 적재
   const seenPriceKeys = new Set<string>();
   for (const obs of body.price_observations ?? []) {
     if (!ALLOWED_RETAILERS.has(obs.retailer_code)) {
@@ -270,18 +342,50 @@ export async function POST(request: Request) {
     }
     if (isProcessedFood(obs.product_name)) {
       rejected.push({ type: "price", reason: "PROCESSED_FOOD_BLOCKED", target: obs.product_name });
+      ruleHandledCount += 1;
       continue;
     }
 
-    const regP = obs.regular_price_krw ?? null;
-    const saleP = obs.sale_price_krw ?? null;
-    if (regP !== null && saleP !== null && saleP > regP) {
-      rejected.push({ type: "price", reason: "SALE_GT_REGULAR", target: obs.external_product_id });
-      continue;
-    }
     const weightG = obs.weight_grams ?? null;
     if (weightG !== null && (weightG < 10 || weightG > 50000)) {
       rejected.push({ type: "price", reason: "WEIGHT_OUT_OF_RANGE", target: obs.external_product_id });
+      continue;
+    }
+
+    // 포장 단위·품질등급 정규화 (일반 코드 전담)
+    const pkg = normalizePackageSpec({
+      product_name: obs.product_name,
+      raw_package_unit: obs.raw_package_unit,
+      standard_package_unit: obs.standard_package_unit,
+      package_count: obs.package_count,
+      total_weight_grams: weightG,
+      unit_weight_grams: obs.unit_weight_grams,
+      fruit_count: obs.quantity_count,
+      size_grade: obs.size_grade,
+      quality_tier: obs.quality_tier,
+      is_gift_set: obs.is_gift_set,
+    });
+
+    // 가격 환산 및 배송비 포함 총구매가 계산 (일반 코드 전담 — 품절 0원·배송비 미확인 추정 차단)
+    const prices = computeUnitPrices({
+      regular_price_krw: obs.regular_price_krw,
+      sale_price_krw: obs.sale_price_krw,
+      is_member_only_price: obs.is_member_only_price,
+      base_shipping_fee_krw: obs.base_shipping_fee_krw,
+      free_shipping_threshold_krw: obs.free_shipping_threshold_krw,
+      shipping_fee_included: obs.shipping_fee_included,
+      min_order_quantity: obs.min_order_quantity,
+      total_weight_grams: pkg.total_weight_grams,
+      fruit_count: pkg.fruit_count,
+      availability_status: obs.availability_status,
+    });
+
+    if (
+      prices.regular_price_krw !== null &&
+      prices.sale_price_krw !== null &&
+      prices.sale_price_krw > prices.regular_price_krw
+    ) {
+      rejected.push({ type: "price", reason: "SALE_GT_REGULAR", target: obs.external_product_id });
       continue;
     }
 
@@ -291,25 +395,49 @@ export async function POST(request: Request) {
     }
     seenPriceKeys.add(dedupKey);
 
-    const retailerId = retailerMap.get(obs.retailer_code);
-    if (!retailerId) {
+    const retailerInfo = retailerMap.get(obs.retailer_code);
+    if (!retailerInfo) {
       rejected.push({ type: "price", reason: "RETAILER_NOT_SEEDED", target: obs.retailer_code });
       continue;
     }
+
+    const collectionMethod = ALLOWED_COLLECTION_METHODS.has(obs.collection_method ?? "")
+      ? obs.collection_method!
+      : retailerInfo.group === "public_retail_avg" || retailerInfo.group === "wholesale_market"
+        ? "public_api"
+        : "ai_web_research";
+
+    if (collectionMethod === "public_api") publicApiCount += 1;
+    else if (collectionMethod === "public_dataset") publicDatasetCount += 1;
+    else aiSearchCount += 1;
 
     const { data: prodRow, error: prodErr } = await admin
       .from("products")
       .upsert(
         {
-          retailer_id: retailerId,
+          retailer_id: retailerInfo.id,
           external_product_id: obs.external_product_id,
           product_name: obs.product_name,
           brand_name: obs.brand_name ?? null,
+          platform_name: obs.platform_name ?? null,
+          seller_name: obs.seller_name ?? null,
           origin_country: obs.origin_country ?? null,
           origin_region: obs.origin_region ?? null,
           channel_type: obs.channel_type,
-          weight_grams: weightG,
-          quantity_count: obs.quantity_count ?? null,
+          weight_grams: pkg.total_weight_grams,
+          quantity_count: pkg.fruit_count,
+          raw_package_unit: pkg.raw_package_unit,
+          standard_package_unit: pkg.standard_package_unit,
+          package_count: pkg.package_count,
+          total_weight_grams: pkg.total_weight_grams,
+          unit_weight_grams: pkg.unit_weight_grams,
+          fruit_count: pkg.fruit_count,
+          size_grade: pkg.size_grade,
+          quality_tier: pkg.quality_tier,
+          package_spec_key: pkg.package_spec_key,
+          package_spec_label: pkg.package_spec_label,
+          is_gift_set: pkg.is_gift_set,
+          collection_method: collectionMethod,
           product_url: obs.product_url,
           last_checked_at: obs.observed_at,
           current_status: obs.availability_status,
@@ -324,7 +452,7 @@ export async function POST(request: Request) {
       continue;
     }
     newProductsCount += 1;
-    const productId = prodRow.id as number;
+    const productId = Number(prodRow.id);
 
     // 판매 상태 이력 UPSERT
     await admin.from("availability_history").upsert(
@@ -338,33 +466,37 @@ export async function POST(request: Request) {
       { onConflict: "product_id,observed_date_kst" },
     );
 
-    // 중량 미확인 시 100g당 가격 절대 임의 계산 금지 (null 유지)
-    const effectivePrice = obs.is_member_only_price
-      ? regP
-      : (saleP ?? regP);
-    const pricePer100g =
-      effectivePrice !== null && weightG !== null && weightG > 0
-        ? Math.round((effectivePrice * 100) / weightG)
-        : null;
-    const qty = obs.quantity_count ?? null;
-    const pricePerUnit =
-      effectivePrice !== null && qty !== null && qty > 0
-        ? Math.round(effectivePrice / qty)
-        : null;
-
+    // 가격 이력 UPSERT (해당 시점 포장 규격 스냅샷 포함)
     const { error: priceErr } = await admin.from("price_history").upsert(
       {
         product_id: productId,
         observed_date_kst: targetDateKst,
         observed_at: obs.observed_at,
-        regular_price_krw: regP,
-        sale_price_krw: saleP,
+        regular_price_krw: prices.regular_price_krw,
+        sale_price_krw: prices.sale_price_krw,
         discount_condition: obs.discount_condition ?? null,
         is_member_only_price: Boolean(obs.is_member_only_price),
+        has_card_or_coupon_discount: Boolean(obs.has_card_or_coupon_discount),
         shipping_fee_included: obs.shipping_fee_included ?? null,
-        effective_public_price_krw: effectivePrice,
-        price_per_100g_krw: pricePer100g,
-        price_per_unit_krw: pricePerUnit,
+        base_shipping_fee_krw: prices.base_shipping_fee_krw,
+        free_shipping_threshold_krw: prices.free_shipping_threshold_krw,
+        extra_shipping_note: obs.extra_shipping_note ?? null,
+        min_order_quantity: obs.min_order_quantity && obs.min_order_quantity >= 1 ? Math.round(obs.min_order_quantity) : 1,
+        shipping_known: prices.shipping_known,
+        total_price_with_shipping_krw: prices.total_price_with_shipping_krw,
+        effective_public_price_krw: prices.effective_public_price_krw,
+        price_per_100g_krw: prices.price_per_100g_krw,
+        price_per_1kg_krw: prices.price_per_1kg_krw,
+        price_per_unit_krw: prices.price_per_unit_krw,
+        package_spec_key: pkg.package_spec_key,
+        package_spec_label: pkg.package_spec_label,
+        raw_package_unit: pkg.raw_package_unit,
+        total_weight_grams: pkg.total_weight_grams,
+        fruit_count: pkg.fruit_count,
+        quality_tier: pkg.quality_tier,
+        price_type: retailerInfo.group,
+        collection_method: collectionMethod,
+        source_url: obs.evidence_url,
         run_id: runId,
       },
       { onConflict: "product_id,observed_date_kst" },
@@ -377,16 +509,25 @@ export async function POST(request: Request) {
 
     newPricesCount += 1;
     validationPassed += 1;
+    ruleHandledCount += 1; // 정규화·가격 환산은 일반 코드가 수행
 
-    // 상품-품종 매칭 연결 (유효한 slug 존재 시)
+    // 상품-품종 매칭 연결 (멱등성 보장)
     const matchedSlug = obs.match_decision?.matched_variety_slug;
     const matchState = obs.match_decision?.validation_state;
+    const matchMethod = obs.match_decision?.match_method ?? "ai_agent";
     if (
       matchedSlug &&
       varietyMap.has(matchedSlug) &&
       (matchState === "auto_ready" || matchState === "needs_review" || matchState === "conflict")
     ) {
       const varietyId = varietyMap.get(matchedSlug)!;
+      if (matchMethod === "ai_agent") aiMatchCount += 1;
+      else ruleHandledCount += 1;
+
+      if (matchState === "auto_ready") {
+        touchedVarietyIds.add(varietyId);
+      }
+
       const { data: existingMatch } = await admin
         .from("product_variety_matches")
         .select("id")
@@ -394,13 +535,14 @@ export async function POST(request: Request) {
         .eq("variety_id", varietyId)
         .eq("is_active", true)
         .limit(1);
+
       if (!existingMatch || existingMatch.length === 0) {
         await admin.from("product_variety_matches").insert({
           product_id: productId,
           variety_id: varietyId,
-          match_method: "ai_agent",
+          match_method: matchMethod,
           validation_state: matchState,
-          match_basis: (obs.match_decision?.basis ?? "에이전트 품종 매칭").slice(0, 300),
+          match_basis: (obs.match_decision?.basis ?? "품종 매칭 확인").slice(0, 300),
           is_active: true,
         });
       }
@@ -440,10 +582,10 @@ export async function POST(request: Request) {
       continue;
     }
     newNewsCount += 1;
+    aiSearchCount += 1;
     validationPassed += 1;
 
-    // 뉴스-품종 다대다 연결 (멱등성 UPSERT)
-    const articleId = newsRow.id as number;
+    const articleId = Number(newsRow.id);
     for (const slug of item.related_variety_slugs ?? []) {
       const varietyId = varietyMap.get(slug);
       if (varietyId) {
@@ -455,7 +597,7 @@ export async function POST(request: Request) {
     }
   }
 
-  // 4. 신규 품종 후보 (검토 대기열 전용 — 자동 공개 차단)
+  // 4. 신규 품종 후보 검토 대기열 UPSERT (자동 공개 원천 차단)
   for (const cand of body.discovery_candidates ?? []) {
     if (!ALLOWED_CANDIDATE_STATES.has(cand.validation_state)) {
       rejected.push({
@@ -502,21 +644,199 @@ export async function POST(request: Request) {
       continue;
     }
     newCandidatesCount += 1;
+    aiSearchCount += 1;
     validationPassed += 1;
   }
 
-  // 5. 부분 실패 및 차단 오류 로그 기록
-  for (const err of body.errors ?? []) {
-    await admin.from("collection_errors").insert({
-      run_id: runId,
-      stage: err.stage,
-      target: err.target.slice(0, 300),
-      error_code: err.error_code.slice(0, 64),
-      safe_message: err.message.slice(0, 500),
-    });
+  // 5. 품종별 대표 판매 규격 자동 재선정 및 변경 이력 기록 (과거 가격 재작성 없음)
+  const retailerGroupById = new Map<number, string>();
+  for (const r of retailerRows ?? []) {
+    retailerGroupById.set(Number(r.id), String(r.retailer_group ?? "hypermarket"));
   }
 
-  // 6. 실행 최종 상태 갱신
+  let specsUpdatedCount = 0;
+  for (const varietyId of touchedVarietyIds) {
+    const { data: matchRows } = await admin
+      .from("product_variety_matches")
+      .select("product_id")
+      .eq("variety_id", varietyId)
+      .eq("is_active", true)
+      .eq("validation_state", "auto_ready");
+
+    const pids = (matchRows ?? []).map((m) => Number(m.product_id));
+    if (pids.length === 0) continue;
+
+    const { data: prodRows } = await admin
+      .from("products")
+      .select(
+        "id, retailer_id, package_spec_key, package_spec_label, standard_package_unit, total_weight_grams, fruit_count, quality_tier, is_gift_set, current_status, last_checked_at",
+      )
+      .in("id", pids);
+
+    const candidates: ProductSpecCandidate[] = (prodRows ?? []).map((p) => ({
+      product_id: Number(p.id),
+      retailer_id: Number(p.retailer_id),
+      retailer_group: retailerGroupById.get(Number(p.retailer_id)) ?? "hypermarket",
+      package_spec_key: p.package_spec_key ? String(p.package_spec_key) : null,
+      package_spec_label: p.package_spec_label ? String(p.package_spec_label) : null,
+      standard_package_unit: p.standard_package_unit ? String(p.standard_package_unit) : null,
+      total_weight_grams: p.total_weight_grams ? Number(p.total_weight_grams) : null,
+      fruit_count: p.fruit_count ? Number(p.fruit_count) : null,
+      quality_tier: p.quality_tier ? String(p.quality_tier) : "standard",
+      is_gift_set: Boolean(p.is_gift_set),
+      current_status: String(p.current_status),
+      last_checked_at: String(p.last_checked_at),
+    }));
+
+    const selected = selectRepresentativeSpec(candidates);
+    if (!selected) continue;
+
+    const { data: prevSpec } = await admin
+      .from("variety_representative_specs")
+      .select("package_spec_key, package_spec_label")
+      .eq("variety_id", varietyId)
+      .maybeSingle();
+
+    await admin.from("variety_representative_specs").upsert(
+      {
+        variety_id: varietyId,
+        package_spec_key: selected.package_spec_key,
+        package_spec_label: selected.package_spec_label,
+        standard_package_unit: selected.standard_package_unit,
+        total_weight_grams: selected.total_weight_grams,
+        fruit_count: selected.fruit_count,
+        distinct_retailer_count: selected.distinct_retailer_count,
+        distinct_product_count: selected.distinct_product_count,
+        basis_label: selected.basis_label,
+        selection_score: selected.selection_score,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "variety_id" },
+    );
+    specsUpdatedCount += 1;
+
+    // 대표 판매 규격이 최초 확정되거나 변경된 경우에만 변경 이력 기록
+    if (!prevSpec || prevSpec.package_spec_key !== selected.package_spec_key) {
+      await admin.from("variety_spec_history").insert({
+        variety_id: varietyId,
+        previous_spec_key: prevSpec?.package_spec_key ?? null,
+        previous_spec_label: prevSpec?.package_spec_label ?? null,
+        new_spec_key: selected.package_spec_key,
+        new_spec_label: selected.package_spec_label,
+        reason: prevSpec
+          ? `수집 상품 분포 변화로 대표 규격 갱신 (${selected.distinct_retailer_count}개 판매처, ${selected.distinct_product_count}개 상품)`
+          : `초기 대표 규격 자동 선정 (${selected.distinct_retailer_count}개 판매처, ${selected.distinct_product_count}개 상품)`,
+      });
+    }
+  }
+
+  // 5-B. 검색량 스냅샷 및 데이터랩 트렌드 적재 (일반 API 수집 결과 전용, <10 미만 추정 금지)
+  let searchVolumesUpserted = 0;
+  let searchTrendsUpserted = 0;
+  for (const sv of body.search_volume_snapshots ?? []) {
+    const vid = varietyMap.get(sv.variety_slug);
+    if (!vid) {
+      rejected.push({ type: "search_volume", reason: "UNKNOWN_VARIETY", target: sv.variety_slug });
+      continue;
+    }
+    const isBelow = Boolean(sv.is_below_threshold);
+    const pcVol = !isBelow && typeof sv.pc_monthly_volume === "number" && sv.pc_monthly_volume >= 0
+      ? Math.round(sv.pc_monthly_volume)
+      : null;
+    const mobVol = !isBelow && typeof sv.mobile_monthly_volume === "number" && sv.mobile_monthly_volume >= 0
+      ? Math.round(sv.mobile_monthly_volume)
+      : null;
+    const totalVol = pcVol !== null && mobVol !== null ? pcVol + mobVol : null;
+
+    // 직전 스냅샷 조회하여 변화율 계산 (일반 코드)
+    const { data: prevVolRows } = await admin
+      .from("search_volume_snapshots")
+      .select("total_monthly_volume")
+      .eq("variety_id", vid)
+      .lt("collected_date_kst", sv.collected_date_kst)
+      .not("total_monthly_volume", "is", null)
+      .order("collected_date_kst", { ascending: false })
+      .limit(1);
+    const prevTotal =
+      prevVolRows && prevVolRows.length > 0 && prevVolRows[0].total_monthly_volume !== null
+        ? Number(prevVolRows[0].total_monthly_volume)
+        : null;
+    const changeRate =
+      totalVol !== null && prevTotal !== null && prevTotal > 0
+        ? Number((((totalVol - prevTotal) / prevTotal) * 100).toFixed(2))
+        : null;
+
+    const { error: svErr } = await admin.from("search_volume_snapshots").upsert(
+      {
+        variety_id: vid,
+        collected_date_kst: sv.collected_date_kst,
+        target_period_label: sv.target_period_label,
+        keywords_used: sv.keywords_used ?? [],
+        pc_monthly_volume: pcVol,
+        mobile_monthly_volume: mobVol,
+        total_monthly_volume: totalVol,
+        is_below_threshold: isBelow,
+        previous_total_volume: prevTotal,
+        change_rate_pct: changeRate,
+        source_name: sv.source_name ?? "naver_searchad_api",
+        collection_status: sv.collection_status ?? (isBelow ? "below_threshold" : "success"),
+        run_id: runId,
+      },
+      { onConflict: "variety_id,collected_date_kst,source_name" },
+    );
+    if (!svErr) {
+      searchVolumesUpserted += 1;
+      publicApiCount += 1;
+      validationPassed += 1;
+    }
+  }
+
+  for (const st of body.search_trend_series ?? []) {
+    const vid = varietyMap.get(st.variety_slug);
+    if (!vid) continue;
+    const { error: stErr } = await admin.from("search_trend_series").upsert(
+      {
+        variety_id: vid,
+        period_date: st.period_date,
+        time_unit: st.time_unit,
+        raw_relative_index: st.raw_relative_index,
+        anchor_variety_slug: st.anchor_variety_slug ?? null,
+        anchor_normalized_index: st.anchor_normalized_index ?? null,
+        batch_key: st.batch_key,
+        source_name: st.source_name ?? "naver_datalab_search",
+      },
+      { onConflict: "variety_id,period_date,time_unit,source_name" },
+    );
+    if (!stErr) {
+      searchTrendsUpserted += 1;
+      publicApiCount += 1;
+    }
+  }
+
+  // 6. 부분 실패 및 차단 오류 로그 기록 (동일 run_id 재실행 시 중복 방지)
+  for (const err of body.errors ?? []) {
+    const safeTarget = err.target.slice(0, 300);
+    const safeCode = err.error_code.slice(0, 64);
+    const { data: existingErr } = await admin
+      .from("collection_errors")
+      .select("id")
+      .eq("run_id", runId)
+      .eq("stage", err.stage)
+      .eq("target", safeTarget)
+      .eq("error_code", safeCode)
+      .limit(1);
+    if (!existingErr || existingErr.length === 0) {
+      await admin.from("collection_errors").insert({
+        run_id: runId,
+        stage: err.stage,
+        target: safeTarget,
+        error_code: safeCode,
+        safe_message: err.message.slice(0, 500),
+      });
+    }
+  }
+
+  // 7. 실행 최종 상태 및 수집 방식별 통계 갱신
   const hasErrors = (body.errors?.length ?? 0) > 0 || rejected.length > 0;
   const finalStatus = hasErrors ? "partial_success" : "success";
 
@@ -534,26 +854,64 @@ export async function POST(request: Request) {
       new_prices_count: newPricesCount,
       new_news_count: newNewsCount,
       new_candidates_count: newCandidatesCount,
+      public_api_count: publicApiCount,
+      public_dataset_count: publicDatasetCount,
+      ai_search_count: aiSearchCount,
+      ai_match_count: aiMatchCount,
+      rule_handled_count: ruleHandledCount,
       db_changes_summary: {
         products_upserted: newProductsCount,
         prices_upserted: newPricesCount,
         news_upserted: newNewsCount,
         candidates_upserted: newCandidatesCount,
+        representative_specs_updated: specsUpdatedCount,
         rejected_count: rejected.length,
       },
     })
     .eq("id", runId);
 
+  // 8. collection_job_state 주기 상태 갱신 (3일 / 7일 / 30일 독립 추적)
+  const { data: jobRow } = await admin
+    .from("collection_job_state")
+    .select("interval_days")
+    .eq("job_code", jobCode)
+    .maybeSingle();
+
+  if (jobRow) {
+    const intervalDays = Number(jobRow.interval_days ?? 3);
+    const nowDate = new Date(finishedAt);
+    const nextDue = new Date(nowDate.getTime() + intervalDays * 24 * 60 * 60 * 1000);
+    await admin
+      .from("collection_job_state")
+      .update({
+        last_run_at: finishedAt,
+        last_success_at: finishedAt,
+        next_due_at: nextDue.toISOString(),
+        last_status: finalStatus,
+        last_summary: {
+          run_key: meta.run_key,
+          prices_upserted: newPricesCount,
+          news_upserted: newNewsCount,
+          candidates_upserted: newCandidatesCount,
+          specs_updated: specsUpdatedCount,
+        },
+        updated_at: new Date().toISOString(),
+      })
+      .eq("job_code", jobCode);
+  }
+
   return NextResponse.json({
     ok: true,
     run_id: runId,
     run_key: meta.run_key,
+    job_code: jobCode,
     status: finalStatus,
     counts: {
       products_upserted: newProductsCount,
       prices_upserted: newPricesCount,
       news_upserted: newNewsCount,
       candidates_upserted: newCandidatesCount,
+      representative_specs_updated: specsUpdatedCount,
       validation_passed: validationPassed,
       validation_failed: rejected.length,
       errors_logged: body.errors?.length ?? 0,

@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FruitVisual } from "@/components/FruitVisual";
-import { PriceChart } from "@/components/PriceChart";
+import { VarietyAnalyticsClient } from "@/components/VarietyAnalyticsClient";
 import {
   articleTypeLabel,
-  availabilityLabel,
   formatBrix,
-  formatKrw,
   formatMonthRange,
   getVarietyDetail,
   launchStatusLabel,
@@ -35,8 +33,17 @@ export default async function VarietyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { variety, relationships, evidences, offers, priceSeries, news } =
-    await getVarietyDetail(slug);
+  const {
+    variety,
+    relationships,
+    evidences,
+    specHistory,
+    offers,
+    priceSeries,
+    searchVolumeHistory,
+    searchTrendSeries,
+    news,
+  } = await getVarietyDetail(slug);
 
   if (!variety) {
     notFound();
@@ -264,83 +271,18 @@ export default async function VarietyDetailPage({
           </div>
         </section>
 
-        {/* 판매처별 가격 & 과거 가격 그래프 */}
-        <section className="section-block">
-          <div className="section-head">
-            <div>
-              <h2 className="section-title serif">판매처별 가격 및 시계열 이력</h2>
-              <p className="section-subtitle">
-                회원 전용가·카드 할인은 일반 판매가와 분리 표기하며, 중량 미확인 상품은 100g당 가격을 임의 계산하지 않습니다.
-              </p>
-            </div>
-          </div>
-
-          {offers.length > 0 ? (
-            <div className="data-table-wrap" style={{ marginBottom: 20 }}>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>판매처</th>
-                    <th>상품명</th>
-                    <th>상태</th>
-                    <th>일반 판매가</th>
-                    <th>중량 / 수량</th>
-                    <th>100g당 환산</th>
-                    <th>최근 확인일</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {offers.map((o) => (
-                    <tr key={o.product_id}>
-                      <td>
-                        <strong>{o.retailer_name}</strong>
-                        <div style={{ fontSize: 11, color: "var(--ink-muted)" }}>{o.channel_type}</div>
-                      </td>
-                      <td>
-                        <a
-                          href={o.product_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          style={{ textDecoration: "underline" }}
-                        >
-                          {o.product_name}
-                        </a>
-                        {o.discount_condition && (
-                          <div style={{ fontSize: 12, color: "var(--accent-terracotta)" }}>
-                            조건: {o.discount_condition}
-                          </div>
-                        )}
-                      </td>
-                      <td>{availabilityLabel(o.current_status)}</td>
-                      <td>
-                        <strong>{formatKrw(o.effective_public_price_krw)}</strong>
-                        {o.regular_price_krw &&
-                          o.sale_price_krw &&
-                          o.regular_price_krw !== o.sale_price_krw && (
-                            <div style={{ fontSize: 12, color: "var(--ink-muted)", textDecoration: "line-through" }}>
-                              정가 {formatKrw(o.regular_price_krw)}
-                            </div>
-                          )}
-                      </td>
-                      <td>
-                        {o.weight_grams ? `${o.weight_grams}g` : "중량 미확인"}
-                        {o.quantity_count ? ` / ${o.quantity_count}입` : ""}
-                      </td>
-                      <td>{o.price_per_100g_krw ? formatKrw(o.price_per_100g_krw) : "미계산"}</td>
-                      <td>{o.observed_date_kst ?? "미확인"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="empty-box" style={{ marginBottom: 20 }}>
-              현재 연결된 실제 판매처 상품이 아직 수집되지 않았습니다. Antigravity 일일 리서치 에이전트가 허용된 판매처에서 이 품종을 확인하면 자동 표시됩니다.
-            </div>
-          )}
-
-          <PriceChart series={priceSeries} />
-        </section>
+        {/* 소비자 중심 가격 아카이브 + 외부 검색 트렌드 (기간 동기화 비교) */}
+        <VarietyAnalyticsClient
+          varietyNameKo={variety.name_ko}
+          categoryNameKo={variety.category?.name_ko ?? null}
+          representativeSpec={variety.representative_spec}
+          specHistory={specHistory}
+          offers={offers}
+          priceSeries={priceSeries}
+          searchKeywords={variety.search_keywords}
+          searchVolumeHistory={searchVolumeHistory}
+          searchTrendSeries={searchTrendSeries}
+        />
 
         {/* 관련 뉴스 & 데이터 출처 */}
         <section className="section-block">

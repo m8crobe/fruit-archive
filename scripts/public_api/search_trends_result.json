@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-12T02:59:22.098186+00:00",
+  "naver_searchad": {
+    "status": "skipped_missing_keys",
+    "required_env_vars": [
+      "NAVER_SEARCHAD_API_KEY",
+      "NAVER_SEARCHAD_SECRET_KEY",
+      "NAVER_SEARCHAD_CUSTOMER_ID"
+    ],
+    "snapshots": []
+  },
+  "naver_datalab": {
+    "status": "skipped_missing_keys",
+    "required_env_vars": [
+      "NAVER_CLIENT_ID",
+      "NAVER_CLIENT_SECRET"
+    ],
+    "series": []
+  }
+}

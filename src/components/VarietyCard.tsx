@@ -3,12 +3,14 @@ import { FruitVisual } from "@/components/FruitVisual";
 import {
   type EnrichedVariety,
   formatBrix,
+  formatKrw,
   formatMonthRange,
   launchStatusLabel,
 } from "@/lib/fruit-data";
 
 export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
   const krSeason = variety.seasons.find((s) => s.season_type === "korea_retail_sale");
+  const vol = variety.latest_search_volume;
 
   return (
     <Link
@@ -30,8 +32,11 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
           {variety.is_in_korea_season_now && (
             <span className="pill pill-season">이번 달 판매 시즌</span>
           )}
-          {variety.korea_first_release_date && (
-            <span className="pill pill-accent">국내 출시 기록</span>
+          {vol?.overall_rank && (
+            <span className="pill pill-accent">인기 {vol.overall_rank}위</span>
+          )}
+          {variety.representative_spec && (
+            <span className="pill">대표 규격 {variety.representative_spec.package_spec_label}</span>
           )}
         </div>
 
@@ -47,7 +52,7 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
           style={{
             fontSize: 14,
             color: "var(--ink-secondary)",
-            margin: "0 0 16px",
+            margin: "0 0 12px",
             flex: 1,
             display: "-webkit-box",
             WebkitLineClamp: 3,
@@ -57,6 +62,44 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
         >
           {variety.diff_from_common ?? variety.texture_note ?? "공식 품종 특성 정리 중"}
         </p>
+
+        {(variety.min_in_stock_price_krw !== null ||
+          (vol && !vol.is_below_threshold && vol.total_monthly_volume !== null)) && (
+          <div
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderRadius: 8,
+              padding: "8px 10px",
+              marginBottom: 12,
+              fontSize: 12,
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 8,
+              flexWrap: "wrap",
+            }}
+          >
+            {variety.min_in_stock_price_krw !== null ? (
+              <span>
+                <strong style={{ color: "var(--accent-botanical)" }}>
+                  {formatKrw(variety.min_in_stock_price_krw)}~
+                </strong>
+                {variety.min_in_stock_per_100g_krw !== null && (
+                  <span style={{ color: "var(--ink-muted)" }}>
+                    {" "}
+                    (100g당 {formatKrw(variety.min_in_stock_per_100g_krw)})
+                  </span>
+                )}
+              </span>
+            ) : (
+              <span style={{ color: "var(--ink-muted)" }}>현재 판매가 확인 중</span>
+            )}
+            {vol && !vol.is_below_threshold && vol.total_monthly_volume !== null && (
+              <span style={{ color: "var(--ink-secondary)" }}>
+                월 검색 {vol.total_monthly_volume.toLocaleString("ko-KR")}
+              </span>
+            )}
+          </div>
+        )}
 
         <div
           style={{
@@ -70,7 +113,11 @@ export function VarietyCard({ variety }: { variety: EnrichedVariety }) {
             flexWrap: "wrap",
           }}
         >
-          <span>{krSeason ? `국내 시즌 ${formatMonthRange(krSeason.start_month, krSeason.end_month)}` : launchStatusLabel(variety.korea_launch_status)}</span>
+          <span>
+            {krSeason
+              ? `국내 시즌 ${formatMonthRange(krSeason.start_month, krSeason.end_month)}`
+              : launchStatusLabel(variety.korea_launch_status)}
+          </span>
           <strong style={{ color: "var(--ink-secondary)", fontWeight: 600 }}>
             {formatBrix(variety.brix_min, variety.brix_max)}
           </strong>

@@ -1,15 +1,52 @@
 import Link from "next/link";
 import { FruitVisual } from "@/components/FruitVisual";
 import { VarietyCard } from "@/components/VarietyCard";
-import { articleTypeLabel, getCatalogData } from "@/lib/fruit-data";
+import { articleTypeLabel, formatKrw, getCatalogData } from "@/lib/fruit-data";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const { connected, categories, varieties, recentNews, currentMonthKst } =
-    await getCatalogData();
+  const {
+    connected,
+    categories,
+    varieties,
+    recentNews,
+    latestSearchCollectedDate,
+    currentMonthKst,
+  } = await getCatalogData();
 
   const inSeasonVarieties = varieties.filter((v) => v.is_in_korea_season_now);
+  const pricedVarieties = varieties.filter((v) => v.active_offer_count > 0);
+  const popularTop10 = varieties
+    .filter(
+      (v) =>
+        v.latest_search_volume &&
+        !v.latest_search_volume.is_below_threshold &&
+        v.latest_search_volume.total_monthly_volume !== null,
+    )
+    .sort(
+      (a, b) =>
+        (b.latest_search_volume?.total_monthly_volume ?? 0) -
+        (a.latest_search_volume?.total_monthly_volume ?? 0),
+    )
+    .slice(0, 10);
+
+  const surgingVarieties = varieties
+    .filter(
+      (v) =>
+        v.latest_search_volume?.change_rate_pct !== null &&
+        v.latest_search_volume?.change_rate_pct !== undefined &&
+        v.latest_search_volume.change_rate_pct > 0,
+    )
+    .sort(
+      (a, b) =>
+        (b.latest_search_volume?.change_rate_pct ?? 0) -
+        (a.latest_search_volume?.change_rate_pct ?? 0),
+    )
+    .slice(0, 4);
+
+  const seasonalPopular = popularTop10.filter((v) => v.is_in_korea_season_now).slice(0, 4);
+
   const recentReleaseVarieties = varieties
     .filter((v) => v.korea_first_release_date !== null)
     .sort((a, b) =>
@@ -37,8 +74,8 @@ export default async function HomePage() {
               과일이 많다.
             </h1>
             <p className="hero-desc">
-              국내에서 유통되는 희귀·신품종 과일의 실제 품종명, 육종 계보, 제철 시즌과
-              유통 이력을 공식 출처와 매일 실행되는 AI Research Agent로 축적하는 과일 아카이브입니다.
+              국내에서 유통되는 희귀·신품종 과일의 실제 품종명, 육종 계보, 판매 채널별 실제 포장 가격과
+              외부 검색 트렌드를 공공 API와 Antigravity AI Research Agent로 축적하는 과일 아카이브입니다.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link href="/fruits" className="btn-primary">
@@ -89,7 +126,150 @@ export default async function HomePage() {
           </div>
         )}
 
-        {/* 1. 이번 달 판매 시즌 과일 */}
+        {/* 1. 최근 가격이 확인된 과일 */}
+        {pricedVarieties.length > 0 && (
+          <section className="section-block">
+            <div className="section-head">
+              <div>
+                <h2 className="section-title serif">최근 실제 판매 가격이 확인된 과일</h2>
+                <p className="section-subtitle">
+                  이마트·SSG.COM·마켓컬리 등 판매처 상품 페이지에서 직접 확인한 소비자 실제 포장 규격 가격입니다.
+                </p>
+              </div>
+              <Link href="/fruits" className="section-more">
+                가격순으로 도감 보기 →
+              </Link>
+            </div>
+            <div className="card-grid">
+              {pricedVarieties.slice(0, 4).map((v) => (
+                <VarietyCard key={v.id} variety={v} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 2. 외부 검색 인기도 (TOP 10 · 급상승 · 과일 종류별 · 제철 인기) */}
+        <section className="section-block">
+          <div className="section-head">
+            <div>
+              <h2 className="section-title serif">외부 검색 인기도 · 트렌드</h2>
+              <p className="section-subtitle">
+                산정 기준: 네이버 검색광고 API PC+모바일 월간 검색수 합산 및 데이터랩 상대 관심도 (자체 조회수 미사용)
+                {latestSearchCollectedDate ? ` · 최근 업데이트 ${latestSearchCollectedDate}` : ""}
+              </p>
+            </div>
+            <Link href="/fruits" className="section-more">
+              인기순 정렬로 보기 →
+            </Link>
+          </div>
+
+          {popularTop10.length > 0 ? (
+            <div style={{ display: "grid", gap: 18 }}>
+              <div className="surface-card" style={{ padding: 20 }}>
+                <h3 className="serif" style={{ fontSize: 18, margin: "0 0 12px" }}>
+                  지금 인기 있는 과일 TOP {popularTop10.length}
+                </h3>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))",
+                    gap: 10,
+                  }}
+                >
+                  {popularTop10.map((v, idx) => (
+                    <Link
+                      key={v.id}
+                      href={`/fruits/${v.slug}`}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "10px 14px",
+                        backgroundColor: "var(--bg-canvas)",
+                        border: "1px solid var(--border-hairline)",
+                        borderRadius: 10,
+                      }}
+                    >
+                      <span>
+                        <strong style={{ color: "var(--accent-terracotta)", marginRight: 8 }}>
+                          {idx + 1}
+                        </strong>
+                        <strong>{v.name_ko}</strong>
+                      </span>
+                      <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                        월 {v.latest_search_volume?.total_monthly_volume?.toLocaleString("ko-KR")}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {(surgingVarieties.length > 0 || seasonalPopular.length > 0) && (
+                <div className="card-grid-2">
+                  <div className="surface-card" style={{ padding: 20 }}>
+                    <h3 className="serif" style={{ fontSize: 17, margin: "0 0 10px" }}>
+                      최근 관심도 급상승 과일
+                    </h3>
+                    {surgingVarieties.length > 0 ? (
+                      <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 8 }}>
+                        {surgingVarieties.map((v) => (
+                          <li key={v.id}>
+                            <Link href={`/fruits/${v.slug}`} style={{ fontWeight: 600 }}>
+                              {v.name_ko}{" "}
+                              <span style={{ color: "var(--accent-botanical)" }}>
+                                (+{v.latest_search_volume?.change_rate_pct}%)
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p style={{ margin: 0, fontSize: 13, color: "var(--ink-muted)" }}>
+                        2회 이상 주간 스냅샷 축적 시 급상승률이 산출됩니다.
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="surface-card" style={{ padding: 20 }}>
+                    <h3 className="serif" style={{ fontSize: 17, margin: "0 0 10px" }}>
+                      {currentMonthKst}월 관심도 높은 제철 과일
+                    </h3>
+                    {seasonalPopular.length > 0 ? (
+                      <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 8 }}>
+                        {seasonalPopular.map((v) => (
+                          <li key={v.id}>
+                            <Link href={`/fruits/${v.slug}`} style={{ fontWeight: 600 }}>
+                              {v.name_ko} · 월{" "}
+                              {v.latest_search_volume?.total_monthly_volume?.toLocaleString("ko-KR")}회
+                              {v.min_in_stock_price_krw
+                                ? ` · 확인가 ${formatKrw(v.min_in_stock_price_krw)}~`
+                                : ""}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p style={{ margin: 0, fontSize: 13, color: "var(--ink-muted)" }}>
+                        이번 달 판매 시즌 품종의 검색량이 집계되면 표시됩니다.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="empty-box">
+              <strong>외부 검색량 TOP 10 · 급상승 · 제철 인기 순위 수집 대기 중</strong>
+              <p style={{ margin: "6px 0 0", fontSize: 13 }}>
+                Fruit Archive는 임의의 인기도 점수를 생성하지 않습니다. 현재 DB에{" "}
+                <strong>{varieties.reduce((acc, v) => acc + v.search_keywords.length, 0)}개</strong>의
+                대표 검색 키워드 및 동명이의어 제외 규칙이 준비되어 있으며, 네이버 검색광고·데이터랩 API 인증키 연동 후 7일 주기 자동 수집 시 실제 검색량 순위가 표시됩니다.
+              </p>
+            </div>
+          )}
+        </section>
+
+        {/* 3. 이번 달 판매 시즌 과일 */}
         <section className="section-block">
           <div className="section-head">
             <div>
@@ -113,7 +293,7 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* 2. 생소한 품종 추천 */}
+        {/* 4. 생소한 품종 추천 */}
         <section className="section-block">
           <div className="section-head">
             <div>
@@ -133,7 +313,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 3. 과일 종류별 탐색 */}
+        {/* 5. 과일 종류별 탐색 */}
         <section className="section-block">
           <div className="section-head">
             <div>
@@ -177,7 +357,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 4. 최근 국내 출시 & 최신 뉴스 */}
+        {/* 6. 최근 국내 출시 & 최신 뉴스 */}
         <section className="section-block">
           <div className="card-grid-2">
             <div>
@@ -257,7 +437,7 @@ export default async function HomePage() {
                 </div>
               ) : (
                 <div className="empty-box">
-                  아직 수집된 기사가 없습니다. Antigravity 일일 리서치 에이전트가 실행되면 공식 보도자료 및 출시 기사가 자동 축적됩니다.
+                  아직 수집된 기사가 없습니다. Antigravity 리서치 에이전트가 실행되면 공식 보도자료 및 출시 기사가 자동 축적됩니다.
                 </div>
               )}
             </div>

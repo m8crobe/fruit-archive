@@ -7,6 +7,8 @@
     "deduped_price_count": 1,
     "accepted_news_count": 1,
     "accepted_candidate_count": 1,
+    "accepted_search_volume_count": 0,
+    "accepted_search_trend_count": 0,
     "rejected_count": 1,
     "error_log_count": 1
   },
@@ -87,7 +89,10 @@
         "idempotency_key": "02bb0deb30f8ca0cb53e40c4",
         "effective_public_price_krw": 13900,
         "price_per_100g_krw": 2780,
-        "price_per_unit_krw": null
+        "price_per_1kg_krw": 27800,
+        "price_per_unit_krw": null,
+        "shipping_known": false,
+        "total_price_with_shipping_krw": null
       },
       {
         "retailer_code": "ssg",
@@ -114,9 +119,12 @@
         },
         "evidence_url": "https://www.ssg.com/item/itemView.ssg?itemId=SAMPLE_SSG_002",
         "idempotency_key": "f9cafe1c69a915c52f92e81f",
-        "effective_public_price_krw": 10980,
+        "effective_public_price_krw": null,
         "price_per_100g_krw": null,
-        "price_per_unit_krw": 1830
+        "price_per_1kg_krw": null,
+        "price_per_unit_krw": null,
+        "shipping_known": false,
+        "total_price_with_shipping_krw": null
       }
     ],
     "news_items": [
@@ -153,6 +161,8 @@
         "idempotency_key": "39063a994e1a11f93e90e60a"
       }
     ],
+    "search_volume_snapshots": [],
+    "search_trend_series": [],
     "errors": [
       {
         "stage": "price_research",

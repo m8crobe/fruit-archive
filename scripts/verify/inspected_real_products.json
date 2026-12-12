@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "envy-apple",
+    "retailer": "kurly",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.kurly.com/goods/5032229",
+    "title": "13brix 향긋한 엔비사과 1.3kg (5~6입) - 마켓컬리",
+    "kurly_product": {
+      "no": 5032229,
+      "name": "13brix 향긋한 엔비사과 1.3kg (5~6입)",
+      "shortDescription": "특별한 향긋함 가득한 이색 품종 사과",
+      "basePrice": 15900,
+      "discountedPrice": null,
+      "discountRate": 20,
+      "isSoldOut": false,
+      "isSalesEnded": null,
+      "volume": "1.3kg내외",
+      "salesUnit": "1팩",
+      "origin": null,
+      "deliveryTypeNames": [
+        "샛별배송 · 내일 아침"
+      ]
+    },
+    "json_ld_types": [
+      null
+    ],
+    "json_ld_product": null
+  },
+  {
+    "slug": "geumsil-strawberry",
+    "retailer": "kurly",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.kurly.com/goods/5048935",
+    "title": "금실 딸기 500g (등급:특/한단) - 마켓컬리",
+    "kurly_product": {
+      "no": 5048935,
+      "name": "금실 딸기 500g (등급:특/한단)",
+      "shortDescription": "탄탄한 과육을 뽐내는 딸기",
+      "basePrice": 24900,
+      "discountedPrice": 19900,
+      "discountRate": 42,
+      "isSoldOut": false,
+      "isSalesEnded": null,
+      "volume": "500g내외",
+      "salesUnit": "1팩",
+      "origin": null,
+      "deliveryTypeNames": [
+        "샛별배송 · 내일 아침"
+      ]
+    },
+    "json_ld_types": [
+      null
+    ],
+    "json_ld_product": null
+  },
+  {
+    "slug": "kingsberry-strawberry",
+    "retailer": "kurly",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://lounge.kurly.com/mykurlytem/aedd3b8c-c72d-45d9-8cd8-3a2dd3b1c075",
+    "title": "딸기, 어디까지 먹어봤나요? 🍓",
+    "kurly_product": null,
+    "json_ld_types": [],
+    "json_ld_product": null
+  },
+  {
+    "slug": "kingsberry-strawberry",
+    "retailer": "homeplus",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=112490235&storeType=HYPER",
+    "title": "킹스베리 500G(박스) | 홈플러스",
+    "kurly_product": null,
+    "json_ld_types": [
+      null
+    ],
+    "json_ld_product": null
+  },
+  {
+    "slug": "geumsil-strawberry",
+    "retailer": "homeplus",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=119814714&storeType=HYPER",
+    "title": "금실딸기 500G(팩) | 홈플러스",
+    "kurly_product": null,
+    "json_ld_types": [
+      null
+    ],
+    "json_ld_product": null
+  },
+  {
+    "slug": "envy-apple",
+    "retailer": "homeplus",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=128032429&storeType=EXP",
+    "title": "Envy 팬시 맛난이 사과 1.8KG(봉) | 홈플러스 익스프레스",
+    "kurly_product": null,
+    "json_ld_types": [
+      null
+    ],
+    "json_ld_product": null
+  },
+  {
+    "slug": "mannyeonseol-strawberry",
+    "retailer": "tohome",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://hi.thehyundai.com/special/food",
+    "title": "현대식품관 | 더현대Hi",
+    "kurly_product": null,
+    "json_ld_types": [],
+    "json_ld_product": null
+  }
+]

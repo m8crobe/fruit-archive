@@ -1,0 +1,334 @@
+[
+  {
+    "slug": "kingsberry-strawberry",
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=112490235&storeType=HYPER",
+    "item_no": "112490235",
+    "og_title": null,
+    "og_description": "딸기 도 당일배송 또는 원하는 시간에 이지픽업! 다양한 할인혜택이 가득한 홈플러스만의 신선한 장보기.",
+    "json_ld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Product",
+            "name": "킹스베리 500G(박스)",
+            "description": "킹스베리 500G(박스)도 원하는 시간에 당일 배송! 첫구매 혜택부터 다양한 할인혜택까지.",
+            "image": [
+              "https://image.homeplus.kr/td/872081db-be5a-480c-bde5-73eed95eb884",
+              "https://image.homeplus.kr/td/04bb2b2c-db08-4ce7-a8b1-575cf1c1a321"
+            ],
+            "mpn": "112490235",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KRW",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://mfront.homeplus.co.kr/item?itemNo=112490235&storeType=HYPER"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "bestRating": "5",
+              "itemReviewed": "Product",
+              "ratingValue": "4.5",
+              "reviewCount": "4781"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr",
+                  "name": "홈"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=1&categoryId=100001",
+                  "name": "과일"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=2&categoryId=200006",
+                  "name": "딸기/체리/블루베리"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=3&categoryId=300025",
+                  "name": "딸기 "
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/item?itemNo=112490235&storeType=HYPER",
+                  "name": "딸기 "
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "geumsil-strawberry",
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=119814714&storeType=HYPER",
+    "item_no": "119814714",
+    "og_title": null,
+    "og_description": "딸기 도 당일배송 또는 원하는 시간에 이지픽업! 다양한 할인혜택이 가득한 홈플러스만의 신선한 장보기.",
+    "json_ld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Product",
+            "name": "금실딸기 500G(팩)",
+            "description": "금실딸기 500G(팩)도 원하는 시간에 당일 배송! 첫구매 혜택부터 다양한 할인혜택까지.",
+            "image": [
+              "https://image.homeplus.kr/td/f738252d-2e25-4d2b-9a50-95a04c09a176",
+              "https://image.homeplus.kr/td/9b56f95c-0dd3-492d-bc79-f812b830ffc4"
+            ],
+            "mpn": "119814714",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KRW",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://mfront.homeplus.co.kr/item?itemNo=119814714&storeType=HYPER"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "bestRating": "5",
+              "itemReviewed": "Product",
+              "ratingValue": "4.6",
+              "reviewCount": "2490"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr",
+                  "name": "홈"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=1&categoryId=100001",
+                  "name": "과일"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=2&categoryId=200006",
+                  "name": "딸기/체리/블루베리"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=3&categoryId=300025",
+                  "name": "딸기 "
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/item?itemNo=119814714&storeType=HYPER",
+                  "name": "딸기 "
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "envy-apple",
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=128032429&storeType=EXP",
+    "item_no": "128032429",
+    "og_title": null,
+    "og_description": "사과 도 당일배송 또는 원하는 시간에 이지픽업! 다양한 할인혜택이 가득한 홈플러스만의 신선한 장보기.",
+    "json_ld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Product",
+            "name": "Envy 팬시 맛난이 사과 1.8KG(봉)",
+            "description": "Envy 팬시 맛난이 사과 1.8KG(봉)도 원하는 시간에 당일 배송! 첫구매 혜택부터 다양한 할인혜택까지.",
+            "image": [
+              "https://image.homeplus.kr/td/dc2f23b5-80f3-4bf7-9a7d-5da12a9f1961",
+              "https://image.homeplus.kr/td/8382cff8-5020-421a-9a45-cb68ffff52d1"
+            ],
+            "mpn": "128032429",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KRW",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://mfront.homeplus.co.kr/item?itemNo=128032429&storeType=EXP"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "bestRating": "5",
+              "itemReviewed": "Product",
+              "ratingValue": "4.4",
+              "reviewCount": "23"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr",
+                  "name": "홈"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=1&categoryId=100001",
+                  "name": "과일"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=2&categoryId=200009",
+                  "name": "사과/배"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=3&categoryId=300033",
+                  "name": "사과 "
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/item?itemNo=128032429&storeType=EXP",
+                  "name": "사과 "
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rubyred-kiwi",
+    "final_url": "https://mfront.homeplus.co.kr/item?itemNo=070551220&storeType=EXP",
+    "item_no": "070551220",
+    "og_title": null,
+    "og_description": "그린키위/골드키위/참다래 도 당일배송 또는 원하는 시간에 이지픽업! 다양한 할인혜택이 가득한 홈플러스만의 신선한 장보기.",
+    "json_ld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Product",
+            "name": "16Brix 제스프리 루비레드키위(뉴질랜드) 8-11입(팩)",
+            "description": "16Brix 제스프리 루비레드키위(뉴질랜드) 8-11입(팩)도 원하는 시간에 당일 배송! 첫구매 혜택부터 다양한 할인혜택까지.",
+            "image": [
+              "https://image.homeplus.kr/td/572e7cee-d1e9-4812-8315-7fccf9eb7053",
+              "https://image.homeplus.kr/td/430401f3-4e55-43b6-bb89-0e7c51b00649"
+            ],
+            "mpn": "070551220",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KRW",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://mfront.homeplus.co.kr/item?itemNo=070551220&storeType=EXP"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "bestRating": "5",
+              "itemReviewed": "Product",
+              "ratingValue": "4.5",
+              "reviewCount": "127"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr",
+                  "name": "홈"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=1&categoryId=100001",
+                  "name": "과일"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=2&categoryId=200012",
+                  "name": "키위/석류/아보카도"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/list?categoryDepth=3&categoryId=300040",
+                  "name": "그린키위/골드키위/참다래 "
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@id": "https://mfront.homeplus.co.kr/item?itemNo=070551220&storeType=EXP",
+                  "name": "그린키위/골드키위/참다래 "
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -72,3 +72,47 @@
   - 밝은 아이보리/크림 매거진·보태니컬 도감 디자인 시스템(`globals.css`, `FruitVisual.tsx`) 및 전체 7개 화면 구현 완료: 메인(`/`), 과일 도감(`/fruits`), 품종 상세(`/fruits/[slug]`, SVG 시계열 가격 차트 포함), 품종 비교(`/compare`), 신상 과일(`/new`), 과일 캘린더(`/calendar`), Data Lab(`/data-lab`).
   - 로컬 TypeScript 타입체크, Next.js 16.5.1 프로덕션 빌드, Python 파서·출력 검증 테스트 통과 및 로컬 Git 커밋 완료.
 - **다음 작업:** 사용자 승인 후 AWS `preview` 재배포(10개 품종 시드 + 7개 화면 반영) 및 `git push` → Antigravity Remote Project + Network Secrets 연결 및 1회 수동 드라이런 실측.
+
+---
+
+## 2026-12-12 (후속 고도화 — 5개 품종 실데이터 E2E, 포장 규격·온라인 채널 확장, 검색 인기도·트렌드 구현 및 라이브 검증)
+
+### 1. 사용한 AI 도구 및 모델
+- **도구:** Google Antigravity (메인 에이전트 + 내장 브라우저 서브에이전트 `Model: flash`)
+- *(정확한 토큰·할당량 소비 수치는 런타임에서 조회 불가하므로 임의 기록하지 않음)*
+
+### 2. 주요 작업 내용
+- **DB 확장 마이그레이션 작성 및 AWS `preview` 적용 (`migrations/20261212040000_packaging_specs_and_jobs.sql`):**
+  - 판매처 8분류(+도매 보조) 20개 시드, 상품 포장 원본 보존·10종 표준 단위·4종 품질 등급(`standard`/`home_ugly`/`gift`/`premium`)·플랫폼/판매자 분리, 배송비·무료배송 기준·배송비 포함 총구매가(`shipping_known=false` 시 `NULL`), `variety_representative_specs`·`variety_spec_history`, 검색 인기도 테이블 3종(`variety_search_keywords` 17개 시드, `search_volume_snapshots`, `search_trend_series`), `collection_job_state`(3일/7일/30일) 및 Wikimedia Commons 검증 실물 사진 2건 반영.
+- **결정론적 포장·가격·대표 규격·검증·API 모듈 구현:**
+  - `src/lib/packaging.ts`, `src/app/api/ingest/route.ts`, `src/app/api/public/job-status/route.ts`, `scripts/ingest/check_due.py`, `scripts/public_api/fetch_public_data.py`, `scripts/public_api/fetch_search_trends.py`(네이버 검색광고 `<10` 보존 + 네이버 데이터랩 앵커 교차 정규화), `scripts/verify/validate_agent_output.py`, `config/collection_schedule.json`.
+- **독립 운영 프롬프트 2종 추가 및 기존 프롬프트·스키마 갱신:**
+  - `agents/FRUIT_PRICE_TRACKER.md`(3일, Flash), `agents/FRUIT_DISCOVERY.md`(7일, Flash), `agents/OUTPUT_SCHEMA.json` 등.
+- **프론트엔드 UI 전면 고도화:**
+  - `InteractivePriceSection.tsx`: 대표 판매 규격 히어로, 판매 채널별 가격 범위 5종, 채널 필터, 배송비 포함 총액(미확인 분리), 품질 등급 배지, `상품가 기준` vs `배송비 포함 총액 기준` 그래프 분리 토글, 채널 그룹·개별 판매처 계열 비교.
+  - `SearchTrendSection.tsx` & `VarietyAnalyticsClient.tsx`: 가격 그래프와 기간 동기화된 검색량·12개월 트렌드 그래프(단위 분리, 인과관계 비단정 안내).
+  - `FruitCatalogClient.tsx`: 8종 정렬(인기순·급상승순·신규출시순·최근등록순·가나다순·가격 낮은순/높은순 100g당 기준·제철순) 추가.
+  - `page.tsx` 및 `data-lab/page.tsx`: 최근 가격 확인 과일, 검색 인기도 섹션(임의 점수 금지), Data Lab 11개 KPI·3개 독립 자동화 카드·AI vs 일반 코드 SVG 바·누적 추이 SVG·9개 판매 채널 현황·검색 인기도 현황 구현.
+
+### 3. 검증한 사항 (실측 완료)
+- **5개 품종 실데이터 직접 수집·원본 검증 (`scripts/verify/e2e_5fruits_real_output.json`):**
+  - 마켓컬리 3건(판매 중, 배송비 3,000원/4만원↑ 무료 확인), SSG.COM/이마트몰 4건(판매 중, 비로그인 배송비 미표기 확인), 엔비사과 공식몰(스마트스토어 `hnb_story1`) 1건(실속 5kg 무료배송·제주 추가배송비 확인), 홈플러스 온라인 4건(판매 종료 `price=NULL`) = **총 12개 실물 상품**.
+  - 언론사 원본 HTTP 200·제목·발행일 직접 확인 기사 **9건** (`resolved_real_news.json`).
+  - Wikimedia Commons API 라이선스 검증 실사 **2종** (`CC BY 4.0`, `Public domain`).
+- **AWS Amplify Gen 3 `preview` 배포 및 2회 반복 적재 중복 방지 테스트 (`e2e_5fruits_live_proof.json`):**
+  - 1차·2차 동일 payload 적재 시 모두 HTTP 200, `run_id = 3` 동일 유지, `products = 12`, `price_history = 12`, `news_articles = 9`, `representative_specs_updated = 5` 중복 0건 확인.
+  - `check_due.py` 실측: `fruit_price_tracker` `is_due = false` (`next_due_at = 2026-12-15`), `fruit_discovery` `is_due = true` 확인.
+- **라이브 웹사이트 8개 페이지 브라우저 검증 (`https://preview-qrnl--fruit-archive.amplify.app`):**
+  - 홈, 도감(8종 정렬), 5개 품종 상세, Data Lab 모두 HTTP 200, 콘솔 오류 0건, 깨진 이미지 0건 확인.
+
+### 4. 실패 및 문제점 (발견·수정 내역)
+- 검색 요약문이 생성한 일부 뉴스 URL이 404/타 기사로 판명됨 → grounding 최종 URL HTTP 200 직접 검증으로 100% 교체.
+- 홈플러스 정적 JSON-LD `price: "0"` 반환 → 브라우저 실화면에서 `판매종료` 확인 후 `null` 저장 정책으로 차단.
+- 마켓컬리 킹스베리 `23,900원`은 회원 전용 옵션 → 공개가 `24,900원`으로 정정하고 조건 분리 표기.
+- 도감 100g당 가격 정렬 시 `엔비사과 공식몰 실속 5kg (home_ugly, 338원/100g)`이 일반 상품과 함께 최저가로 노출됨 → 일반/프리미엄 상품이 존재하면 `home_ugly`를 기본 100g당 비교에서 제외하도록 `src/lib/fruit-data.ts` 수정 및 재배포.
+- 쿠팡(WAF 403), 롯데온·11번가(`robots.txt Disallow: /`)는 준법 원칙에 따라 우회하지 않고 차단 로그(`collection_errors`)에 기록.
+
+### 5. 사용자 확인이 필요한 부분
+1. 공공데이터포털(`DATA_GO_KR_API_KEY`), 농사로(`NONGSARO_API_KEY`), 네이버 검색광고(`NAVER_SEARCHAD_*`), 네이버 데이터랩(`NAVER_CLIENT_*`) 무료 인증키 발급 및 등록 여부
+2. 로컬 `main` 브랜치 GitHub 푸시 및 `antigravity.google.com` Remote Project·Network Secrets·2개 Cloud Automation(`Fruit Price Tracker` 3일 / `Fruit Discovery` 7일) 활성화 진행 여부
+3. `production` 환경 최종 배포 시점 결정

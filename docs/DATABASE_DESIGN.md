@@ -1,97 +1,54 @@
-# DATABASE_DESIGN — 초기 관계형 데이터베이스 설계 방향
+# DATABASE_DESIGN — PostgreSQL 17 스키마 및 보안 설계
 
-> 대상 DBMS: **PostgreSQL 17** (AWS Amplify Gen 3 관리형 서버리스 PostgreSQL)  
-> 원칙: 본 문서는 Phase 0 설계 방향이며, 실제 DDL 마이그레이션은 Phase 1 초기 데이터 확보 검증 직후 확정한다.
-
----
-
-## 1. 핵심 설계 원칙
-
-1. **개념의 엄격한 분리:** `과일 종류(fruit_categories)` ≠ `실제 품종(fruit_varieties)` ≠ `브랜드(brands)` ≠ `유통 상품(products)` ≠ `원산지(origin_country/region)`.
-2. **시계열 보존 및 삭제 금지:** 현재 판매 종료된 과일이나 과거 가격 이력을 삭제하지 않고 누적 보존하여 장기 가격 추이·시즌 패턴 분석에 활용한다.
-3. **미확인 상태의 명시적 표현:** 확인되지 않은 당도, 중량, 국내 최초 출시일은 임의의 기본값(0 등) 대신 `NULL`로 저장하고, 판매 상태는 `in_stock / sold_out / discontinued / fetch_failed / unverified`로 구분한다.
-4. **멱등성(Idempotency):** 동일 일자 파이프라인을 재실행해도 중복 레코드가 발생하지 않도록 자연 키 및 복합 `UNIQUE` 제약을 둔다.
-5. **해외 과일 도감 확장성:** `fruit_varieties`에 `is_korea_distributed` / `korea_launch_status` 및 `origin_country_code`를 두어 향후 글로벌 과일 도감으로 스키마 변경 없이 확장 가능하도록 설계한다.
-6. **최소 권한 보안 (RLS + 역할 분리):**
-   - 공개 웹 프론트엔드(Publishable Key): **RLS 기반 `SELECT` 전용** (승인된 공개 데이터 + 안전한 Data Lab 집계 뷰만 노출).
-   - 운영 파이프라인 쓰기 API: **제한된 쓰기 전용 역할** (`INSERT/UPDATE`만 허용, `DELETE`/`DROP`/`ALTER` 원천 차단).
+> 최종 업데이트: 2026-12-12  
+> 적용 마이그레이션 3종 (AWS Amplify Gen 3 `preview` PostgreSQL 17 반영 완료):
+> 1. `migrations/20261212020000_init_fruit_archive.sql` (기본 21개 테이블 + RLS)
+> 2. `migrations/20261212030000_seed_verified_varieties.sql` (초기 10개 검증 품종 마스터·시즌·출처 시드)
+> 3. `migrations/20261212040000_packaging_specs_and_jobs.sql` (8대 판매 채널·포장 규격·배송비·대표 규격·검색 인기도 3종·자동화 주기 상태 + Wikimedia 검증 이미지 2건)
 
 ---
 
-## 2. 데이터 영역 및 핵심 테이블 (21개 영역)
+## 1. 전체 테이블 구성 (총 27개 테이블, 전 테이블 RLS 활성화)
 
-### A. 과일·품종 도메인 (5개)
-| 테이블명 | 핵심 컬럼 및 역할 |
-| :--- | :--- |
-| `fruit_categories` | `id`, `slug (UNIQUE)`, `name_ko`, `name_en`, `scientific_genus`, `description_ko` — 사과, 키위, 딸기, 복숭아, 포도, 감귤류 등 대분류 |
-| `fruit_varieties` | `id`, `category_id (FK)`, `slug (UNIQUE)`, `official_cultivar_name` (예: `ZES008`, `Scilate`, `감평`, `신비경복2호`), `name_ko`, `name_en`, `brand_id (FK, nullable)`, `developer_country`, `breeder_org`, `cultivation_countries[]`, `developed_year`, `korea_first_release_date`, `first_discovered_at` *(출시일과 발견일 엄격 분리)*, `appearance_color`, `avg_weight_g`, `brix_min`, `brix_max`, `acidity_note`, `aroma_note`, `texture_note`, `ripening_required`, `storage_guide`, `diff_from_common`, `publish_status (draft/published/archived)` |
-| `variety_aliases` | `id`, `variety_id (FK)`, `alias_name`, `alias_type (common/brand_trade/typo/en)`, `is_ambiguous (bool)` — 예: `레드키위`는 `is_ambiguous=true`로 규칙 자동 매칭 제외 |
-| `brands` | `id`, `slug (UNIQUE)`, `name_ko`, `name_en`, `owner_company`, `country`, `official_url` — 제스프리, 엔비, 델몬트 등 |
-| `variety_relationships` | `id`, `variety_id (FK)`, `related_variety_id (FK)`, `relation_type (maternal_parent/paternal_parent/mutation_of/sibling/comparable)` — 교배 계보 및 품종 비교 연결 |
+### A. 과일·품종·계보·시즌 마스터 (6개)
+- `fruit_categories`: 과일 대분류 6종 (키위, 사과, 딸기, 복숭아, 만감류·감귤, 포도)
+- `brands`: 브랜드 마스터 (`제스프리`, `엔비` 등 — 실제 품종명과 엄격 분리)
+- `fruit_varieties`: 품종 마스터 (`official_cultivar_name`, `korea_launch_status`, `korea_first_release_date`, `first_discovered_at` 분리, `hero_image_path`, `hero_image_is_ai_generated`)
+- `variety_aliases`: 유통 별칭 및 모호 표기(`is_ambiguous=true` 시 자동 매칭 제외)
+- `variety_relationships`: 육종 교배 계보 (`maternal_parent`, `paternal_parent`, `mutation_of`, `sibling`)
+- `seasonality`: 산지 수확 시기(`harvest`) vs 국내 판매 시즌(`korea_retail_sale`) 엄격 분리
 
-### B. 시즌 및 출처 추적 (3개)
-| 테이블명 | 핵심 컬럼 및 역할 |
-| :--- | :--- |
-| `seasonality` | `id`, `variety_id (FK)`, `country_code`, `season_type (harvest / korea_retail_sale)`, `start_month (1..12)`, `end_month (1..12)`, `peak_months[]`, `notes` — 수확 시기와 국내 판매 시즌 분리 |
-| `data_sources` | `id`, `source_code (UNIQUE)`, `name`, `source_type (gov_api/retailer/media/overseas_db/official_brand)`, `base_url`, `license_type`, `robots_policy_note`, `is_active` |
-| `source_evidence` | `id`, `entity_type`, `entity_id`, `field_name`, `source_id (FK)`, `evidence_url`, `evidence_quote`, `verified_at`, `verification_status` — 품종 속성·출시일·이미지의 출처 및 저작권 근거 추적 |
+### B. 판매 채널·상품 포장·가격 시계열·대표 규격 (8개)
+- `retailers`: 20개 판매처 + `retailer_group` 9분류 (`department_store`, `hypermarket`, `warehouse_club`, `online_specialty`, `online_marketplace`, `farm_direct`, `producer_official`, `public_retail_avg`, `wholesale_market`)
+- `products`: 상품 고유 ID `(retailer_id, external_product_id)` 유니크, `platform_name` / `seller_name` 분리, `raw_package_unit` 원본 보존, `standard_package_unit`(10종 CHECK), `total_weight_grams`, `fruit_count`, `size_grade`, `quality_tier`(`standard`/`home_ugly`/`gift`/`premium`), `package_spec_key`, `package_spec_label`, `is_gift_set`, `collection_method`
+- `product_variety_matches`: 상품-품종 매칭 이력 (`match_method`, `validation_state`, `match_basis`)
+- `price_history`: `(product_id, observed_date_kst)` 멱등성 유니크, 정가·할인가·공개유효가, `price_per_100g_krw`, `price_per_1kg_krw`, `price_per_unit_krw`, `base_shipping_fee_krw`, `free_shipping_threshold_krw`, `extra_shipping_note`, `min_order_quantity`, `shipping_known`, `total_price_with_shipping_krw`(배송비 미확인 시 `NULL`), `package_spec_key`/`label` 스냅샷 보존, `quality_tier`, `price_type`, `collection_method`
+- `availability_history`: `(product_id, observed_date_kst)` 일별 재고·판매 상태 이력 (`in_stock`, `sold_out`, `discontinued`, `fetch_failed`, `unverified`)
+- `variety_representative_specs`: 품종별 자동 선정된 대표 판매 규격 및 선정 근거(`basis_label`, `distinct_retailer_count`, `distinct_product_count`)
+- `variety_spec_history`: 대표 판매 규격 변경 이력 (과거 가격 재작성 없음)
+- `discovery_candidates`: 신규 품종 검토 대기열 (`validation_state`에 `auto_ready` 불가 CHECK, 공개 화면 자동 노출 차단)
 
-### C. 판매처·상품·시계열 가격 (5개)
-| 테이블명 | 핵심 컬럼 및 역할 |
-| :--- | :--- |
-| `retailers` | `id`, `retailer_code (UNIQUE)`, `name_ko`, `channel_type (online/offline/public_avg)`, `base_url`, `collection_tier (tier1/tier2/excluded)` |
-| `products` | `id`, `retailer_id (FK)`, `external_product_id`, `product_name`, `brand_name`, `origin_country`, `origin_region`, `channel_type (online/offline)`, `weight_grams (nullable)`, `quantity_count (nullable)`, `product_url`, `first_seen_at`, `last_checked_at`, `current_status` — **`UNIQUE (retailer_id, external_product_id)`** |
-| `product_variety_matches` | `id`, `product_id (FK)`, `variety_id (FK, nullable)`, `match_method (rule_exact/ai_agent/human_verified)`, `validation_state (auto_ready/needs_review/conflict/rejected)`, `match_basis`, `matched_at`, `is_active` |
-| `price_history` | `id`, `product_id (FK)`, `observed_date_kst`, `observed_at`, `regular_price_krw`, `sale_price_krw`, `discount_condition`, `is_member_only_price`, `shipping_fee_included`, `effective_public_price_krw`, `price_per_100g_krw (nullable — weight_grams NULL이면 반드시 NULL)`, `price_per_unit_krw`, `run_id (FK)` — **`UNIQUE (product_id, observed_date_kst)`** |
-| `availability_history` | `id`, `product_id (FK)`, `observed_date_kst`, `status (in_stock/sold_out/discontinued/fetch_failed/unverified)`, `observed_at`, `run_id (FK)` — **`UNIQUE (product_id, observed_date_kst)`** |
+### C. 뉴스·출처 근거 (4개)
+- `news_articles`: `source_url` 유니크, 400자 이내 사실 요약(`summary_ko`, 기사 전문 저장 금지)
+- `news_variety_relations`: `(article_id, variety_id)` 다대다 연결
+- `data_sources`: 공식 데이터 출처 및 `robots_policy_note`·라이선스 정책 (15개 등록)
+- `source_evidence`: 품종·이미지·속성별 검증 출처 URL 및 확인 일시
 
-### D. 뉴스 및 신규 품종 후보 대기열 (3개)
-| 테이블명 | 핵심 컬럼 및 역할 |
-| :--- | :--- |
-| `news_articles` | `id`, `source_id (FK)`, `title`, `publisher`, `source_url (UNIQUE)`, `published_at`, `collected_at`, `article_type (9종 Enum)`, `summary_ko (<=400자, 전문 저장 금지)`, `contains_new_variety` |
-| `news_variety_relations` | `id`, `article_id (FK)`, `variety_id (FK)`, `relation_note` — `UNIQUE (article_id, variety_id)` |
-| `discovery_candidates` | `id`, `fruit_category_name`, `candidate_name_ko`, `official_cultivar_name`, `name_en`, `brand_name`, `origin_country`, `korea_launch_status`, `korea_first_release_date`, `korea_distribution_evidence`, `evidence_urls JSONB`, `validation_state (needs_review/conflict/rejected)`, `review_status (pending/approved/dismissed)`, `promoted_variety_id (FK, nullable)`, `first_discovered_at`, `run_id (FK)` — **검토 전 공개 도감 자동 게시 차단** |
+### D. 외부 검색 인기도 및 검색 트렌드 (3개 — 신규 추가)
+- `variety_search_keywords`: 품종별 대표 검색어(`primary`), 별칭(`alias`), 연관어(`related`), 동명이의어 제외어(`exclude_homonym`, 예: `금실`, `만년설`, `해금`, `엔비`, `레드키위`) — 초기 10개 품종 17개 키워드 시드 완료
+- `search_volume_snapshots`: 네이버 검색광고 API 월간 검색수 스냅샷 (`(variety_id, collected_date_kst, source_name)` 유니크, `< 10` 미만 시 `is_below_threshold=true` + 수치 `NULL`, 직전 대비 `change_rate_pct`, `overall_rank`, `category_rank`)
+- `search_trend_series`: 네이버 데이터랩 상대 검색 관심도 (`(variety_id, period_date, time_unit, source_name)` 유니크, `raw_relative_index`와 `anchor_variety_slug`·`anchor_normalized_index` 분리 저장)
 
-### E. 파이프라인 실행·Data Lab·평가·변경 이력 (5개)
-| 테이블명 | 핵심 컬럼 및 역할 |
-| :--- | :--- |
-| `collection_runs` | `id`, `run_key (UNIQUE)`, `execution_mode`, `agent_model`, `started_at`, `finished_at`, `duration_seconds`, `status (success/partial_success/failed)`, `targets_checked`, `validation_passed_count`, `validation_failed_count`, `new_products_count`, `new_prices_count`, `new_news_count`, `new_candidates_count`, `db_changes_summary JSONB`, `sources_visited JSONB`, `search_queries JSONB` |
-| `collection_errors` | `id`, `run_id (FK)`, `stage`, `target`, `error_code`, `safe_message` *(스택 트레이스·민감 키 저장 금지)*, `occurred_at` |
-| `ai_processing_logs` | `id`, `run_id (FK)`, `task_type (entity_resolution/discovery/news_classification/summarization)`, `rule_handled_count`, `ai_handled_count`, `agent_model`, `notes` |
-| `ai_evaluations` | `id`, `eval_version`, `dataset_size`, `precision_score`, `false_positive_rate`, `needs_review_rate`, `discovery_recall`, `rule_vs_ai_comparison JSONB`, `evaluated_at` |
-| `entity_change_logs` | `id`, `run_id (FK, nullable)`, `entity_type`, `entity_id`, `action (insert/update)`, `changed_fields JSONB`, `changed_at` — 데이터 변경 이력 추적 |
+### E. 자동화 실행·오류·평가·주기 상태 (6개)
+- `collection_runs`: `run_key` 유니크(멱등성), `job_code`, 수집 방식별 건수(`public_api_count`, `public_dataset_count`, `ai_search_count`, `ai_match_count`, `rule_handled_count`), `sources_visited`, `search_queries`
+- `collection_job_state`: `fruit_price_tracker`(3일), `fruit_discovery`(7일), `official_cultivar_registry`(30일)의 `last_run_at`, `last_success_at`, `next_due_at`, `last_status` 독립 관리
+- `collection_errors`: 부분 실패·차단 로그 (재실행 시 중복 방지 체크)
+- `ai_processing_logs`, `ai_evaluations`, `data_change_logs`
 
 ---
 
-## 3. 핵심 ER 관계 요약
+## 2. 권한 분리 및 멱등성 보장
 
-```mermaid
-erDiagram
-    fruit_categories ||--o{ fruit_varieties : "분류"
-    brands ||--o{ fruit_varieties : "브랜드"
-    fruit_varieties ||--o{ variety_aliases : "별칭"
-    fruit_varieties ||--o{ variety_relationships : "교배·비교"
-    fruit_varieties ||--o{ seasonality : "수확·판매시즌"
-    retailers ||--o{ products : "판매처"
-    products ||--o{ product_variety_matches : "품종매칭"
-    fruit_varieties ||--o{ product_variety_matches : "연결"
-    products ||--o{ price_history : "일별가격"
-    products ||--o{ availability_history : "판매상태"
-    news_articles ||--o{ news_variety_relations : "관련기사"
-    fruit_varieties ||--o{ news_variety_relations : "언급품종"
-    collection_runs ||--o{ price_history : "수집실행"
-    collection_runs ||--o{ collection_errors : "오류기록"
-    collection_runs ||--o{ discovery_candidates : "신규후보"
-```
-
----
-
-## 4. 인덱스·보존·백업 정책
-
-- **핵심 인덱스:**
-  - `price_history (product_id, observed_date_kst DESC)` — 품종별 과거 가격 그래프 고속 조회
-  - `availability_history (observed_date_kst DESC, status)` — 최근 판매 확인 과일 조회
-  - `news_articles (published_at DESC)` — 최신 뉴스 피드 조회
-  - `collection_runs (started_at DESC)` — Data Lab 최근 실행 현황 및 시계열 집계
-- **보존 정책:** 가격·판매 상태·뉴스 메타데이터·실행 이력은 영구 보존(1 GB 한도 대비 여유 충분).
-- **백업 및 복구:** 주 1회 또는 스키마 변경 전 `pg_dump`로 논리 백업(SQL/압축본)을 별도 안전한 저장소(비공개 아카이브)에 보관하는 절차를 Phase 1에 수립한다.
+- **공개 읽기(`anon`, `authenticated`):** 전 테이블 RLS 활성화 + 공개 테이블 `SELECT` 전용 정책만 부여 (`INSERT`/`UPDATE`/`DELETE` 원천 차단). 민감 테이블(`discovery_candidates` 검토 대기열, `ai_processing_logs`)은 `anon` 비노출.
+- **내부 쓰기(`POST /api/ingest`):** `INGEST_API_TOKEN` Bearer 인증 통과 후 서버측 AWS IAM SigV4(`service_role`)로만 허용된 UPSERT 실행. 운영 에이전트에게 `DELETE` 및 DDL 권한 미부여.
+- **2회 재실행 멱등성 실증 완료:** 2026-12-12 라이브 `preview` 테스트에서 동일 `e2e-5fruits-2026-12-12-kst` payload를 2회 연속 제출한 결과 `run_id=3` 동일 반환 및 `products=12`, `price_history=12`, `news_articles=9` 중복 0건 확인.

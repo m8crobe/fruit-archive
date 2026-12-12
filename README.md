@@ -2,33 +2,29 @@
 
 > **세상에는 아직 맛보지 못한 과일이 많다.**
 
-국내에서 유통되는 다양한 과일과 세부 품종을 소개하고, 가격·출시 소식·관련 뉴스 데이터를 매일 자동으로 수집하고 축적하는 데이터 기반 과일 아카이브 웹 서비스입니다.
+국내에서 유통되는 희귀·신품종 과일의 실제 품종명, 육종 계보, 판매 채널별 실제 포장 가격 추이, 외부 검색 인기도·트렌드, 관련 뉴스를 **공공 API + Google Antigravity AI Research Agent + 결정론적 검증 파이프라인**으로 자동 축적하는 데이터 기반 과일 아카이브입니다.
 
-## 현재 진행 상태: Phase 0~3 MVP 코드 완성 (Preview 배포 대기)
+- **Preview 배포 URL:** https://preview-qrnl--fruit-archive.amplify.app *(AWS Amplify Gen 3 Basic \$0 무료 플랜, `eu-north-1`)*
+- **Data Lab (실시간 운영 현황):** https://preview-qrnl--fruit-archive.amplify.app/data-lab
 
-- **운영 아키텍처:** Google Antigravity (Remote Agents + Cloud Automations) AI Research Agent 중심 운영 + Python 검증·제출 모듈 + **AWS Amplify Gen 3 Basic (\$0 무료 플랜, `eu-north-1`, PostgreSQL 17)**
-- **Preview 배포 URL:** `https://preview-qrnl--fruit-archive.amplify.app`
-- **구현 완료 화면 (7개):**
-  - `/` 메인 화면 (감성 도감 에디토리얼 히어로·이달의 시즌·생소한 품종·종류별 탐색·뉴스)
-  - `/fruits` 과일 도감 (종류·시즌 필터 및 품종명·공식 코드·별칭 실시간 검색)
-  - `/fruits/[slug]` 품종 상세 (차이점·맛·교배 계보·보관법·판매처 가격·과거 가격 차트·출처 근거)
-  - `/compare` 품종 비교 (동일 과일류 복수 품종 비교표)
-  - `/new` 신상 과일 (실제 국내 최초 출시일 vs 서비스 발견일 구분)
-  - `/calendar` 과일 캘린더 (월별 산지 수확 시기 vs 국내 판매 시즌 분리 탐색)
-  - `/data-lab` Data Lab (실제 DB 기반 자동화 운영 현황·아키텍처·보안·장애 대응)
+---
 
-## 디렉토리 구조
+## 핵심 기술 스택 및 아키텍처
 
-```text
-fruit-archive/
-├── agents/                     # Antigravity 일일 운영 프롬프트 및 정형 출력 스키마
-├── docs/                       # 조사·설계·개발 계획·일지 문서 (10종)
-├── migrations/                 # AWS Amplify Gen 3 PostgreSQL 17 SQL 마이그레이션
-│   ├── 20261212020000_init_fruit_archive.sql
-│   └── 20261212030000_seed_verified_varieties.sql
-├── scripts/
-│   ├── ingest/                 # 컨텍스트 조회 및 검증·제출 Python 모듈
-│   └── verify/                 # 출처 실측·파서 경계·라이브 E2E 검증 스크립트
-├── src/                        # Next.js (React 19 + TypeScript) 7개 화면 및 API
-└── amplify.jsonc               # AWS Amplify Gen 3 빌드·백엔드 설정
-```
+- **Frontend & API:** Next.js 16 (React 19, TypeScript)
+- **Cloud & DB:** AWS Amplify Gen 3 Basic (\$0/월), Serverless PostgreSQL 17 (27개 테이블, 전 테이블 RLS `anon` SELECT 전용, Bearer + IAM SigV4 제한 쓰기 API `/api/ingest`)
+- **AI Operations:** Google Antigravity Remote Agents + Cloud Automations (GitHub Actions 예약 실행·별도 유료 Gemini API 미사용, 기본 모델 Flash)
+  - **Automation 1 (`Fruit Discovery`, 7일 주기):** 신규 품종 발견, 출시·수입 뉴스, 품종 보완, 네이버 검색광고·데이터랩 외부 검색량/트렌드 수집(일반 코드), 공식 품종 등록 확인(30일 주기)
+  - **Automation 2 (`Fruit Price Tracker`, 3일 주기):** 8대 판매 채널(백화점·대형마트·창고형·온라인 전문몰·오픈마켓·산지 직송·생산자 직영몰·공공 평균) 가격·포장 규격·배송비·재고 추적 및 대표 판매 규격 자동 선정 *(3일 주기로 Amplify Basic 7일 비활성 중지 자동 예방)*
+- **Deterministic Validation (`Python` & `TypeScript`):** JSON Schema 검증, 가공품 차단, 품절 0원 저장 금지, 100g/1kg/개당·배송비 포함 총구매가 계산, 대표 판매 규격 자동 선정, 멱등성 UPSERT
+
+---
+
+## 주요 디렉토리
+
+- `src/`: Next.js 앱 (메인 `/`, 과일 도감 `/fruits` 8종 정렬, 품종 상세 `/fruits/[slug]` 대표 규격·채널 비교·가격 변동 그래프·검색 트렌드, 비교 `/compare`, 신상 `/new`, 캘린더 `/calendar`, Data Lab `/data-lab`)
+- `migrations/`: PostgreSQL 17 스키마·RLS·시드 마이그레이션 3종
+- `agents/`: 개발 프롬프트와 분리된 독립 운영 지침(`FRUIT_PRICE_TRACKER.md`, `FRUIT_DISCOVERY.md`, `PRICE_RESEARCH.md`, `DISCOVERY.md`, `VALIDATION.md`, `OUTPUT_SCHEMA.json`)
+- `config/collection_schedule.json`: 3일/7일/30일 수집 주기 및 채널별 예산 설정
+- `scripts/`: 사전 주기 판정(`ingest/check_due.py`), 공공·네이버 검색량 API 수집(`public_api/`), 로컬 검증·제출(`verify/`, `ingest/submit_output.py`)
+- `docs/`: 설계·출처·타당성·파이프라인·DB·클라우드·개발일지·핸드오프 한글 문서 10종

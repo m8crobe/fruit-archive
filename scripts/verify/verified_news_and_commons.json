@@ -1,0 +1,135 @@
+{
+  "news": [
+    {
+      "slugs": [
+        "envy-apple"
+      ],
+      "article_type": "seasonal_release",
+      "url": "https://www.news1.kr/articles/5582352",
+      "publisher_hint": "뉴스1",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.news1.kr/society/court-prosecution/5582352",
+      "title": "금태섭, 차기 대한변협 회장 선거 출마 검토",
+      "description": "&quot;국민 신뢰 땅에…변협 제 역할 위해 회장 맡아달라는 요청&quot; 금태섭 전 국회의원(57·사법연수원 24기)이 내년 1월 치러지는 53대 대한변호사협회(변협) 회장 선거에 출마 의사를 밝혔다.금 전 의원은 28일 뉴스1과 통화 …",
+      "published_date": "2024-10-28"
+    },
+    {
+      "slugs": [
+        "envy-apple"
+      ],
+      "article_type": "seasonal_release",
+      "url": "https://www.donga.com/news/Economy/article/all/20241024/130283597/1",
+      "publisher_hint": "동아일보",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "slugs": [
+        "geumsil-strawberry",
+        "mannyeonseol-strawberry",
+        "kingsberry-strawberry"
+      ],
+      "article_type": "new_variety_development",
+      "url": "https://www.foodnuri.go.kr/portal/bbs/view/B0000305/33420.do",
+      "publisher_hint": "농식품정보누리",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "slugs": [
+        "geumsil-strawberry",
+        "mannyeonseol-strawberry",
+        "kingsberry-strawberry"
+      ],
+      "article_type": "general_fruit_news",
+      "url": "http://www.ikpnews.net/news/articleView.html?idxno=47672",
+      "publisher_hint": "한국농정신문",
+      "ok": true,
+      "status": 200,
+      "final_url": "http://www.ikpnews.net/news/articleView.html?idxno=47672",
+      "title": "“윤정부 출범 초기 농업 정책 강하게 추진해야”",
+      "description": "[한국농정신문 김태형 기자]정황근 농림축산식품부 장관은 지난 2일 서울 중구 한국프레스센터에서 농민단체 대표들을 초청해 ‘농정 소통 간담회’를 개최했다.이날 간담회는 양옥희 국민과함께하는농민의길(농민의길) 상임대표와 하원오 전국농민회총연맹(전농) 의장, 이은만 한국농축산연합회장, 이학",
+      "published_date": "2022-06-10"
+    },
+    {
+      "slugs": [
+        "rubyred-kiwi"
+      ],
+      "article_type": "korea_first_launch",
+      "url": "https://health.chosun.com/site/data/html_dir/2024/04/12/2024041201886.html",
+      "publisher_hint": "헬스조선",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "slugs": [
+        "rubyred-kiwi"
+      ],
+      "article_type": "korea_first_launch",
+      "url": "https://www.seoulfn.com/news/articleView.html?idxno=521833",
+      "publisher_hint": "서울파이낸스",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.seoulfn.com/news/articleView.html?idxno=521833",
+      "title": "우리은행, K-로봇산업 전방위 지원 나선다 - 서울파이낸스",
+      "description": "[서울파이낸스 이진희 기자] 우리은행은 지난 4일 한국로봇산업협회와 &#039;로봇산업 경쟁력 강화와 발전을 위한 업무협약&#039;을 체결했다고 5일 밝혔다.이번 협약으로 우리은",
+      "published_date": "2024-06-05"
+    },
+    {
+      "slugs": [
+        "rubyred-kiwi"
+      ],
+      "article_type": "korea_first_launch",
+      "url": "https://www.zespri.com/ko-KR/rubyred",
+      "publisher_hint": "제스프리 코리아",
+      "ok": false,
+      "status": 404,
+      "error": "HTTP 404"
+    }
+  ],
+  "commons": [
+    {
+      "variety_slug": "rubyred-kiwi",
+      "ok": true,
+      "title": "File:Zespri RubyRed 20250410 193135.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Zespri_RubyRed_20250410_193135.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Zespri_RubyRed_20250410_193135.jpg",
+      "mime": "image/jpeg",
+      "width": 4000,
+      "height": 3000,
+      "license_short": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Prosperosity"
+    },
+    {
+      "variety_slug": "envy-apple",
+      "ok": true,
+      "title": "File:Envy Apple.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Envy_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Envy_Apple.jpg",
+      "mime": "image/jpeg",
+      "width": 826,
+      "height": 465,
+      "license_short": "Public domain",
+      "license_url": null,
+      "artist": "Spelchec"
+    },
+    {
+      "variety_slug": "mannyeonseol-strawberry",
+      "ok": true,
+      "title": "File:Single pineberry.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Single_pineberry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Single_pineberry.jpg",
+      "mime": "image/jpeg",
+      "width": 4032,
+      "height": 3024,
+      "license_short": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Grendelkhan"
+    }
+  ]
+}

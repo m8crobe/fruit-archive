@@ -1,0 +1,275 @@
+{
+  "base_url": "https://preview-qrnl--fruit-archive.amplify.app",
+  "before_summary": {
+    "counts": {
+      "fruit_categories": 6,
+      "published_varieties": 10,
+      "retailers": 20,
+      "products": 0,
+      "price_history": 0,
+      "news_articles": 0
+    },
+    "recent_runs": [
+      {
+        "id": 1,
+        "run_key": "phase1-e2e-connectivity-check-2026-12-12",
+        "execution_mode": "local_dry_run",
+        "agent_model": "phase1-connectivity-verifier",
+        "started_at": "2026-12-12T02:00:58.299483+00:00",
+        "finished_at": "2026-12-12T02:00:58.299483+00:00",
+        "duration_seconds": 0,
+        "status": "success",
+        "targets_checked": 0,
+        "validation_passed_count": 0,
+        "validation_failed_count": 0,
+        "new_products_count": 0,
+        "new_prices_count": 0,
+        "new_news_count": 0,
+        "new_candidates_count": 0
+      }
+    ],
+    "generated_at": "2026-12-12T03:05:12.160Z"
+  },
+  "before_due": {
+    "checked_at": "2026-12-12T03:05:13.499Z",
+    "jobs": [
+      {
+        "job_code": "fruit_price_tracker",
+        "automation_name": "Fruit Price Tracker",
+        "display_name": "백화점·대형마트·온라인몰·산지직송 가격 및 공공 평균가 추적",
+        "interval_days": 3,
+        "model_name": "Flash",
+        "last_run_at": null,
+        "last_success_at": null,
+        "next_due_at": "2026-12-12T03:05:13.499Z",
+        "last_status": "never_run",
+        "is_due": true
+      },
+      {
+        "job_code": "fruit_discovery",
+        "automation_name": "Fruit Discovery",
+        "display_name": "신규 품종 발견·뉴스·품종 보완·검색 인기도 및 트렌드 수집",
+        "interval_days": 7,
+        "model_name": "Flash",
+        "last_run_at": null,
+        "last_success_at": null,
+        "next_due_at": "2026-12-12T03:05:13.499Z",
+        "last_status": "never_run",
+        "is_due": true
+      },
+      {
+        "job_code": "official_cultivar_registry",
+        "automation_name": "Official Cultivar Sync",
+        "display_name": "공식 품종 등록 데이터(국립종자원·농사로)",
+        "interval_days": 30,
+        "model_name": "Rule/API",
+        "last_run_at": null,
+        "last_success_at": null,
+        "next_due_at": "2026-12-12T03:05:13.499Z",
+        "last_status": "never_run",
+        "is_due": true
+      }
+    ]
+  },
+  "run1": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "run_id": 3,
+      "run_key": "e2e-5fruits-2026-12-12-kst",
+      "job_code": "fruit_price_tracker",
+      "status": "partial_success",
+      "counts": {
+        "products_upserted": 12,
+        "prices_upserted": 12,
+        "news_upserted": 9,
+        "candidates_upserted": 0,
+        "representative_specs_updated": 5,
+        "validation_passed": 21,
+        "validation_failed": 0,
+        "errors_logged": 3
+      },
+      "rejected": []
+    }
+  },
+  "after_run1_summary": {
+    "counts": {
+      "fruit_categories": 6,
+      "published_varieties": 10,
+      "retailers": 20,
+      "products": 12,
+      "price_history": 12,
+      "news_articles": 9
+    },
+    "recent_runs": [
+      {
+        "id": 3,
+        "run_key": "e2e-5fruits-2026-12-12-kst",
+        "execution_mode": "manual_remote_run",
+        "agent_model": "Antigravity (Flash Browser Verifier + Core Validator)",
+        "started_at": "2026-12-12T02:35:00+00:00",
+        "finished_at": "2026-12-12T03:02:34+00:00",
+        "duration_seconds": 1654,
+        "status": "partial_success",
+        "targets_checked": 21,
+        "validation_passed_count": 21,
+        "validation_failed_count": 0,
+        "new_products_count": 12,
+        "new_prices_count": 12,
+        "new_news_count": 9,
+        "new_candidates_count": 0
+      },
+      {
+        "id": 1,
+        "run_key": "phase1-e2e-connectivity-check-2026-12-12",
+        "execution_mode": "local_dry_run",
+        "agent_model": "phase1-connectivity-verifier",
+        "started_at": "2026-12-12T02:00:58.299483+00:00",
+        "finished_at": "2026-12-12T02:00:58.299483+00:00",
+        "duration_seconds": 0,
+        "status": "success",
+        "targets_checked": 0,
+        "validation_passed_count": 0,
+        "validation_failed_count": 0,
+        "new_products_count": 0,
+        "new_prices_count": 0,
+        "new_news_count": 0,
+        "new_candidates_count": 0
+      }
+    ],
+    "generated_at": "2026-12-12T03:05:20.691Z"
+  },
+  "after_run1_due": {
+    "checked_at": "2026-12-12T03:05:21.111Z",
+    "jobs": [
+      {
+        "job_code": "fruit_price_tracker",
+        "automation_name": "Fruit Price Tracker",
+        "display_name": "백화점·대형마트·온라인몰·산지직송 가격 및 공공 평균가 추적",
+        "interval_days": 3,
+        "model_name": "Flash",
+        "last_run_at": "2026-12-12T03:02:34+00:00",
+        "last_success_at": "2026-12-12T03:02:34+00:00",
+        "next_due_at": "2026-12-15T03:02:34+00:00",
+        "last_status": "partial_success",
+        "is_due": false
+      },
+      {
+        "job_code": "fruit_discovery",
+        "automation_name": "Fruit Discovery",
+        "display_name": "신규 품종 발견·뉴스·품종 보완·검색 인기도 및 트렌드 수집",
+        "interval_days": 7,
+        "model_name": "Flash",
+        "last_run_at": null,
+        "last_success_at": null,
+        "next_due_at": "2026-12-12T03:05:21.111Z",
+        "last_status": "never_run",
+        "is_due": true
+      },
+      {
+        "job_code": "official_cultivar_registry",
+        "automation_name": "Official Cultivar Sync",
+        "display_name": "공식 품종 등록 데이터(국립종자원·농사로)",
+        "interval_days": 30,
+        "model_name": "Rule/API",
+        "last_run_at": null,
+        "last_success_at": null,
+        "next_due_at": "2026-12-12T03:05:21.111Z",
+        "last_status": "never_run",
+        "is_due": true
+      }
+    ]
+  },
+  "run2": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "run_id": 3,
+      "run_key": "e2e-5fruits-2026-12-12-kst",
+      "job_code": "fruit_price_tracker",
+      "status": "partial_success",
+      "counts": {
+        "products_upserted": 12,
+        "prices_upserted": 12,
+        "news_upserted": 9,
+        "candidates_upserted": 0,
+        "representative_specs_updated": 5,
+        "validation_passed": 21,
+        "validation_failed": 0,
+        "errors_logged": 3
+      },
+      "rejected": []
+    }
+  },
+  "after_run2_summary": {
+    "counts": {
+      "fruit_categories": 6,
+      "published_varieties": 10,
+      "retailers": 20,
+      "products": 12,
+      "price_history": 12,
+      "news_articles": 9
+    },
+    "recent_runs": [
+      {
+        "id": 3,
+        "run_key": "e2e-5fruits-2026-12-12-kst",
+        "execution_mode": "manual_remote_run",
+        "agent_model": "Antigravity (Flash Browser Verifier + Core Validator)",
+        "started_at": "2026-12-12T02:35:00+00:00",
+        "finished_at": "2026-12-12T03:02:34+00:00",
+        "duration_seconds": 1654,
+        "status": "partial_success",
+        "targets_checked": 21,
+        "validation_passed_count": 21,
+        "validation_failed_count": 0,
+        "new_products_count": 12,
+        "new_prices_count": 12,
+        "new_news_count": 9,
+        "new_candidates_count": 0
+      },
+      {
+        "id": 1,
+        "run_key": "phase1-e2e-connectivity-check-2026-12-12",
+        "execution_mode": "local_dry_run",
+        "agent_model": "phase1-connectivity-verifier",
+        "started_at": "2026-12-12T02:00:58.299483+00:00",
+        "finished_at": "2026-12-12T02:00:58.299483+00:00",
+        "duration_seconds": 0,
+        "status": "success",
+        "targets_checked": 0,
+        "validation_passed_count": 0,
+        "validation_failed_count": 0,
+        "new_products_count": 0,
+        "new_prices_count": 0,
+        "new_news_count": 0,
+        "new_candidates_count": 0
+      }
+    ],
+    "generated_at": "2026-12-12T03:05:26.024Z"
+  },
+  "idempotency_verified": {
+    "run1_status": 200,
+    "run2_status": 200,
+    "same_run_id": true,
+    "run_id": 3,
+    "counts_identical_after_rerun": true,
+    "counts_after_run1": {
+      "fruit_categories": 6,
+      "published_varieties": 10,
+      "retailers": 20,
+      "products": 12,
+      "price_history": 12,
+      "news_articles": 9
+    },
+    "counts_after_run2": {
+      "fruit_categories": 6,
+      "published_varieties": 10,
+      "retailers": 20,
+      "products": 12,
+      "price_history": 12,
+      "news_articles": 9
+    },
+    "due_gate_switched_to_false": false
+  }
+}
