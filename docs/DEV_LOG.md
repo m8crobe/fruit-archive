@@ -339,3 +339,4 @@
 - `scripts/ingest/submit_output.py`에 환경변수 `INGEST_API_TOKEN` 미설정 시 로컬 `.secrets/preview_ingest_token.txt` 자동 로드 폴백을 추가해 로컬 예약 자동화와 클라우드 Network Secrets 환경을 모두 무인 지원.
 - TypeScript 타입체크, TS 테스트, Python 테스트 통과 후 `preview`(`mq8x0b0rur`) 선행 검증 및 `production`(`3s0c2og8ay`) 배포 완료.
 - Antigravity 로컬 예약 자동화 2종(`Fruit Price Tracker` 매일 06:00 KST, `Fruit Discovery` 매일 06:30 KST) 등록 완료.
+- 미적용 상태였던 사진 22장 보완 SQL(`20261212051000` → `20261221020000_verified_replacement_photos.sql`)의 타임스탬프를 AWS 적용 순서에 맞게 정렬하고, Windows 리베이스 과정에서 LF→CRLF로 변한 `20261221010000` 줄바꿈을 원래 바이트(LF)로 복원 후 `preview`(`6rguo6afr2`) 및 `production`(`d7lgucvfv0`) 배포 완료.

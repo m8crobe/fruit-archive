@@ -4,7 +4,7 @@
 
 - [Production](https://fruit-archive.amplify.app)은 주 검증 대상이다. [Preview](https://preview-qrnl--fruit-archive.amplify.app)는 보존용 스테이징이다.
 - 기존 AWS Amplify Gen 3 Basic, `eu-north-1`, 월 추가 비용 0달러 조건을 유지한다. 별도 저장소, 유료 DNS, 플랜 변경, 유료 AI API, GitHub Actions 예약을 추가하지 않는다.
-- 기존 적용 SQL 12개(`20261212020000`부터 `20261212050900`까지) 및 1일 주기 SQL(`20261221010000_set_daily_collection_interval.sql`)은 바이트 단위로 보존한다. 사진 22장 보완 SQL(`20261212051000_verified_replacement_photos.sql`)은 GitHub main에 병합되어 있으며 필요 시 수동 배포 가능하다. 후속 변경은 새 타임스탬프 마이그레이션으로 추가한다.
+- 기존 적용 SQL 12개(`20261212020000`부터 `20261212050900`까지) 및 1일 주기 SQL(`20261221010000_set_daily_collection_interval.sql`)은 바이트 단위로 보존한다. 사진 22장 보완 SQL(`20261221020000_verified_replacement_photos.sql`, 기존 `20261212051000`에서 타임스탬프 정렬)을 `preview`·`production`에 순차 반영했다. 후속 변경은 새 타임스탬프 마이그레이션으로 추가한다.
 - 공개 읽기에는 기존 RLS가 적용된다. 쓰기는 인증된 서버의 `POST /api/ingest`로 제한한다. 인증정보를 파일, 로그, 프롬프트, 배포 묶음에 포함하지 않는다.
 
 ## 사진 22장 수동 반영 시 확인할 점

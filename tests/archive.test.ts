@@ -206,7 +206,7 @@ test("로컬 전용 적재 경계에서 인증, 스키마, 가공품, 재전송,
 
 test("교체 사진은 품종·파일·마이그레이션의 라이선스가 일치해야 공개된다", () => {
   const files = readdirSync("public" + photoDirectory);
-  const sql = readFileSync("migrations/20261212051000_verified_replacement_photos.sql", "utf8");
+  const sql = readFileSync("migrations/20261221020000_verified_replacement_photos.sql", "utf8");
   assert.equal(files.length, 22);
   for (const file of files) {
     const slug = file.split(".")[0];
