@@ -1,4 +1,4 @@
-import { readPages } from "@/lib/read-pages";
+import { readPages, runLimited, withRetry } from "@/lib/read-pages";
 import { NextResponse } from "next/server";
 import { createPublicBackendClient } from "@/lib/amplify-backend";
 
@@ -23,42 +23,54 @@ export async function GET() {
     const currentMonthKst = kstNow.getUTCMonth() + 1;
     const todayKst = kstNow.toISOString().slice(0, 10);
 
-    const [varietiesRes, aliasesRes, seasonsRes, productsRes, runsRes] = await Promise.all([
-      readPages((from, to) =>
-        client
-          .from("fruit_varieties")
-          .select(
-            "id, slug, name_ko, official_cultivar_name, korea_launch_status, korea_first_release_date",
-          )
-          .order("id")
-          .range(from, to),
-      ),
-      readPages((from, to) =>
-        client
-          .from("variety_aliases")
-          .select("variety_id, alias_name, is_ambiguous")
-          .order("id")
-          .range(from, to),
-      ),
-      readPages((from, to) =>
-        client
-          .from("seasonality")
-          .select("variety_id, season_type, start_month, end_month, peak_months")
-          .eq("season_type", "korea_retail_sale")
-          .order("id")
-          .range(from, to),
-      ),
-      client
-        .from("products")
-        .select("id, current_status, last_checked_at")
-        .order("last_checked_at", { ascending: true })
-        .limit(30),
-      client
-        .from("collection_runs")
-        .select("run_key, started_at, status")
-        .order("started_at", { ascending: false })
-        .limit(3),
-    ]);
+    const [varietiesRes, aliasesRes, seasonsRes, productsRes, runsRes] = await runLimited(
+      [
+        () =>
+          readPages((from, to) =>
+            client
+              .from("fruit_varieties")
+              .select(
+                "id, slug, name_ko, official_cultivar_name, korea_launch_status, korea_first_release_date",
+              )
+              .order("id")
+              .range(from, to),
+          ),
+        () =>
+          readPages((from, to) =>
+            client
+              .from("variety_aliases")
+              .select("variety_id, alias_name, is_ambiguous")
+              .order("id")
+              .range(from, to),
+          ),
+        () =>
+          readPages((from, to) =>
+            client
+              .from("seasonality")
+              .select("variety_id, season_type, start_month, end_month, peak_months")
+              .eq("season_type", "korea_retail_sale")
+              .order("id")
+              .range(from, to),
+          ),
+        () =>
+          withRetry(() =>
+            client
+              .from("products")
+              .select("id, current_status, last_checked_at")
+              .order("last_checked_at", { ascending: true })
+              .limit(30),
+          ),
+        () =>
+          withRetry(() =>
+            client
+              .from("collection_runs")
+              .select("run_key, started_at, status")
+              .order("started_at", { ascending: false })
+              .limit(3),
+          ),
+      ] as const,
+      3,
+    );
 
     if ([varietiesRes, aliasesRes, seasonsRes, productsRes, runsRes].some((r) => r.error)) {
       return NextResponse.json({ error: "CONTEXT_FETCH_FAILED" }, { status: 503 });

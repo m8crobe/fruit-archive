@@ -8,8 +8,8 @@ import { once } from "node:events";
 import { POST } from "../src/app/api/ingest/route";
 import { computeUnitPrices, standardizePackageUnit } from "../src/lib/packaging";
 import { priceChart } from "../src/lib/price-chart";
-import { kstDate, periodStart, rankVolumes } from "../src/lib/observations";
-import { readPages } from "../src/lib/read-pages";
+import { computeJobDueStatus, kstDate, periodStart, rankVolumes } from "../src/lib/observations";
+import { readPages, runLimited, withRetry } from "../src/lib/read-pages";
 import { observedSpecKey, publicNote, publicSpecLabel, visibleImage } from "../src/lib/public-display";
 import type { PriceHistoryPoint, SearchVolumeSnapshotRecord } from "../src/lib/fruit-data";
 import real from "../scripts/verify/e2e_5fruits_real_output.json";
@@ -22,6 +22,26 @@ test("한국 날짜와 월말·윤일을 포함한 조회 구간", () => {
   assert.equal(periodStart("90d", "2026-12-12"), "2026-09-14");
   assert.equal(periodStart("6m", "2024-08-31"), "2024-03-01");
   assert.equal(periodStart("1y", "2024-02-29"), "2023-03-01");
+});
+
+test("1일 주기 작업은 KST 날짜 변경 기준으로, 다일 주기는 2시간 유예 버퍼로 판정한다", () => {
+  const eveningRun = "2026-12-21T09:38:55+00:00"; // 2026-12-21 18:38:55 KST
+  const sameDayLate = Date.parse("2026-12-21T14:50:00Z"); // 2026-12-21 23:50:00 KST
+  const nextMorning = Date.parse("2026-12-21T21:00:00Z"); // 2026-12-22 06:00:00 KST
+
+  assert.equal(computeJobDueStatus(eveningRun, 1, sameDayLate).is_due, false);
+  assert.equal(
+    computeJobDueStatus(eveningRun, 1, sameDayLate).next_due_at,
+    "2026-12-21T15:00:00.000Z",
+  );
+  assert.equal(computeJobDueStatus(eveningRun, 1, nextMorning).is_due, true);
+  assert.equal(computeJobDueStatus(null, 1, nextMorning).is_due, true);
+
+  // 7일 주기: 7일 - 1시간 30분 경과 시 유예 버퍼 내이므로 is_due=true
+  const sevenDaysAlmost = Date.parse("2026-12-28T08:10:00Z");
+  const sixDays = Date.parse("2026-12-27T09:38:55Z");
+  assert.equal(computeJobDueStatus(eveningRun, 7, sixDays).is_due, false);
+  assert.equal(computeJobDueStatus(eveningRun, 7, sevenDaysAlmost).is_due, true);
 });
 
 test("엔비 실측 상품의 중량 미확인·판매 종료·배송비 처리", () => {
@@ -106,13 +126,41 @@ test("사진 보류와 공개 문구 필터는 원본을 대체하지 않는다"
   assert.equal(publicNote("스마트꿀"), "스마트꿀");
 });
 
-test("조회 상한 이후의 자료를 포함하고 오류 때는 부분 결과를 반환하지 않는다", async () => {
+test("조회 상한 이후의 자료를 포함하고 일시 오류 재시도·동시성 제한을 보장한다", async () => {
   const result = await readPages(async (start) => ({
     data: start === 0 ? Array.from({ length: 1000 }, (_, i) => i) : [start],
     error: null,
   }));
   assert.equal(result.data.at(-1), 1000);
-  await assert.rejects(readPages(async () => ({ data: [], error: {} })));
+
+  let flakyCalls = 0;
+  const recovered = await withRetry(
+    async () => {
+      flakyCalls += 1;
+      return flakyCalls < 2 ? { data: null, error: { code: "429" } } : { data: [1], error: null };
+    },
+    3,
+    5,
+  );
+  assert.equal(flakyCalls, 2);
+  assert.deepEqual(recovered.data, [1]);
+
+  let active = 0;
+  let peak = 0;
+  const ordered = await runLimited(
+    Array.from({ length: 10 }, (_, idx) => async () => {
+      active += 1;
+      peak = Math.max(peak, active);
+      await new Promise((r) => setTimeout(r, 5));
+      active -= 1;
+      return idx * 2;
+    }),
+    3,
+  );
+  assert.ok(peak <= 3);
+  assert.deepEqual(ordered, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]);
+
+  await assert.rejects(readPages(async () => ({ data: [], error: {} }), 2));
 });
 
 test("로컬 전용 적재 경계에서 인증, 스키마, 가공품, 재전송, 충돌과 DB 실패 검증", async (t) => {

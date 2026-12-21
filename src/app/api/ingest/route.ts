@@ -3,6 +3,7 @@ import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import schema from "../../../../agents/OUTPUT_SCHEMA.json";
 import { kstDate } from "@/lib/observations";
+import { invalidateFruitDataCache } from "@/lib/fruit-data";
 import { isReferenceUrl } from "@/lib/public-display";
 import { NextResponse } from "next/server";
 import { createServerAdminClient, verifyIngestBearerToken } from "@/lib/amplify-backend";
@@ -1105,6 +1106,8 @@ async function storeObservations(
       })
       .eq("id", runId),
   );
+
+  invalidateFruitDataCache();
 
   return NextResponse.json(
     {

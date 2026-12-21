@@ -7,6 +7,35 @@ export function kstDate(ms = Date.now()) {
   return new Date(ms + 9 * 3600_000).toISOString().slice(0, 10);
 }
 
+const CRON_GRACE_MS = 2 * 60 * 60 * 1000;
+
+// 1일 주기는 전날 저녁 수동 실행 뒤 다음 날 아침 정기 크론이 밀리지 않도록 KST 날짜 변경 기준으로 판정한다.
+export function computeJobDueStatus(
+  lastSuccessAt: string | null | undefined,
+  intervalDays: number,
+  nowMs = Date.now(),
+): { is_due: boolean; next_due_at: string } {
+  const lastSuccessMs = lastSuccessAt ? Date.parse(String(lastSuccessAt)) : NaN;
+  if (Number.isNaN(lastSuccessMs)) {
+    return { is_due: true, next_due_at: new Date(nowMs).toISOString() };
+  }
+  const days = Math.max(1, Number(intervalDays || 1));
+  if (days === 1) {
+    const lastDateKst = kstDate(lastSuccessMs);
+    const todayKst = kstDate(nowMs);
+    const nextKstMidnightMs = Date.parse(`${lastDateKst}T00:00:00+09:00`) + 24 * 60 * 60 * 1000;
+    return {
+      is_due: lastDateKst < todayKst,
+      next_due_at: new Date(nextKstMidnightMs).toISOString(),
+    };
+  }
+  const computedNextDueMs = lastSuccessMs + days * 24 * 60 * 60 * 1000;
+  return {
+    is_due: nowMs + CRON_GRACE_MS >= computedNextDueMs,
+    next_due_at: new Date(computedNextDueMs).toISOString(),
+  };
+}
+
 // 양 끝 날짜 포함. 월말·윤일은 대상 월의 마지막 날로 맞춘다.
 export function periodStart(period: PeriodKey, today: string) {
   if (period === "all") return "";
