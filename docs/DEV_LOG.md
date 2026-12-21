@@ -329,3 +329,13 @@
 - 보류한 옛 경로를 계속 차단하고 새 디렉터리의 승인한 품종과 파일만 연결했다. 상세 화면에 라이선스 링크를 추가했다. 사진 바로 옆에 촬영자 표시를 요청한 두 파일은 작은 카드에도 이름을 표기한다.
 - 로컬 배포용 빌드를 Chromium 1440px와 390px에서 검증했다. 도감 175품종 중 이미지 112장이 열렸고 실사 필터는 110종이었다. 비교 30개 분류의 155품종은 도감과 모두 일치했다. 새 22개 상세의 사진·출처와 이용 조건을 확인했다. Data Lab에 실사 110종(63%), AI 2종, 보류 28종이 표시됐다.
 - TypeScript 검사와 빌드, Node.js 테스트 9건, Python 테스트 3건을 통과했다. AWS는 수동 배포 방식으로 유지했다. 이번 변경은 Preview와 Production에 적용하지 않았다.
+
+---
+
+## 2026-12-21 · 1일 주기 자동 수집 전환 및 Antigravity 예약 자동화 구성
+
+- 사용자 요청에 따라 당분간 `fruit_price_tracker` 및 `fruit_discovery` 수집 주기를 **1일 주기**로 전환(`migrations/20261221010000_set_daily_collection_interval.sql`, `config/collection_schedule.json`, `agents/FRUIT_PRICE_TRACKER.md`, `agents/FRUIT_DISCOVERY.md`). 공식 품종 등록(`official_cultivar_registry`)은 30일 유지.
+- `src/app/api/public/job-status/route.ts`에 2시간 크론 유예 버퍼를 추가해 매일 오전 6시 KST 실행이 전날 실행 소요 시간(수 분) 때문에 격일로 건너뛰는 현상을 방지.
+- `scripts/ingest/submit_output.py`에 환경변수 `INGEST_API_TOKEN` 미설정 시 로컬 `.secrets/preview_ingest_token.txt` 자동 로드 폴백을 추가해 로컬 예약 자동화와 클라우드 Network Secrets 환경을 모두 무인 지원.
+- TypeScript 타입체크, TS 테스트, Python 테스트 통과 후 `preview`(`mq8x0b0rur`) 선행 검증 및 `production`(`3s0c2og8ay`) 배포 완료.
+- Antigravity 로컬 예약 자동화 2종(`Fruit Price Tracker` 매일 06:00 KST, `Fruit Discovery` 매일 06:30 KST) 등록 완료.

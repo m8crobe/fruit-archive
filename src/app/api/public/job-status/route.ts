@@ -30,13 +30,15 @@ export async function GET(request: Request) {
 
     if (jobCode && !data?.length) return NextResponse.json({ error: "JOB_NOT_FOUND" }, { status: 404 });
     const nowMs = Date.now();
+    // 예약 실행 소요 시간(수 분)으로 다음 날 동일 시각 크론이 1~2분 차이로 건너뛰지 않도록 2시간 유예 버퍼 적용
+    const CRON_GRACE_MS = 2 * 60 * 60 * 1000;
     const jobs = (data ?? []).map((row) => {
-      const intervalDays = Number(row.interval_days ?? 3);
+      const intervalDays = Number(row.interval_days ?? 1);
       const lastSuccessMs = row.last_success_at ? Date.parse(String(row.last_success_at)) : NaN;
       const computedNextDueMs = Number.isNaN(lastSuccessMs)
         ? nowMs
         : lastSuccessMs + intervalDays * 24 * 60 * 60 * 1000;
-      const isDue = Number.isNaN(lastSuccessMs) || nowMs >= computedNextDueMs;
+      const isDue = Number.isNaN(lastSuccessMs) || nowMs + CRON_GRACE_MS >= computedNextDueMs;
 
       return {
         job_code: row.job_code,

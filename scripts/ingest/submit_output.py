@@ -73,6 +73,10 @@ def submit_to_ingest_api(
         "User-Agent": "FruitArchiveIngestor/0.1",
     }
     token = os.environ.get("INGEST_API_TOKEN", "").strip()
+    if not token:
+        local_token_file = ROOT_DIR / ".secrets" / "preview_ingest_token.txt"
+        if local_token_file.is_file():
+            token = local_token_file.read_text(encoding="utf-8").strip()
     if token:
         headers["Authorization"] = f"Bearer {token}"
 

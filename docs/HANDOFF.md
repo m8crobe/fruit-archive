@@ -4,7 +4,7 @@
 
 - [Production](https://fruit-archive.amplify.app)은 주 검증 대상이다. [Preview](https://preview-qrnl--fruit-archive.amplify.app)는 보존용 스테이징이다.
 - 기존 AWS Amplify Gen 3 Basic, `eu-north-1`, 월 추가 비용 0달러 조건을 유지한다. 별도 저장소, 유료 DNS, 플랜 변경, 유료 AI API, GitHub Actions 예약을 추가하지 않는다.
-- 적용된 SQL 12개(`20261212020000`부터 `20261212050900`까지)는 바이트 단위로 보존한다. [13번째 SQL](../migrations/20261212051000_verified_replacement_photos.sql)은 수동 배포 대기 중이다. 후속 변경에는 `20261212051100` 이후의 새 타임스탬프를 사용한다.
+- 기존 적용 SQL 12개(`20261212020000`부터 `20261212050900`까지) 및 1일 주기 SQL(`20261221010000_set_daily_collection_interval.sql`)은 바이트 단위로 보존한다. 사진 22장 보완 SQL(`20261212051000_verified_replacement_photos.sql`)은 GitHub main에 병합되어 있으며 필요 시 수동 배포 가능하다. 후속 변경은 새 타임스탬프 마이그레이션으로 추가한다.
 - 공개 읽기에는 기존 RLS가 적용된다. 쓰기는 인증된 서버의 `POST /api/ingest`로 제한한다. 인증정보를 파일, 로그, 프롬프트, 배포 묶음에 포함하지 않는다.
 
 ## 사진 22장 수동 반영 시 확인할 점
@@ -35,7 +35,7 @@ aws amplifygen3 deploy --env production --region eu-north-1
 
 ## 수집 운영
 
-[독립 운영 지침](../agents/DAILY_RESEARCH.md)의 설정 주기는 가격 3일, 품종 발굴과 검색 7일, 공식 등록 확인 30일이다. 예약 실행 여부와 DB에 저장된 주기는 별도로 확인한다. 점검 시 13회 모두 수동 실행이었다. 30일 작업은 미실행이며 인증정보를 평문 HTTP로 보내는 경로는 차단했다. 네이버 데이터랩 상대 지수는 선택 기능이다.
+[독립 운영 지침](../agents/DAILY_RESEARCH.md)의 현재 활성 주기는 당분간 가격·품종발굴·검색량 **1일 주기**, 공식 등록 확인 30일이다(추후 3일/7일로 복원 가능). 예약 실행 여부와 DB에 저장된 주기는 `/api/public/job-status`로 별도 확인한다. 30일 작업은 미실행이며 인증정보를 평문 HTTP로 보내는 경로는 차단했다. 네이버 데이터랩 상대 지수는 선택 기능이다.
 
 - 공개 조회 기본 주소는 Production이다. 점검에는 `check_due.py`와 `fetch_context.py`를 사용한다. 쓰기는 명시한 허용 주소로만 보내며 드라이런과 검토를 거친다.
 - 같은 요청 재시도에는 원본 파일과 실행 키를 재사용한다. 다른 본문은 별도 실행으로 구분한다. 구버전 실행 기록에는 본문 해시가 없으므로 과거 완료 키를 재사용하지 않는다.

@@ -1,6 +1,6 @@
-# Fruit Archive — Automation 1: Fruit Discovery (7일 주기 운영 지침)
+# Fruit Archive — Automation 1: Fruit Discovery (1일 주기 운영 지침)
 
-이 문서는 **Google Antigravity Cloud Automation (Remote Agent, 기본 모델: Flash)**이 **7일 주기(매일 06:00 KST에 실행 가능 여부 확인)**로 실행할 때 따르는 독립 운영 프롬프트입니다.
+이 문서는 **Google Antigravity Automation (기본 모델: Flash)**이 **1일 주기(매일 06:00 KST)**로 실행할 때 따르는 독립 운영 프롬프트입니다.
 신규 과일·품종 탐색, 출시·수입 뉴스 수집, 기존 품종 미확인 정보 보완, 외부 검색 인기도·트렌드 수집(일반 코드), 공식 품종 등록(30일 주기)을 담당합니다.
 
 ---

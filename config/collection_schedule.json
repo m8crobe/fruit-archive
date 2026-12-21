@@ -4,7 +4,7 @@
   "automations": {
     "fruit_price_tracker": {
       "display_name": "Fruit Price Tracker",
-      "interval_days": 3,
+      "interval_days": 1,
       "default_model": "Flash",
       "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * *",
       "guide_file": "agents/FRUIT_PRICE_TRACKER.md",
@@ -22,14 +22,14 @@
         }
       },
       "tasks": [
-        { "task": "retail_prices", "interval_days": 3 },
-        { "task": "availability_status", "interval_days": 3 },
-        { "task": "public_retail_avg", "interval_days": 3 }
+        { "task": "retail_prices", "interval_days": 1 },
+        { "task": "availability_status", "interval_days": 1 },
+        { "task": "public_retail_avg", "interval_days": 1 }
       ]
     },
     "fruit_discovery": {
       "display_name": "Fruit Discovery",
-      "interval_days": 7,
+      "interval_days": 1,
       "default_model": "Flash",
       "recommended_cron_kst": "CRON_TZ=Asia/Seoul 0 6 * * *",
       "guide_file": "agents/FRUIT_DISCOVERY.md",
@@ -39,11 +39,11 @@
         "max_enrichment_varieties": 8
       },
       "tasks": [
-        { "task": "new_variety_discovery", "interval_days": 7, "model": "Flash" },
-        { "task": "news_and_launch", "interval_days": 7, "model": "Flash" },
-        { "task": "variety_enrichment", "interval_days": 7, "model": "Flash" },
+        { "task": "new_variety_discovery", "interval_days": 1, "model": "Flash" },
+        { "task": "news_and_launch", "interval_days": 1, "model": "Flash" },
+        { "task": "variety_enrichment", "interval_days": 1, "model": "Flash" },
         { "task": "initial_hero_photo_curation", "interval_days": null, "mode": "once_per_variety", "model": "Hydrogen", "model_tier": "pro", "photo_edit_model": "Hydrogen / Image-Edit", "min_candidates_to_inspect": 5 },
-        { "task": "search_popularity_trend", "interval_days": 7, "model": "rule_code" },
+        { "task": "search_popularity_trend", "interval_days": 1, "model": "rule_code" },
         { "task": "official_cultivar_registry", "interval_days": 30, "model": "rule_code" },
         { "task": "uncertain_data_reverification", "interval_days": null, "mode": "on_demand", "model": "Hydrogen" }
       ]

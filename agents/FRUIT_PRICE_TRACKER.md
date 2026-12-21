@@ -1,6 +1,6 @@
-# Fruit Archive — Automation 2: Fruit Price Tracker (3일 주기 운영 지침)
+# Fruit Archive — Automation 2: Fruit Price Tracker (1일 주기 운영 지침)
 
-이 문서는 **Google Antigravity Cloud Automation (Remote Agent, 기본 모델: Flash)**이 **3일 주기(매일 06:00 KST에 실행 가능 여부 확인)**로 실행할 때 따르는 독립 운영 프롬프트입니다.
+이 문서는 **Google Antigravity Automation (기본 모델: Flash)**이 **1일 주기(매일 06:00 KST)**로 실행할 때 따르는 독립 운영 프롬프트입니다.
 GitHub Actions나 별도의 유료 Gemini API는 사용하지 않습니다.
 
 ---
