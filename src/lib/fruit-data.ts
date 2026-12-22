@@ -533,7 +533,7 @@ async function loadCatalogData(currentMonthKst: number): Promise<CatalogDataResu
           ),
         () =>
           withRetry(() =>
-            client.from("news_articles").select("*").order("published_at", { ascending: false }).limit(8),
+            client.from("news_articles").select("*").order("published_at", { ascending: false }).limit(20),
           ),
       ] as const,
       3,

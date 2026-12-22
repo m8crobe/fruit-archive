@@ -413,7 +413,7 @@ export default async function HomePage() {
 
         {/* 6. 최근 국내 출시 & 최신 뉴스 */}
         <section className="section-block">
-          <div className="card-grid-2">
+          <div className="card-grid-2" style={{ alignItems: "start" }}>
             <div>
               <div className="section-head">
                 <div>
@@ -427,26 +427,33 @@ export default async function HomePage() {
                 </Link>
               </div>
               {recentReleaseVarieties.length > 0 ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {recentReleaseVarieties.slice(0, 4).map((v) => (
-                    <Link
-                      key={v.id}
-                      href={`/fruits/${v.slug}`}
-                      className="surface-card surface-card-clickable"
-                      style={{ padding: "16px 20px" }}
-                    >
-                      <div style={{ fontSize: 12, color: "var(--accent-terracotta)", fontWeight: 600 }}>
-                        국내 첫 출하 {v.korea_first_release_date}
-                      </div>
-                      <div className="serif" style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>
-                        {v.name_ko} {v.official_cultivar_name ? `(${v.official_cultivar_name})` : ""}
-                      </div>
-                      <div style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 4 }}>
-                        {v.breeder_org ?? v.developer_country}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                <>
+                  <div className="home-feed-scroll home-feed-releases">
+                    {recentReleaseVarieties.map((v) => (
+                      <Link
+                        key={v.id}
+                        href={`/fruits/${v.slug}`}
+                        className="surface-card surface-card-clickable"
+                        style={{ padding: "16px 20px", display: "block" }}
+                      >
+                        <div style={{ fontSize: 12, color: "var(--accent-terracotta)", fontWeight: 600 }}>
+                          국내 첫 출하 {v.korea_first_release_date}
+                        </div>
+                        <div className="serif" style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>
+                          {v.name_ko} {v.official_cultivar_name ? `(${v.official_cultivar_name})` : ""}
+                        </div>
+                        <div style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 4 }}>
+                          {v.breeder_org ?? v.developer_country}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                  {recentReleaseVarieties.length > 3 && (
+                    <p className="home-feed-hint">
+                      총 {recentReleaseVarieties.length}건 · 아래로 스크롤해 더 보기
+                    </p>
+                  )}
+                </>
               ) : (
                 <div className="empty-box">
                   공식 국내 최초 출시일이 확인된 품종이 추가되면 자동으로 표시됩니다.
@@ -464,31 +471,41 @@ export default async function HomePage() {
                 </div>
               </div>
               {recentNews.length > 0 ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {recentNews.map((n) => (
-                    <a
-                      key={n.id}
-                      href={n.source_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="surface-card surface-card-clickable"
-                      style={{ padding: "16px 20px", display: "block" }}
-                    >
-                      <div className="pill-row">
-                        <span className="pill">{articleTypeLabel(n.article_type)}</span>
-                        <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                          {n.publisher} · {n.published_at}
-                        </span>
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6 }}>
-                        {n.title}
-                      </div>
-                      <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
-                        {n.summary_ko}
-                      </div>
-                    </a>
-                  ))}
-                </div>
+                <>
+                  <div className="home-feed-scroll home-feed-news">
+                    {recentNews.map((n) => (
+                      <a
+                        key={n.id}
+                        href={n.source_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="surface-card surface-card-clickable"
+                        style={{ padding: "16px 20px", display: "block" }}
+                      >
+                        <div className="pill-row">
+                          <span className="pill">{articleTypeLabel(n.article_type)}</span>
+                          <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                            {n.publisher} · {n.published_at}
+                          </span>
+                        </div>
+                        <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6 }}>
+                          {n.title}
+                        </div>
+                        <div
+                          className="home-feed-news-summary"
+                          style={{ fontSize: 13, color: "var(--ink-secondary)" }}
+                        >
+                          {n.summary_ko}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                  {recentNews.length > 3 && (
+                    <p className="home-feed-hint">
+                      총 {recentNews.length}건 · 아래로 스크롤해 더 보기
+                    </p>
+                  )}
+                </>
               ) : (
                 <div className="empty-box">
                   아직 수집된 기사가 없습니다. Antigravity 리서치 에이전트가 실행되면 공식 보도자료 및 출시 기사가 자동 축적됩니다.
