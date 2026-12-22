@@ -1,0 +1,13 @@
+# Preserve exact byte-for-byte line endings of already-applied Amplify Gen 3 SQL migrations
+# so `aws amplifygen3 deploy` checksum validation succeeds identically on Linux, macOS, and Windows.
+migrations/*.sql text eol=lf
+migrations/20261212050100_wave1_pome_stone.sql text eol=crlf
+migrations/20261212050200_wave2_berry_grape_kiwi_fig.sql text eol=crlf
+migrations/20261212050300_wave3_citrus.sql text eol=crlf
+migrations/20261212050400_wave4_melon_specialty.sql text eol=crlf
+migrations/20261212050500_wave5_tropical.sql text eol=crlf
+migrations/20261212050600_curate_verified_photos.sql text eol=crlf
+migrations/20261212050700_add_kogl_and_multilingual_photos.sql text eol=crlf
+migrations/20261212050800_upgrade_studio_photos_and_cleanup.sql text eol=crlf
+migrations/20261212050900_add_popular_missing_photos.sql text eol=crlf
+migrations/20261221020000_verified_replacement_photos.sql text eol=crlf

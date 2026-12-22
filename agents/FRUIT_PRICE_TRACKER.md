@@ -34,9 +34,10 @@ python scripts/ingest/check_due.py --job fruit_price_tracker --base-url https://
 기존 무료 API 접근 권한이 있을 때 다음 명령을 실행합니다. `fetch_public_data.py`는 설정 확인용입니다.
 
 ```bash
-python scripts/public_api/collect_at_kamis_prices.py --lookback-days 90 --max-points-per-variety 90
+python scripts/public_api/collect_at_kamis_prices.py --lookback-days 14 --max-points-per-variety 14
 ```
 
+- 초기 백필(90일)이 이미 적재된 일일 운영에서는 `--lookback-days 14`로 최근 2주 변경분만 1배치(100건 이하)로 빠르게 갱신합니다.
 - 조사 계열별 최근일 평균가와 일별 조사 중앙값을 사용합니다. `kamis_retail`은 소비자 상품과 분리됩니다. 수입·노지·색상만으로 품종을 지정하지 않습니다.
 - 이번 실행이 성공했을 때 출력된 파일만 건별로 검증합니다. 100건을 넘으면 번호가 붙은 배치 파일로 나뉩니다. 이전 실행 파일을 일괄 전송하지 않습니다. 소비자 조사와 배치 검증을 먼저 마친 뒤 제출합니다.
 

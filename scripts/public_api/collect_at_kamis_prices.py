@@ -464,6 +464,10 @@ def main() -> int:
     out_path = Path(args.out)
     if not observations:
         raise RuntimeError("확인된 시세 없음")
+    # 이전 실행에서 남은 구형 배치 파일이 재전송되지 않도록 먼저 정리한다.
+    for old_file in [out_path, *out_path.parent.glob(f"{out_path.stem}-b*{out_path.suffix}")]:
+        if old_file.exists():
+            old_file.unlink()
     # 실행 키와 산출물을 배치별로 분리해 전송 한도를 지킨다.
     for i in range(0, len(observations), 100):
         part = i // 100 + 1
