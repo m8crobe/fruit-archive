@@ -47,7 +47,22 @@ python scripts/public_api/collect_at_kamis_prices.py --lookback-days 14 --max-po
 
 세부 수집 규칙은 `agents/PRICE_RESEARCH.md`를 따릅니다.
 
-1. **지원 판매 채널 (8분류):** 백화점(`shinsegae`, `thehyundai`, `lotteon_dept`), 대형마트(`emart`, `ssg`, `homeplus`, `lotteon_mart`), 창고형 마트(`traders`, `costco`), 온라인 전문몰(`kurly`, `oasis`, `tohome`), 온라인 오픈마켓(`naver_shopping`, `gmarket`), 산지 직송(`farm_direct_mall`), 생산자 직영몰(`envy_official`), 공공 평균(`kamis_retail`).
+### 3-A. 공개 소비자 판매처 정형 수집기 실행 (우선 실행)
+
+먼저 `robots.txt` 허용 및 HTTP 200 원본 상품 상세가 검증된 **마켓컬리(`kurly`)**와 **우체국쇼핑(`mall.epost.go.kr`, `farm_direct_mall`)**에서 이번 달 판매 시즌 품종의 단일 규격 실판매가를 정형 코드로 수집·검증·제출합니다.
+
+```bash
+python scripts/ingest/collect_retail_prices.py --output /tmp/retail_prices_payload.json --execution-mode scheduled_cloud_automation
+python scripts/ingest/submit_output.py --dry-run --input /tmp/retail_prices_payload.json
+python scripts/ingest/submit_output.py --input /tmp/retail_prices_payload.json --url https://fruit-archive.amplify.app/api/ingest
+```
+
+- `--dry-run`에서 `rejected`가 0건이고 관측 건수가 1건 이상일 때만 제출합니다.
+- 이 정형 수집기가 시즌 품종의 기본 소비자 실판매가를 먼저 확보한 뒤, 필요 시 추가 판매처(`oasis`, `tohome`, 산지 직송 공식몰 등)를 보강 조사합니다.
+
+### 3-B. 추가 채널 조사 원칙
+
+1. **지원 판매 채널 (8분류):** 백화점(`shinsegae`, `thehyundai`, `lotteon_dept`), 대형마트(`emart`, `ssg`, `homeplus`, `lotteon_mart`), 창고형 마트(`traders`, `costco`), 온라인 전문몰(`kurly`, `oasis`, `tohome`), 온라인 오픈마켓(`naver_shopping`, `gmarket`), 산지 직송(`farm_direct_mall` — 우체국쇼핑 `mall.epost.go.kr` 등), 생산자 직영몰(`envy_official`), 공공 평균(`kamis_retail`).
 2. **원본 상품 페이지 직접 확인:** 검색 스니펫의 미끼 가격·최저 옵션 가격을 등록하지 않고, 실제 상품 페이지에서 선택 가능한 생과 옵션을 확인합니다.
 3. **포장 규격·품질등급 분리:**
    - 원본 표기(`raw_package_unit`)를 보존하고 10종 표준 단위(`팩`, `박스`, `소쿠리`, `봉`, `송이`, `통`, `개`, `세트`, `트레이`, `바구니`)로 분류합니다.
@@ -56,7 +71,7 @@ python scripts/public_api/collect_at_kamis_prices.py --lookback-days 14 --max-po
    - 배송비를 확인하지 못한 상품은 `base_shipping_fee_krw = null`, `shipping_fee_included = null`로 둡니다. (절대 임의 추정 금지)
    - 품절(`sold_out`) 또는 판매 종료(`discontinued`) 상품의 가격은 절대 `0`원으로 저장하지 않고 `null`로 기록합니다.
    - 회원 전용가·카드 할인·쿠폰 조건은 `discount_condition`에 별도 명시하고 일반 공개 판매가와 혼동하지 않습니다.
-5. **준법 및 보안:** `robots.txt` 차단(`11번가`, `롯데온` 등)이나 WAF 403(`쿠팡`, `트레이더스` 등), CAPTCHA, 로그인 장벽은 절대 우회하지 않고 `errors[]`에 기록한 뒤 나머지 판매처를 계속 진행합니다.
+5. **준법 및 보안:** `robots.txt` 차단(`11번가`, `롯데온`, `동원몰`, `Hmall`, `CJ온스타일` 등)이나 WAF 403(`SSG/이마트몰`, `쿠팡`, `G마켓`, `농협몰`, `트레이더스` 등), CAPTCHA, 로그인 장벽은 절대 우회하지 않고 `errors[]`에 기록한 뒤 나머지 판매처를 계속 진행합니다.
 
 ---
 

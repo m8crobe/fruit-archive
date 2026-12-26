@@ -7,6 +7,25 @@ export function kstDate(ms = Date.now()) {
   return new Date(ms + 9 * 3600_000).toISOString().slice(0, 10);
 }
 
+// 동일 규격 내 최근 관측(기본 7일 이내) 표본이 있으면, 장기간 재확인되지 않은 과거 최저가가 현재가를 고정시키지 않도록 우선 사용한다.
+export function selectRecentOffers<T extends { observed_date_kst: string | null }>(
+  offers: T[],
+  windowDays = 7,
+): T[] {
+  let latestDate: string | null = null;
+  for (const offer of offers) {
+    if (offer.observed_date_kst && (!latestDate || offer.observed_date_kst > latestDate)) {
+      latestDate = offer.observed_date_kst;
+    }
+  }
+  if (!latestDate) return offers;
+  const latestMs = Date.parse(`${latestDate}T00:00:00Z`);
+  if (Number.isNaN(latestMs)) return offers;
+  const cutoffDate = new Date(latestMs - windowDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const recent = offers.filter((offer) => Boolean(offer.observed_date_kst && offer.observed_date_kst >= cutoffDate));
+  return recent.length > 0 ? recent : offers;
+}
+
 const CRON_GRACE_MS = 2 * 60 * 60 * 1000;
 
 // 1일 주기는 전날 저녁 수동 실행 뒤 다음 날 아침 정기 크론이 밀리지 않도록 KST 날짜 변경 기준으로 판정한다.

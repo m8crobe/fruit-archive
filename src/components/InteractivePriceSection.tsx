@@ -11,7 +11,7 @@ import {
   qualityTierLabel,
 } from "@/lib/fruit-data";
 
-import type { PeriodKey } from "@/lib/observations";
+import { selectRecentOffers, type PeriodKey } from "@/lib/observations";
 import { priceChart, type ChartPoint, type PriceBasis } from "@/lib/price-chart";
 
 interface Props {
@@ -96,7 +96,10 @@ export function InteractivePriceSection({
         o.quality_tier !== "gift",
     );
     if (!representativeSpec) return [];
-    return active.filter((o) => o.package_spec_key === representativeSpec.package_spec_key);
+    return selectRecentOffers(
+      active.filter((o) => o.package_spec_key === representativeSpec.package_spec_key),
+      7,
+    );
   }, [marketOffers, representativeSpec]);
 
   const repPriceRange = useMemo(() => {

@@ -4,12 +4,12 @@
 
 | 채널 분류 (`retailer_group`) | 허용 `retailer_code` | 비고 |
 |---|---|---|
-| 백화점 (`department_store`) | `shinsegae`, `thehyundai`, `lotteon_dept` | `lotteon`은 `robots.txt` 전면 차단 시 우회 금지 |
-| 대형마트 (`hypermarket`) | `emart`, `ssg`, `homeplus`, `lotteon_mart` | 이마트몰·SSG.COM·홈플러스 온라인 우선 |
+| 백화점 (`department_store`) | `shinsegae`, `thehyundai`, `lotteon_dept` | `lotteon` robots.txt 차단·`shinsegae` WAF 403 시 우회 금지 |
+| 대형마트 (`hypermarket`) | `emart`, `ssg`, `homeplus`, `lotteon_mart` | `ssg`/`emart` WAF 403·`homeplus` JS 렌더링 장벽 시 우회 금지 |
 | 창고형 마트 (`warehouse_club`) | `traders`, `costco` | WAF 403·회원제 차단 우회 금지 |
-| 온라인 전문몰 (`online_specialty`) | `kurly`, `oasis`, `tohome` | 마켓컬리·오아시스마켓·현대식품관 투홈 |
-| 온라인 오픈마켓 (`online_marketplace`) | `naver_shopping`, `gmarket`, `coupang`, `elevenst` | 플랫폼과 실제 `seller_name` 분리 필수, `coupang`/`11st` 차단 우회 금지 |
-| 산지 직송 (`farm_direct`) | `farm_direct_mall` | 농가 직영·산지 직송 전문몰 |
+| 온라인 전문몰 (`online_specialty`) | `kurly`, `oasis`, `tohome` | 마켓컬리(`kurly`) 최우선 정형 수집, 오아시스·투홈 보조 확인 |
+| 온라인 오픈마켓 (`online_marketplace`) | `naver_shopping`, `gmarket`, `coupang`, `elevenst` | 플랫폼과 실제 `seller_name` 분리 필수, `coupang`/`gmarket` 403·`11st` robots 차단 우회 금지 |
+| 산지 직송 (`farm_direct`) | `farm_direct_mall` | **우체국쇼핑(`mall.epost.go.kr`) 최우선 정형 수집** + 농가 직영·산지 직송 전문몰 (`platform_name`·`seller_name` 분리) |
 | 생산자 직영몰 (`producer_official`) | `envy_official`, `other_official` | 브랜드·독점 유통사 공식 쇼핑몰 |
 | 공공기관 조사 가격 (`public_retail_avg` / `wholesale_market`) | `kamis_retail`, `at_wholesale` | 일반 코드(공공 API)로 수집, 판매처 가격과 분리 |
 

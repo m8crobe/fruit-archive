@@ -6,9 +6,9 @@ import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { POST } from "../src/app/api/ingest/route";
-import { computeUnitPrices, standardizePackageUnit } from "../src/lib/packaging";
+import { computeUnitPrices, selectRepresentativeSpec, standardizePackageUnit } from "../src/lib/packaging";
 import { priceChart } from "../src/lib/price-chart";
-import { computeJobDueStatus, kstDate, periodStart, rankVolumes } from "../src/lib/observations";
+import { computeJobDueStatus, kstDate, periodStart, rankVolumes, selectRecentOffers } from "../src/lib/observations";
 import { readPages, runLimited, withRetry } from "../src/lib/read-pages";
 import { observedSpecKey, publicNote, publicSpecLabel, visibleImage } from "../src/lib/public-display";
 import type { PriceHistoryPoint, SearchVolumeSnapshotRecord } from "../src/lib/fruit-data";
@@ -275,3 +275,54 @@ test("교체 사진은 품종·파일·마이그레이션의 라이선스가 일
   assert.equal(visibleImage("taechu-persimmon", photoDirectory + "taechu-persimmon.jpg"), null);
   assert.equal(visibleImage("sweetgold-kiwi", null), null);
 });
+
+test("최근 7일 관측 표본이 있으면 오래된 과거 최저가가 카드 현재가와 대표 규격을 고정시키지 않는다", () => {
+  const mixed = [
+    { price: 12480, observed_date_kst: "2026-12-12" },
+    { price: 22900, observed_date_kst: "2026-12-26" },
+    { price: 24200, observed_date_kst: "2026-12-24" },
+  ];
+  assert.deepEqual(
+    selectRecentOffers(mixed, 7).map((x) => x.price),
+    [22900, 24200],
+  );
+  // 최신 관측이 과거뿐이면 그대로 유지한다.
+  const onlyOld = [{ price: 19080, observed_date_kst: "2026-12-12" }];
+  assert.deepEqual(selectRecentOffers(onlyOld, 7), onlyOld);
+
+  const now = Date.now();
+  const staleIso = new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString();
+  const freshIso = new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString();
+  const spec = selectRepresentativeSpec([
+    {
+      product_id: 1,
+      retailer_id: 4,
+      retailer_group: "department_store",
+      package_spec_key: "box_7500g",
+      package_spec_label: "1박스 · 7.5kg",
+      standard_package_unit: "박스",
+      total_weight_grams: 7500,
+      fruit_count: null,
+      quality_tier: "standard",
+      is_gift_set: false,
+      current_status: "in_stock",
+      last_checked_at: staleIso,
+    },
+    {
+      product_id: 2,
+      retailer_id: 5,
+      retailer_group: "online_specialty",
+      package_spec_key: "bag_2000g",
+      package_spec_label: "1봉 · 2kg",
+      standard_package_unit: "봉",
+      total_weight_grams: 2000,
+      fruit_count: null,
+      quality_tier: "standard",
+      is_gift_set: false,
+      current_status: "in_stock",
+      last_checked_at: freshIso,
+    },
+  ]);
+  assert.equal(spec?.package_spec_key, "bag_2000g");
+});
+

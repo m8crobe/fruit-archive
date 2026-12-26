@@ -350,10 +350,12 @@ export function selectRepresentativeSpec(
     productCountByRetailer: Map<number, number>;
     productIds: Set<number>;
     activeInStockCount: number;
+    freshInStockCount: number;
     recentCount: number;
   }
 
   const nowMs = Date.now();
+  const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
   const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
   const buckets = new Map<string, Bucket>();
 
@@ -371,6 +373,7 @@ export function selectRepresentativeSpec(
         productCountByRetailer: new Map<number, number>(),
         productIds: new Set<number>(),
         activeInStockCount: 0,
+        freshInStockCount: 0,
         recentCount: 0,
       };
       buckets.set(key, b);
@@ -381,10 +384,14 @@ export function selectRepresentativeSpec(
       p.retailer_id,
       (b.productCountByRetailer.get(p.retailer_id) ?? 0) + 1,
     );
+    const checkedMs = Date.parse(p.last_checked_at);
+    const isFresh7d = !Number.isNaN(checkedMs) && nowMs - checkedMs <= sevenDaysMs;
     if (p.current_status === "in_stock") {
       b.activeInStockCount += 1;
+      if (isFresh7d) {
+        b.freshInStockCount += 1;
+      }
     }
-    const checkedMs = Date.parse(p.last_checked_at);
     if (!Number.isNaN(checkedMs) && nowMs - checkedMs <= thirtyDaysMs) {
       b.recentCount += 1;
     }
@@ -404,6 +411,7 @@ export function selectRepresentativeSpec(
         retailerCount * 3.0 +
         cappedProductScore * 1.2 +
         Math.min(b.activeInStockCount, 3) * 0.8 +
+        Math.min(b.freshInStockCount, 3) * 1.5 +
         Math.min(b.recentCount, 3) * 0.5 +
         hasWeightBonus
       ).toFixed(2),

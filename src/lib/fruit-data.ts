@@ -1,5 +1,5 @@
 import { readPages, runLimited, withRetry } from "./read-pages";
-import { normalizeVolume, rankVolumes } from "./observations";
+import { normalizeVolume, rankVolumes, selectRecentOffers } from "./observations";
 import {
   observedSpecKey,
   publicNote,
@@ -653,9 +653,9 @@ async function loadCatalogData(currentMonthKst: number): Promise<CatalogDataResu
       const repSpec = specMap.get(v.id) ?? null;
       const pids = (prodIdsByVariety.get(v.id) ?? []).sort((a, b) => a - b);
 
-      const repOffers: Array<{ price: number; per100g: number | null }> = [];
-      const activePer100gStandard: number[] = [];
-      const activePer100gFallback: number[] = [];
+      const repOffers: Array<{ price: number; per100g: number | null; observed_date_kst: string }> = [];
+      const activePer100gStandard: Array<{ val: number; observed_date_kst: string }> = [];
+      const activePer100gFallback: Array<{ val: number; observed_date_kst: string }> = [];
       let activeOfferCount = 0;
       let publicAvg: {
         price: number;
@@ -692,26 +692,35 @@ async function loadCatalogData(currentMonthKst: number): Promise<CatalogDataResu
             repOffers.push({
               price: lp.effective_public_price_krw,
               per100g: lp.price_per_100g_krw,
+              observed_date_kst: lp.observed_date_kst,
             });
           }
           if (lp.price_per_100g_krw) {
             if (p.quality_tier === "home_ugly") {
-              activePer100gFallback.push(lp.price_per_100g_krw);
+              activePer100gFallback.push({
+                val: lp.price_per_100g_krw,
+                observed_date_kst: lp.observed_date_kst,
+              });
             } else {
-              activePer100gStandard.push(lp.price_per_100g_krw);
+              activePer100gStandard.push({
+                val: lp.price_per_100g_krw,
+                observed_date_kst: lp.observed_date_kst,
+              });
             }
           }
         }
       }
-      // 카드 총액과 100g당 단가가 서로 다른 규격 상품에서 섞이지 않도록 대표 규격 최저가 상품 기준으로 정렬
-      repOffers.sort(
+      // 카드 총액과 100g당 단가가 서로 다른 규격 상품에서 섞이지 않도록 대표 규격 최근 관측 최저가 상품 기준으로 정렬
+      const recentRepOffers = selectRecentOffers(repOffers, 7).sort(
         (a, b) =>
           a.price - b.price ||
           (a.per100g ?? Number.MAX_SAFE_INTEGER) - (b.per100g ?? Number.MAX_SAFE_INTEGER),
       );
-      const bestRepOffer = repOffers[0] ?? null;
-      const fallbackPer100g =
-        activePer100gStandard.length > 0 ? activePer100gStandard : activePer100gFallback;
+      const bestRepOffer = recentRepOffers[0] ?? null;
+      const fallbackPer100g = selectRecentOffers(
+        activePer100gStandard.length > 0 ? activePer100gStandard : activePer100gFallback,
+        7,
+      ).map((x) => x.val);
 
       return {
         ...v,
