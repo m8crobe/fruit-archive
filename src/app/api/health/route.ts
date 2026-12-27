@@ -1,67 +1,74 @@
 import { NextResponse } from "next/server";
 import { createPublicBackendClient } from "@/lib/amplify-backend";
+import { getOrLoadPublicApi } from "@/lib/public-api-cache";
+import {
+  consumeRateLimit,
+  parsePositiveIntEnv,
+  rateLimitHeaders,
+  resolveClientIp,
+} from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
+const HEALTH_WINDOW_MS = 60_000;
+const HEALTH_CACHE_TTL_MS = 5_000;
+
 /**
  * GET /api/health
- * 웹 서버 가동 상태 및 AWS Amplify Gen 3 PostgreSQL 백엔드 연결(anon 읽기) 상태를 확인한다.
+ * 최소 서비스 가동 여부만 반환한다.
+ * 토큰 설정 여부, 내부 데이터 건수, DB 오류 코드는 외부로 노출하지 않는다.
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const limit = parsePositiveIntEnv("PUBLIC_API_RATE_LIMIT_PER_MIN", 60, 1, 600);
+  const ip = resolveClientIp(request);
+  const decision = consumeRateLimit(`health:${ip}`, limit, HEALTH_WINDOW_MS);
+  const rlHeaders = rateLimitHeaders(decision);
+  if (!decision.allowed) {
+    return NextResponse.json(
+      { status: "rate_limited" },
+      { status: 429, headers: { ...rlHeaders, "Cache-Control": "no-store" } },
+    );
+  }
+
   const backendConfigured = Boolean(
     process.env.AMPLIFY_BACKEND_URL && process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY,
   );
-  const ingestConfigured = Boolean(process.env.INGEST_API_TOKEN);
-
   if (!backendConfigured) {
     return NextResponse.json(
-      {
-        status: "degraded",
-        backend_connected: false,
-        ingest_token_configured: ingestConfigured,
-        message: "백엔드 환경변수가 아직 연결되지 않았습니다.",
-        checked_at: new Date().toISOString(),
-      },
-      { status: 503 },
+      { status: "unavailable" },
+      { status: 503, headers: { ...rlHeaders, "Cache-Control": "no-store" } },
     );
   }
 
   try {
-    const client = createPublicBackendClient();
-    const { count, error } = await client
-      .from("fruit_categories")
-      .select("*", { count: "exact", head: true });
+    const healthy = await getOrLoadPublicApi(
+      "health",
+      HEALTH_CACHE_TTL_MS,
+      async () => {
+        const client = createPublicBackendClient();
+        const { error } = await client
+          .from("fruit_categories")
+          .select("id", { count: "exact", head: true });
+        return !error;
+      },
+      (ok) => ok,
+    );
 
-    if (error) {
+    if (!healthy) {
       return NextResponse.json(
-        {
-          status: "error",
-          backend_connected: false,
-          ingest_token_configured: ingestConfigured,
-          error_code: error.code ?? "DB_QUERY_ERROR",
-          checked_at: new Date().toISOString(),
-        },
-        { status: 500 },
+        { status: "unavailable" },
+        { status: 503, headers: { ...rlHeaders, "Cache-Control": "no-store" } },
       );
     }
 
-    return NextResponse.json({
-      status: "ok",
-      backend_connected: true,
-      ingest_token_configured: ingestConfigured,
-      fruit_categories_count: count ?? 0,
-      checked_at: new Date().toISOString(),
-    });
+    return NextResponse.json(
+      { status: "ok" },
+      { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } },
+    );
   } catch {
     return NextResponse.json(
-      {
-        status: "error",
-        backend_connected: false,
-        ingest_token_configured: ingestConfigured,
-        error_code: "HEALTH_CHECK_EXCEPTION",
-        checked_at: new Date().toISOString(),
-      },
-      { status: 500 },
+      { status: "unavailable" },
+      { status: 503, headers: { ...rlHeaders, "Cache-Control": "no-store" } },
     );
   }
 }

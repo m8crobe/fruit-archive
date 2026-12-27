@@ -101,8 +101,9 @@ def main() -> int:
 
     all_passed = (
         st1 == 200
-        and body1.get("backend_connected") is True
-        and body1.get("ingest_token_configured") is True
+        and body1.get("status") == "ok"
+        and "ingest_token_configured" not in body1
+        and "fruit_categories_count" not in body1
         and st2 == 401
         and st3 == 200
         and idempotent_ok

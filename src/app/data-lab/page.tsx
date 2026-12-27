@@ -501,9 +501,17 @@ export default async function DataLabPage() {
                         {run.new_prices_count} / {run.new_news_count} / {run.new_candidates_count}
                       </td>
                       <td style={{ fontSize: 12 }}>
-                        <div>출처 {run.sources_visited?.length ?? 0}곳</div>
+                        <div>
+                          출처{" "}
+                          {typeof run.sources_visited_count === "number"
+                            ? `${run.sources_visited_count}곳`
+                            : "-"}
+                        </div>
                         <div style={{ color: "var(--ink-muted)" }}>
-                          검색어 {run.search_queries?.length ?? 0}건
+                          검색어{" "}
+                          {typeof run.search_queries_count === "number"
+                            ? `${run.search_queries_count}건`
+                            : "-"}
                         </div>
                       </td>
                     </tr>

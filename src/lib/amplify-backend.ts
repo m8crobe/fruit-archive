@@ -30,23 +30,30 @@ export function createServerAdminClient() {
 }
 
 /**
+ * Authorization: Bearer <token> 헤더에서 토큰 문자열을 추출한다.
+ */
+export function extractBearerToken(authHeader: string | null): string | null {
+  if (!authHeader) return null;
+  const prefix = "Bearer ";
+  if (!authHeader.startsWith(prefix)) return null;
+  const provided = authHeader.slice(prefix.length).trim();
+  return provided.length > 0 ? provided : null;
+}
+
+/**
  * Authorization: Bearer <token> 헤더를 서버 시크릿(INGEST_API_TOKEN)과
- * 상수 시간 비교(timingSafeEqual)로 검증한다.
+ * SHA-256 해시 + 상수 시간 비교(timingSafeEqual)로 검증한다.
  */
 export function verifyIngestBearerToken(authHeader: string | null): boolean {
   const expected = process.env.INGEST_API_TOKEN;
-  if (!expected || expected.length < 16 || !authHeader) {
+  if (!expected || expected.length < 16) {
     return false;
   }
-  const prefix = "Bearer ";
-  if (!authHeader.startsWith(prefix)) {
+  const provided = extractBearerToken(authHeader);
+  if (!provided) {
     return false;
   }
-  const provided = authHeader.slice(prefix.length).trim();
-  const expectedBuf = Buffer.from(expected, "utf8");
-  const providedBuf = Buffer.from(provided, "utf8");
-  if (expectedBuf.length !== providedBuf.length) {
-    return false;
-  }
-  return crypto.timingSafeEqual(expectedBuf, providedBuf);
+  const expectedHash = crypto.createHash("sha256").update(expected, "utf8").digest();
+  const providedHash = crypto.createHash("sha256").update(provided, "utf8").digest();
+  return crypto.timingSafeEqual(expectedHash, providedHash);
 }

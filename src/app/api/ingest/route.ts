@@ -6,7 +6,19 @@ import { kstDate } from "@/lib/observations";
 import { invalidateFruitDataCache } from "@/lib/fruit-data";
 import { isReferenceUrl } from "@/lib/public-display";
 import { NextResponse } from "next/server";
-import { createServerAdminClient, verifyIngestBearerToken } from "@/lib/amplify-backend";
+import {
+  createServerAdminClient,
+  extractBearerToken,
+  verifyIngestBearerToken,
+} from "@/lib/amplify-backend";
+import {
+  consumeRateLimit,
+  hashPrincipalKey,
+  isRateLimited,
+  parsePositiveIntEnv,
+  rateLimitHeaders,
+  resolveClientIp,
+} from "@/lib/rate-limit";
 import {
   computeUnitPrices,
   normalizePackageSpec,
@@ -15,6 +27,8 @@ import {
 } from "@/lib/packaging";
 
 export const dynamic = "force-dynamic";
+
+const INGEST_WINDOW_MS = 60_000;
 
 const PROCESSED_KEYWORDS = [
   "주스",
@@ -252,13 +266,68 @@ interface IngestPayload {
  * - collection_job_state의 마지막 실행/성공 일시 및 다음 예정일(3일/7일/30일) 자동 갱신
  */
 export async function POST(request: Request) {
-  if (!verifyIngestBearerToken(request.headers.get("authorization"))) {
-    return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  const clientIp = resolveClientIp(request);
+  const authFailLimit = parsePositiveIntEnv("INGEST_AUTH_FAIL_RATE_LIMIT_PER_MIN", 10, 1, 100);
+  const authFailKey = `ingest:auth_fail:${clientIp}`;
+  const preAuthCheck = isRateLimited(authFailKey, authFailLimit);
+  if (!preAuthCheck.allowed) {
+    return NextResponse.json(
+      { error: "RATE_LIMITED" },
+      { status: 429, headers: { ...rateLimitHeaders(preAuthCheck), "Cache-Control": "no-store" } },
+    );
   }
+
+  const authHeader = request.headers.get("authorization");
+  if (!verifyIngestBearerToken(authHeader)) {
+    const failDecision = consumeRateLimit(authFailKey, authFailLimit, INGEST_WINDOW_MS);
+    if (!failDecision.allowed) {
+      return NextResponse.json(
+        { error: "RATE_LIMITED" },
+        { status: 429, headers: { ...rateLimitHeaders(failDecision), "Cache-Control": "no-store" } },
+      );
+    }
+    return NextResponse.json(
+      { error: "UNAUTHORIZED" },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const callerToken = extractBearerToken(authHeader) ?? "";
+  const tokenHash = hashPrincipalKey(callerToken);
+  const callerLimit = parsePositiveIntEnv("INGEST_RATE_LIMIT_PER_MIN", 20, 1, 300);
+  const tokenGlobalLimit = parsePositiveIntEnv(
+    "INGEST_TOKEN_RATE_LIMIT_PER_MIN",
+    Math.max(callerLimit, 30),
+    1,
+    600,
+  );
+  const callerDecision = consumeRateLimit(
+    `ingest:caller:${tokenHash}:${clientIp}`,
+    callerLimit,
+    INGEST_WINDOW_MS,
+  );
+  if (!callerDecision.allowed) {
+    return NextResponse.json(
+      { error: "RATE_LIMITED" },
+      { status: 429, headers: { ...rateLimitHeaders(callerDecision), "Cache-Control": "no-store" } },
+    );
+  }
+  const tokenDecision = consumeRateLimit(
+    `ingest:token:${tokenHash}`,
+    tokenGlobalLimit,
+    INGEST_WINDOW_MS,
+  );
+  if (!tokenDecision.allowed) {
+    return NextResponse.json(
+      { error: "RATE_LIMITED" },
+      { status: 429, headers: { ...rateLimitHeaders(tokenDecision), "Cache-Control": "no-store" } },
+    );
+  }
+  const responseHeaders = { ...rateLimitHeaders(callerDecision), "Cache-Control": "no-store" };
 
   const maxBytes = 2 * 1024 * 1024;
   if (Number(request.headers.get("content-length")) > maxBytes) {
-    return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413 });
+    return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413, headers: responseHeaders });
   }
   let body: unknown;
   try {
@@ -271,13 +340,13 @@ export async function POST(request: Request) {
       if (done) break;
       if ((size += value.length) > maxBytes) {
         await reader.cancel();
-        return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413 });
+        return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413, headers: responseHeaders });
       }
       chunks.push(value);
     }
     body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch {
-    return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
+    return NextResponse.json({ error: "INVALID_JSON" }, { status: 400, headers: responseHeaders });
   }
 
   if (
@@ -285,6 +354,11 @@ export async function POST(request: Request) {
     !body.run_metadata?.run_key ||
     Date.parse(body.run_metadata.finished_at!) < Date.parse(body.run_metadata.started_at!) ||
     body.run_metadata.execution_mode === "local_dry_run" ||
+    (body.news_items?.length ?? 0) > 100 ||
+    (body.discovery_candidates?.length ?? 0) > 50 ||
+    (body.search_queries?.length ?? 0) > 200 ||
+    (body.sources_visited?.length ?? 0) > 200 ||
+    (body.variety_updates?.length ?? 0) > 50 ||
     (body.search_volume_snapshots?.length ?? 0) > 200 ||
     (body.search_trend_series?.length ?? 0) > 500 ||
     (body.errors?.length ?? 0) > 100 ||
@@ -292,12 +366,16 @@ export async function POST(request: Request) {
       (o) => o.observed_date_kst && o.observed_date_kst !== kstDate(Date.parse(o.observed_at)),
     )
   ) {
-    return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
+    return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400, headers: responseHeaders });
   }
   try {
-    return await ingest(body, createServerAdminClient());
+    const res = await ingest(body, createServerAdminClient());
+    for (const [key, value] of Object.entries(responseHeaders)) {
+      res.headers.set(key, value);
+    }
+    return res;
   } catch {
-    return NextResponse.json({ error: "INGEST_FAILED" }, { status: 500 });
+    return NextResponse.json({ error: "INGEST_FAILED" }, { status: 500, headers: responseHeaders });
   }
 }
 
