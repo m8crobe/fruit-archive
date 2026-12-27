@@ -9,6 +9,7 @@ import {
   isReferenceUrl,
 } from "./public-display";
 import { createPublicBackendClient } from "@/lib/amplify-backend";
+import { resetPublicApiCache } from "@/lib/public-api-cache";
 
 export interface FruitCategory {
   id: number;
@@ -267,18 +268,8 @@ export interface CollectionRunRecord {
   ai_search_count: number;
   ai_match_count: number;
   rule_handled_count: number;
-  db_changes_summary: Record<string, unknown>;
-  sources_visited: Array<{
-    source_name?: string;
-    domain?: string;
-    access_method?: string;
-    status?: string;
-  }>;
-  search_queries: Array<{
-    purpose?: string;
-    query?: string;
-    channel?: string;
-  }>;
+  sources_visited_count?: number | null;
+  search_queries_count?: number | null;
 }
 
 export interface CollectionJobStateRecord {
@@ -292,7 +283,6 @@ export interface CollectionJobStateRecord {
   last_success_at: string | null;
   next_due_at: string | null;
   last_status: string;
-  last_summary: Record<string, unknown>;
 }
 
 export interface CollectionErrorRecord {
@@ -434,6 +424,7 @@ export function invalidateFruitDataCache() {
   catalogInflight = null;
   dataLabCache = null;
   dataLabInflight = null;
+  resetPublicApiCache();
 }
 
 export async function getCatalogData(): Promise<CatalogDataResult> {
@@ -759,7 +750,7 @@ async function loadCatalogData(currentMonthKst: number): Promise<CatalogDataResu
   } catch (err) {
     console.error(
       "[getCatalogData] backend load failed:",
-      err instanceof Error ? err.message : "unknown_error",
+      err instanceof Error ? err.name : "unknown_error",
     );
     return {
       connected: false,
@@ -817,7 +808,7 @@ export async function getVarietyDetail(slug: string): Promise<{
           withRetry(() =>
             client
               .from("variety_spec_history")
-              .select("id, previous_spec_label, new_spec_label, reason, changed_at")
+              .select("id, previous_spec_label, new_spec_label, changed_at")
               .eq("variety_id", variety.id)
               .order("changed_at", { ascending: false })
               .limit(5),
@@ -1083,6 +1074,29 @@ export async function getDataLabSnapshot() {
 
 async function loadDataLabSnapshot() {
   const client = createPublicBackendClient();
+  const runBaseColumns =
+    "id,run_key,job_code,execution_mode,agent_model,started_at,finished_at,duration_seconds,status,validation_passed_count,validation_failed_count,new_products_count,new_prices_count,new_news_count,new_candidates_count,public_api_count,public_dataset_count,ai_search_count,ai_match_count,rule_handled_count";
+  const loadRuns = async () => {
+    try {
+      return await readPages((from, to) =>
+        client
+          .from("collection_runs")
+          .select(`${runBaseColumns},sources_visited_count,search_queries_count`)
+          .order("started_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(from, to),
+      );
+    } catch {
+      return await readPages((from, to) =>
+        client
+          .from("collection_runs")
+          .select(runBaseColumns)
+          .order("started_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(from, to),
+      );
+    }
+  };
   const [
     catRes,
     varRes,
@@ -1103,8 +1117,8 @@ async function loadDataLabSnapshot() {
     evalsRes,
   ] = await runLimited(
     [
-      () => withRetry(() => client.from("fruit_categories").select("*", { count: "exact", head: true })),
-      () => withRetry(() => client.from("fruit_varieties").select("*", { count: "exact", head: true })),
+      () => withRetry(() => client.from("fruit_categories").select("id", { count: "exact", head: true })),
+      () => withRetry(() => client.from("fruit_varieties").select("id", { count: "exact", head: true })),
       () =>
         readPages((from, to) =>
           client
@@ -1114,11 +1128,11 @@ async function loadDataLabSnapshot() {
             .order("id")
             .range(from, to),
         ),
-      () => withRetry(() => client.from("products").select("*", { count: "exact", head: true })),
-      () => withRetry(() => client.from("price_history").select("*", { count: "exact", head: true })),
-      () => withRetry(() => client.from("news_articles").select("*", { count: "exact", head: true })),
-      () => withRetry(() => client.from("variety_representative_specs").select("*", { count: "exact", head: true })),
-      () => withRetry(() => client.from("variety_search_keywords").select("*", { count: "exact", head: true })),
+      () => withRetry(() => client.from("products").select("id", { count: "exact", head: true })),
+      () => withRetry(() => client.from("price_history").select("id", { count: "exact", head: true })),
+      () => withRetry(() => client.from("news_articles").select("id", { count: "exact", head: true })),
+      () => withRetry(() => client.from("variety_representative_specs").select("id", { count: "exact", head: true })),
+      () => withRetry(() => client.from("variety_search_keywords").select("id", { count: "exact", head: true })),
       () =>
         readPages((from, to) =>
           client
@@ -1130,7 +1144,7 @@ async function loadDataLabSnapshot() {
             .order("id", { ascending: false })
             .range(from, to),
         ),
-      () => withRetry(() => client.from("search_trend_series").select("*", { count: "exact", head: true })),
+      () => withRetry(() => client.from("search_trend_series").select("id", { count: "exact", head: true })),
       () =>
         readPages((from, to) =>
           client
@@ -1150,18 +1164,16 @@ async function loadDataLabSnapshot() {
             .range(from, to),
         ),
       () => withRetry(() => client.from("data_sources").select("*").order("id", { ascending: true })),
+      loadRuns,
       () =>
-        readPages((from, to) =>
+        withRetry(() =>
           client
-            .from("collection_runs")
+            .from("collection_job_state")
             .select(
-              "id,run_key,job_code,execution_mode,agent_model,started_at,finished_at,duration_seconds,status,validation_passed_count,validation_failed_count,new_products_count,new_prices_count,new_news_count,new_candidates_count,public_api_count,public_dataset_count,ai_search_count,ai_match_count,rule_handled_count,sources_visited,search_queries",
+              "id, job_code, automation_name, display_name, interval_days, model_name, last_run_at, last_success_at, next_due_at, last_status",
             )
-            .order("started_at", { ascending: false })
-            .order("id", { ascending: false })
-            .range(from, to),
+            .order("id", { ascending: true }),
         ),
-      () => withRetry(() => client.from("collection_job_state").select("*").order("id", { ascending: true })),
       () =>
         withRetry(() =>
           client

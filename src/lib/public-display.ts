@@ -56,8 +56,9 @@ const heldPhotos = new Set([
 ]);
 
 export function visibleImage(slug: string, path: string | null) {
-  if (path?.startsWith(photoDirectory)) return verifiedPhoto(slug, path) ? path : null;
-  return path && !heldPhotos.has(slug) ? path : null;
+  if (!path || !path.startsWith("/") || path.startsWith("//")) return null;
+  if (path.startsWith(photoDirectory)) return verifiedPhoto(slug, path) ? path : null;
+  return !heldPhotos.has(slug) ? path : null;
 }
 
 // 상품 설명과 수집 로그는 공개 문구로 신뢰하지 않는다.

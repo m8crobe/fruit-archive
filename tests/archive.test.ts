@@ -6,6 +6,12 @@ import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { POST } from "../src/app/api/ingest/route";
+import { GET as getHealth } from "../src/app/api/health/route";
+import { GET as getPublicSummary } from "../src/app/api/public/summary/route";
+import { GET as getPublicContext } from "../src/app/api/public/context/route";
+import { GET as getPublicJobStatus } from "../src/app/api/public/job-status/route";
+import { resetPublicApiCache } from "../src/lib/public-api-cache";
+import { resetRateLimitStore, resolveClientIp } from "../src/lib/rate-limit";
 import { computeUnitPrices, selectRepresentativeSpec, standardizePackageUnit } from "../src/lib/packaging";
 import { priceChart } from "../src/lib/price-chart";
 import { computeJobDueStatus, kstDate, periodStart, rankVolumes, selectRecentOffers } from "../src/lib/observations";
@@ -198,8 +204,12 @@ test("로컬 전용 적재 경계에서 인증, 스키마, 가공품, 재전송,
   assert.ok(address && typeof address !== "string");
   process.env.AMPLIFY_BACKEND_URL = "http://127.0.0.1:" + address.port;
   process.env.INGEST_API_TOKEN = key;
+  resetRateLimitStore();
+  resetPublicApiCache();
   t.after(() => {
     server.close();
+    resetRateLimitStore();
+    resetPublicApiCache();
     if (oldUrl === undefined) delete process.env.AMPLIFY_BACKEND_URL;
     else process.env.AMPLIFY_BACKEND_URL = oldUrl;
     if (oldToken === undefined) delete process.env.INGEST_API_TOKEN;
@@ -274,6 +284,8 @@ test("교체 사진은 품종·파일·마이그레이션의 라이선스가 일
   assert.equal(visibleImage("redhyang-kanpei", "/images/varieties/redhyang-kanpei.jpg?v=2"), null);
   assert.equal(visibleImage("taechu-persimmon", photoDirectory + "taechu-persimmon.jpg"), null);
   assert.equal(visibleImage("sweetgold-kiwi", null), null);
+  assert.equal(visibleImage("rubyred-kiwi", "https://evil.example/a.jpg"), null);
+  assert.equal(visibleImage("rubyred-kiwi", "//evil.example/a.jpg"), null);
 });
 
 test("최근 7일 관측 표본이 있으면 오래된 과거 최저가가 카드 현재가와 대표 규격을 고정시키지 않는다", () => {
@@ -324,5 +336,306 @@ test("최근 7일 관측 표본이 있으면 오래된 과거 최저가가 카�
     },
   ]);
   assert.equal(spec?.package_spec_key, "bag_2000g");
+});
+
+test("GET /api/health는 최소 상태만 반환하고 토큰 설정·건수·DB 오류코드를 노출하지 않으며 429 제한을 적용한다", async (t) => {
+  const oldEnv = {
+    AMPLIFY_BACKEND_URL: process.env.AMPLIFY_BACKEND_URL,
+    AMPLIFY_BACKEND_PUBLISHABLE_KEY: process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY,
+    INGEST_API_TOKEN: process.env.INGEST_API_TOKEN,
+    PUBLIC_API_RATE_LIMIT_PER_MIN: process.env.PUBLIC_API_RATE_LIMIT_PER_MIN,
+  };
+  let failDb = false;
+  let hits = 0;
+  const server = createServer((req, res) => {
+    hits += 1;
+    res.setHeader("Content-Type", "application/json");
+    if (failDb) {
+      res.statusCode = 400;
+      res.end(JSON.stringify({ code: "42P01", message: "relation does not exist" }));
+      return;
+    }
+    res.setHeader("Content-Range", "0-0/50");
+    res.end("[]");
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+
+  t.after(() => {
+    server.close();
+    resetRateLimitStore();
+    resetPublicApiCache();
+    for (const [k, v] of Object.entries(oldEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  });
+
+  resetRateLimitStore();
+  resetPublicApiCache();
+  delete process.env.AMPLIFY_BACKEND_URL;
+  delete process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY;
+  process.env.INGEST_API_TOKEN = "a".repeat(32);
+  process.env.PUBLIC_API_RATE_LIMIT_PER_MIN = "4";
+
+  const unconfigured = await getHealth(
+    new Request("http://localhost/api/health", { headers: { "x-forwarded-for": "203.0.113.10" } }),
+  );
+  assert.equal(unconfigured.status, 503);
+  assert.deepEqual(await unconfigured.json(), { status: "unavailable" });
+  assert.equal(unconfigured.headers.get("cache-control"), "no-store");
+
+  process.env.AMPLIFY_BACKEND_URL = "http://127.0.0.1:" + address.port;
+  process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY = "pk_test_anon_key";
+  failDb = true;
+  const dbError = await getHealth(
+    new Request("http://localhost/api/health", { headers: { "x-forwarded-for": "203.0.113.10" } }),
+  );
+  assert.equal(dbError.status, 503);
+  const dbErrorText = await dbError.text();
+  assert.equal(dbErrorText, JSON.stringify({ status: "unavailable" }));
+  assert.ok(!dbErrorText.includes("42P01"));
+  assert.ok(!dbErrorText.includes("ingest_token_configured"));
+
+  failDb = false;
+  const ok1 = await getHealth(
+    new Request("http://localhost/api/health", { headers: { "x-forwarded-for": "203.0.113.10" } }),
+  );
+  assert.equal(ok1.status, 200);
+  const okBody = await ok1.json();
+  assert.deepEqual(okBody, { status: "ok" });
+  const hitsAfterFirstOk = hits;
+
+  const ok2 = await getHealth(
+    new Request("http://localhost/api/health", { headers: { "x-forwarded-for": "203.0.113.10" } }),
+  );
+  assert.equal(ok2.status, 200);
+  assert.equal(hits, hitsAfterFirstOk);
+
+  const limited = await getHealth(
+    new Request("http://localhost/api/health", { headers: { "x-forwarded-for": "203.0.113.10" } }),
+  );
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get("retry-after")) >= 1);
+  assert.deepEqual(await limited.json(), { status: "rate_limited" });
+});
+
+test("POST /api/ingest는 호출 주체·인증 실패별 429 제한과 X-Forwarded-For 위조 방어를 적용한다", async (t) => {
+  const key = randomBytes(24).toString("hex");
+  const oldEnv = {
+    AMPLIFY_BACKEND_URL: process.env.AMPLIFY_BACKEND_URL,
+    INGEST_API_TOKEN: process.env.INGEST_API_TOKEN,
+    INGEST_RATE_LIMIT_PER_MIN: process.env.INGEST_RATE_LIMIT_PER_MIN,
+    INGEST_TOKEN_RATE_LIMIT_PER_MIN: process.env.INGEST_TOKEN_RATE_LIMIT_PER_MIN,
+    INGEST_AUTH_FAIL_RATE_LIMIT_PER_MIN: process.env.INGEST_AUTH_FAIL_RATE_LIMIT_PER_MIN,
+  };
+  const server = createServer((_req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    res.end("[]");
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+
+  t.after(() => {
+    server.close();
+    resetRateLimitStore();
+    resetPublicApiCache();
+    for (const [k, v] of Object.entries(oldEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  });
+
+  resetRateLimitStore();
+  process.env.AMPLIFY_BACKEND_URL = "http://127.0.0.1:" + address.port;
+  process.env.INGEST_API_TOKEN = key;
+  process.env.INGEST_AUTH_FAIL_RATE_LIMIT_PER_MIN = "2";
+  process.env.INGEST_RATE_LIMIT_PER_MIN = "2";
+  process.env.INGEST_TOKEN_RATE_LIMIT_PER_MIN = "3";
+
+  // 프록시 헤더 위조 방어: CloudFront 헤더 우선 및 XFF 오른쪽 비사설 IP 선택
+  assert.equal(
+    resolveClientIp(
+      new Request("http://localhost/api/ingest", {
+        headers: {
+          "cloudfront-viewer-address": "198.51.100.7:44321",
+          "x-forwarded-for": "1.1.1.1, 203.0.113.9",
+        },
+      }),
+    ),
+    "198.51.100.7",
+  );
+  assert.equal(
+    resolveClientIp(
+      new Request("http://localhost/api/ingest", {
+        headers: { "x-forwarded-for": "1.1.1.1, 203.0.113.9, 10.0.0.5" },
+      }),
+    ),
+    "203.0.113.9",
+  );
+
+  // 인증 실패 브루트포스: 앞쪽 가짜 IP를 바꿔도 실제 끝단 IP(203.0.113.9)로 429 차단
+  const bad1 = await POST(
+    new Request("http://localhost/api/ingest", {
+      method: "POST",
+      headers: { authorization: "Bearer wrong", "x-forwarded-for": "198.51.100.1, 203.0.113.9" },
+      body: "{}",
+    }),
+  );
+  const bad2 = await POST(
+    new Request("http://localhost/api/ingest", {
+      method: "POST",
+      headers: { authorization: "Bearer wrong", "x-forwarded-for": "198.51.100.2, 203.0.113.9" },
+      body: "{}",
+    }),
+  );
+  const bad3 = await POST(
+    new Request("http://localhost/api/ingest", {
+      method: "POST",
+      headers: { authorization: "Bearer wrong", "x-forwarded-for": "198.51.100.3, 203.0.113.9" },
+      body: "{}",
+    }),
+  );
+  assert.equal(bad1.status, 401);
+  assert.equal(bad2.status, 401);
+  assert.equal(bad3.status, 429);
+  assert.ok(Number(bad3.headers.get("retry-after")) >= 1);
+
+  // 인증된 호출 주체별 제한 (IP A에서 2회 허용 후 3회째 429, IP B는 토큰 전역 한도 3까지 허용 후 429)
+  const sendAuth = (ip: string) =>
+    POST(
+      new Request("http://localhost/api/ingest", {
+        method: "POST",
+        headers: { authorization: "Bearer " + key, "x-forwarded-for": ip },
+        body: "{}",
+      }),
+    );
+  assert.equal((await sendAuth("203.0.113.21")).status, 400);
+  assert.equal((await sendAuth("203.0.113.21")).status, 400);
+  const ipALimited = await sendAuth("203.0.113.21");
+  assert.equal(ipALimited.status, 429);
+  assert.ok(Number(ipALimited.headers.get("retry-after")) >= 1);
+
+  assert.equal((await sendAuth("203.0.113.22")).status, 400);
+  const tokenLimited = await sendAuth("203.0.113.22");
+  assert.equal(tokenLimited.status, 429);
+});
+
+test("공개 읽기 API는 제한된 테이블에 select=*를 보내지 않고 캐시 재사용 및 429 제한을 적용한다", async (t) => {
+  const oldEnv = {
+    AMPLIFY_BACKEND_URL: process.env.AMPLIFY_BACKEND_URL,
+    AMPLIFY_BACKEND_PUBLISHABLE_KEY: process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY,
+    PUBLIC_API_RATE_LIMIT_PER_MIN: process.env.PUBLIC_API_RATE_LIMIT_PER_MIN,
+    PUBLIC_CONTEXT_RATE_LIMIT_PER_MIN: process.env.PUBLIC_CONTEXT_RATE_LIMIT_PER_MIN,
+  };
+  const queries: Array<{ table: string; select: string | null }> = [];
+  const server = createServer((req, res) => {
+    const parsed = new URL(req.url!, "http://127.0.0.1");
+    const table = parsed.pathname.split("/").at(-1) ?? "";
+    queries.push({ table, select: parsed.searchParams.get("select") });
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Content-Range", "0-0/1");
+    if (table === "collection_job_state") {
+      res.end(
+        JSON.stringify([
+          {
+            id: 1,
+            job_code: "fruit_price_tracker",
+            automation_name: "Fruit Price Tracker",
+            display_name: "시세 추적",
+            interval_days: 1,
+            model_name: "Flash",
+            last_run_at: null,
+            last_success_at: null,
+            next_due_at: null,
+            last_status: "never_run",
+          },
+        ]),
+      );
+      return;
+    }
+    res.end("[]");
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+
+  t.after(() => {
+    server.close();
+    resetRateLimitStore();
+    resetPublicApiCache();
+    for (const [k, v] of Object.entries(oldEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  });
+
+  resetRateLimitStore();
+  resetPublicApiCache();
+  process.env.AMPLIFY_BACKEND_URL = "http://127.0.0.1:" + address.port;
+  process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY = "pk_test_anon_key";
+  process.env.PUBLIC_API_RATE_LIMIT_PER_MIN = "2";
+  process.env.PUBLIC_CONTEXT_RATE_LIMIT_PER_MIN = "2";
+
+  const summary1 = await getPublicSummary(
+    new Request("http://localhost/api/public/summary", { headers: { "x-forwarded-for": "203.0.113.30" } }),
+  );
+  assert.equal(summary1.status, 200);
+  assert.ok(summary1.headers.get("cache-control")?.includes("s-maxage=30"));
+  const queriesAfterSummary1 = queries.length;
+
+  const summary2 = await getPublicSummary(
+    new Request("http://localhost/api/public/summary", { headers: { "x-forwarded-for": "203.0.113.30" } }),
+  );
+  assert.equal(summary2.status, 200);
+  assert.equal(queries.length, queriesAfterSummary1);
+
+  const summary3 = await getPublicSummary(
+    new Request("http://localhost/api/public/summary", { headers: { "x-forwarded-for": "203.0.113.30" } }),
+  );
+  assert.equal(summary3.status, 429);
+  assert.ok(Number(summary3.headers.get("retry-after")) >= 1);
+
+  const ctx1 = await getPublicContext(
+    new Request("http://localhost/api/public/context", { headers: { "x-forwarded-for": "203.0.113.31" } }),
+  );
+  assert.equal(ctx1.status, 200);
+  const queriesAfterCtx1 = queries.length;
+  const ctx2 = await getPublicContext(
+    new Request("http://localhost/api/public/context", { headers: { "x-forwarded-for": "203.0.113.31" } }),
+  );
+  assert.equal(ctx2.status, 200);
+  assert.equal(queries.length, queriesAfterCtx1);
+  const ctx3 = await getPublicContext(
+    new Request("http://localhost/api/public/context", { headers: { "x-forwarded-for": "203.0.113.31" } }),
+  );
+  assert.equal(ctx3.status, 429);
+
+  const job1 = await getPublicJobStatus(
+    new Request("http://localhost/api/public/job-status?job_code=fruit_price_tracker", {
+      headers: { "x-forwarded-for": "203.0.113.32" },
+    }),
+  );
+  assert.equal(job1.status, 200);
+  assert.equal(job1.headers.get("cache-control"), "no-store");
+
+  const restrictedTables = new Set([
+    "products",
+    "retailers",
+    "price_history",
+    "collection_errors",
+    "collection_runs",
+    "collection_job_state",
+  ]);
+  for (const q of queries) {
+    if (restrictedTables.has(q.table)) {
+      assert.notEqual(q.select, "*", `${q.table}에 select=* 조회 금지`);
+    }
+  }
 });
 
